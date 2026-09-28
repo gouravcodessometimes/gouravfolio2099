@@ -781,7 +781,7 @@ img, video { display: block; max-width: 100%; }
 .ps-card {
   position: sticky;
   top: 15vh; /* Where the cards stick on the screen */
-  height: 70vh; /* Fixed height for the card */
+  height: auto; /* Fixed height for the card */
   transform-origin: top center;
   will-change: transform, opacity;
 }
@@ -856,19 +856,15 @@ img, video { display: block; max-width: 100%; }
 }
 .ps-image {
   flex: 1.2;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 40px;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  overflow: hidden;
+  position: relative;
 }
 .ps-image img {
   width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
+  height: 100%;
   object-fit: cover;
-  border-radius: 12px;
-  box-shadow: 0 16px 40px rgba(0,0,0,0.2);
   transition: transform 0.8s cubic-bezier(0.76, 0, 0.24, 1);
 }
 .ps-card:hover .ps-image img {
@@ -1574,7 +1570,7 @@ img, video { display: block; max-width: 100%; }
 
   /* Projects — reduce content padding */
   .ps-content { padding: 40px; }
-  .ps-card { height: 60vh; }
+  .ps-card { height: auto; }
 
   /* Hobbies — smaller cards */
   .hobby-arc-img { width: 140px; height: 190px; }
@@ -1656,10 +1652,10 @@ img, video { display: block; max-width: 100%; }
   /* Projects — stack card content vertically */
   .projects-stacked { padding: 80px 20px; }
   .ps-header { margin-bottom: 48px; }
-  .ps-card { height: auto; min-height: 60vh; }
+  .ps-card { height: auto; min-height: 0; }
   .ps-card-inner { flex-direction: column; }
   .ps-content { padding: 28px; flex: none; }
-  .ps-image { flex: none; height: auto; padding: 28px; padding-top: 0; }
+  .ps-image { flex: none; width: 100%; height: auto; aspect-ratio: 16 / 9; }
   .ps-name { font-size: clamp(2rem, 5vw, 3rem); }
   .ps-desc { font-size: 0.95rem; max-width: 100%; margin-bottom: 24px; }
   .ps-meta { flex-direction: row; justify-content: space-between; align-items: center; width: 100%; margin-bottom: 12px; }
@@ -1771,7 +1767,7 @@ img, video { display: block; max-width: 100%; }
   .projects-stacked { padding: 60px 16px; }
   .ps-card-inner { border-radius: 16px; }
   .ps-content { padding: 20px; }
-  .ps-image { height: auto; padding: 20px; padding-top: 0; }
+  .ps-image { width: 100%; height: auto; aspect-ratio: 16 / 9; }
   .ps-name { font-size: 1.8rem; margin-bottom: 16px; }
   .ps-desc { font-size: 0.85rem; margin-bottom: 16px; }
   .ps-meta { font-size: 0.8rem; }
