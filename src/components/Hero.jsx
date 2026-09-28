@@ -67,7 +67,7 @@ export default function Hero({ loaded }) {
                 <span className="hero-line">Multidisciplinary</span>
               </span>
               <span className="hero-title-line">
-                <span className="hero-line"><em>Designer</em><span style={{ color: '#737373' }}>™</span></span>
+                <span className="hero-line"><em>Product Designer</em><span style={{ color: '#737373' }}>™</span></span>
               </span>
             </h1>
           </div>
