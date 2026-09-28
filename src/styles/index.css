@@ -76,10 +76,10 @@ img, video { display: block; max-width: 100%; }
   position: absolute;
   bottom: 40px;
   right: 40px;
-  font-size: clamp(2rem, 5vw, 4rem);
+  font-size: 0.85rem;
   font-weight: 500;
-  color: var(--dark);
-  letter-spacing: -0.04em;
+  color: var(--grey);
+  letter-spacing: 0.05em;
   font-variant-numeric: tabular-nums;
 }
 .loader-notice {
@@ -1591,7 +1591,7 @@ img, video { display: block; max-width: 100%; }
 @media (max-width: 768px) {
 
   /* Loader */
-  .loader-percentage { bottom: 24px; right: 24px; font-size: 2.5rem; }
+  .loader-percentage { bottom: 28px; right: 24px; font-size: 0.75rem; }
   .loader-notice { bottom: 28px; left: 24px; font-size: 0.65rem; }
 
   /* Nav */
