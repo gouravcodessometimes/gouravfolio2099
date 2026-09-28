@@ -1602,8 +1602,8 @@ img, video { display: block; max-width: 100%; }
   .hero-editorial { padding: 90px 20px 20px; flex-shrink: 0; }
   .hero-title { margin-top: 40px; }
   .hero-title h1 { margin-bottom: 0; }
-  .hero-content { flex-direction: column; gap: 0px; }
-  .hero-intro { text-align: left; max-width: 100%; padding-top: 4px; }
+  .hero-content { flex-direction: column; gap: 4px; }
+  .hero-intro { text-align: left; max-width: 100%; padding-top: 8px; }
   
   .hero-services-wrap { width: 100%; overflow: hidden; position: relative; }
   .hero-services { 
