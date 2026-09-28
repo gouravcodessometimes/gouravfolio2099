@@ -1,0 +1,70 @@
+import { useEffect, useRef, useState, useCallback } from 'react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import Lenis from 'lenis'
+
+import Loader from './components/Loader'
+import Cursor from './components/Cursor'
+import Nav from './components/Nav'
+import Hero from './components/Hero'
+import MusicPlayer from './components/MusicPlayer'
+import About from './components/About'
+import Experience from './components/Experience'
+import Projects from './components/Projects'
+import FloatingVisuals from './components/FloatingVisuals'
+import Skills from './components/Skills'
+import Workflow from './components/Workflow'
+import AIMarquee from './components/AIMarquee'
+import Hobbies from './components/Hobbies'
+import Footer from './components/Footer'
+
+gsap.registerPlugin(ScrollTrigger)
+
+export default function App() {
+  const [loaded, setLoaded] = useState(false)
+  const lenisRef = useRef(null)
+
+  useEffect(() => {
+    const lenis = new Lenis({
+      duration: 1.6,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      wheelMultiplier: 0.8,
+      smoothWheel: true,
+      smoothTouch: false,
+    })
+    lenisRef.current = lenis
+
+    lenis.on('scroll', ScrollTrigger.update)
+    gsap.ticker.add((time) => { lenis.raf(time * 1000) })
+    gsap.ticker.lagSmoothing(0)
+
+    return () => {
+      lenis.destroy()
+    }
+  }, [])
+
+  const handleLoaded = useCallback(() => {
+    setLoaded(true)
+  }, [])
+
+  return (
+    <>
+      <Loader onComplete={handleLoaded} />
+      <Cursor />
+      <Nav />
+      <MusicPlayer />
+      <main>
+        <Hero loaded={loaded} />
+        <About />
+        <Experience />
+        <Projects />
+        <FloatingVisuals />
+        <Skills />
+        <Workflow />
+        <AIMarquee />
+        <Hobbies />
+        <Footer />
+      </main>
+    </>
+  )
+}
