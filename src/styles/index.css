@@ -495,7 +495,6 @@ img, video { display: block; max-width: 100%; }
   font-weight: 500;
   letter-spacing: 0.1em;
   color: #888;
-  text-transform: uppercase;
   margin-bottom: 24px;
   line-height: 1;
 }
