@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
+import HeroLiquidVideo from './HeroLiquidVideo'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 const services = ['Brand Identity', 'UI/UX Design', 'Web Design', 'Art Direction', 'Visual Design', 'Interaction', 'Typography']
@@ -34,7 +35,7 @@ export default function Hero({ loaded }) {
         }, '-=0.4')
         .to('.hero-video-wrap', {
           y: 0, clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)', duration: 1.2, ease: 'power3.inOut'
-        }, '-=1.0')
+        }, 0.2)
 
       // Video shrink on scroll — scale and move down slightly
       gsap.fromTo('.hero-video-wrap', {
@@ -94,9 +95,7 @@ export default function Hero({ loaded }) {
       </div>
 
       <div className="hero-video-wrap">
-        <video autoPlay muted loop playsInline>
-          <source src="/hero-video.mp4" type="video/mp4" />
-        </video>
+        <HeroLiquidVideo videoUrl="/hero-video.mp4" />
         <div className="hero-video-overlay">
           <div className="hero-services-wrap">
             <div className="hero-services">
