@@ -65,6 +65,7 @@ export default function Footer() {
       onEnter: () => {
         if (tl) tl.kill();
         marqueeTween.pause(0); // reset scroll
+        marqueeTween.timeScale(1);
 
         tl = gsap.timeline();
 
@@ -90,12 +91,42 @@ export default function Footer() {
       }
     });
 
+    // Velocity-based scroll effect for marquee speed and direction
+    const velSt = ScrollTrigger.create({
+      trigger: '.footer-wrap',
+      start: 'top bottom',
+      end: 'bottom top',
+      onUpdate: (self) => {
+        // Only apply if the marquee is currently playing
+        if (marqueeTween && !marqueeTween.paused()) {
+          const vel = self.getVelocity();
+          // Adjust timeScale based on scroll velocity (normal is 1)
+          const targetScale = 1 + (vel / 500);
+          
+          gsap.to(marqueeTween, {
+            timeScale: targetScale,
+            duration: 0.2,
+            overwrite: 'auto'
+          });
+          
+          // Return to normal speed when scrolling stops
+          gsap.to(marqueeTween, {
+            timeScale: 1,
+            duration: 0.8,
+            delay: 0.2,
+            overwrite: 'auto'
+          });
+        }
+      }
+    });
+
     return () => {
       clearInterval(id)
       window.removeEventListener('resize', onResize)
       if (tl) tl.kill();
-      marqueeTween.kill();
+      if (marqueeTween) marqueeTween.kill();
       st.kill()
+      velSt.kill()
     }
   }, [])
 
