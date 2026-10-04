@@ -5,6 +5,7 @@ import Lenis from 'lenis'
 
 import Loader from './components/Loader'
 import Cursor from './components/Cursor'
+import GooCursor from './components/GooCursor'
 import Nav from './components/Nav'
 import Hero from './components/Hero'
 import MusicPlayer from './components/MusicPlayer'
@@ -51,6 +52,7 @@ export default function App() {
     <>
       <Loader onComplete={handleLoaded} />
       <Cursor />
+      <GooCursor />
       <Nav />
       <MusicPlayer />
       <main>

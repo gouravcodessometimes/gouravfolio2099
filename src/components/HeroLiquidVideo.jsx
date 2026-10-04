@@ -136,7 +136,11 @@ function Scene({ videoUrl }) {
 
 export default function HeroLiquidVideo({ videoUrl = "/hero-video.mp4" }) {
   return (
-    <div style={{ width: '100%', height: '100%', position: 'absolute', top: 0, left: 0, zIndex: 0, overflow: 'hidden' }}>
+    <div 
+      style={{ width: '100%', height: '100%', position: 'absolute', top: 0, left: 0, zIndex: 0, overflow: 'hidden' }}
+      onMouseEnter={() => document.documentElement.classList.add('hide-goo-cursor')}
+      onMouseLeave={() => document.documentElement.classList.remove('hide-goo-cursor')}
+    >
       <Canvas
         orthographic
         camera={{ position: [0, 0, 1], left: -1, right: 1, top: 1, bottom: -1 }}

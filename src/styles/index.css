@@ -1916,3 +1916,94 @@ img, video { display: block; max-width: 100%; }
   transform: translate(-50%, -50%) scale(1);
   opacity: 1;
 }
+
+/* IMMERSIVE MODE GLOBAL OVERRIDES */
+body.immersive-mode {
+  background-color: #000 !important;
+  color: #fff !important;
+}
+
+body.immersive-mode .hero-video-wrap {
+  display: none !important;
+}
+
+body.immersive-mode section,
+body.immersive-mode .about-wrap,
+body.immersive-mode .projects-wrap,
+body.immersive-mode footer,
+body.immersive-mode .project-card,
+body.immersive-mode .about-card,
+body.immersive-mode .skill-card,
+body.immersive-mode .workflow-wrap,
+body.immersive-mode .hobbies-wrap {
+  background: transparent !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+  box-shadow: none !important;
+  color: #fff !important;
+}
+
+body.immersive-mode h1, 
+body.immersive-mode h2, 
+body.immersive-mode h3, 
+body.immersive-mode p, 
+body.immersive-mode span,
+body.immersive-mode .project-title,
+body.immersive-mode .project-category,
+body.immersive-mode .project-tech span,
+body.immersive-mode .menu-link,
+body.immersive-mode .menu-sublink {
+  color: #fff !important;
+}
+
+/* Hide standard inline photos, make containers ready for custom cursor */
+body.immersive-mode img:not(.nav-logo-mark) {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+body.immersive-mode .project-image,
+body.immersive-mode .about-photo,
+body.immersive-mode .hobby-card {
+  cursor: none !important;
+  position: relative;
+  background: rgba(255, 255, 255, 0.02) !important;
+  border: 1px dashed rgba(255,255,255,0.2) !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+}
+
+body.immersive-mode .project-image::before,
+body.immersive-mode .about-photo::before,
+body.immersive-mode .hobby-card::before {
+  content: 'EXPLORE';
+  position: absolute;
+  color: rgba(255,255,255,0.4);
+  font-family: 'Instrument Sans', sans-serif;
+  letter-spacing: 4px;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+body.immersive-mode .nav-menu-btn .line {
+  background: #fff !important;
+}
+
+#goo{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:9998;mix-blend-mode:difference;opacity:0;transition:opacity .2s}
+.goo,.goo *{cursor:none!important}
+@media (pointer:coarse){#goo{display:none}}
+html.hide-goo-cursor #goo {
+  opacity: 0 !important;
+}
+/* Hide old dot cursor everywhere by default (but keep wrapper visible for the pill) */
+.cursor-dot {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s, visibility 0.2s, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Show old dot cursor ONLY when hovering hero video (hide-goo-cursor active) */
+html.hide-goo-cursor .cursor-dot {
+  opacity: 1;
+  visibility: visible;
+}
