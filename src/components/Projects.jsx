@@ -6,13 +6,22 @@ gsap.registerPlugin(ScrollTrigger)
 
 const projects = [
   {
+    name: 'Dibz',
+    category: 'Brand Identity',
+    desc: 'Modern visual identity and design system.',
+    tags: ['Figma', 'Branding', 'Typography'],
+    bg: '#222222',
+    status: 'Coming Soon',
+    img: '/projects/Dibz.png'
+  },
+  {
     name: 'Lume',
     category: 'Mobile App Design',
     desc: 'Cozy Mental Wellness & Dopamine Detox App - mood tracking and mindful habit building.',
     tags: ['Figma', 'FigJam', 'Illustrator'],
     bg: '#1a1a1a',
     status: 'Live',
-    img: 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=800&q=80'
+    img: '/projects/lume.png'
   },
   {
     name: 'Be Me',
@@ -31,15 +40,6 @@ const projects = [
     bg: '#141414',
     status: 'Ongoing',
     img: 'https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=800&q=80'
-  },
-  {
-    name: 'Aura',
-    category: 'Brand Identity',
-    desc: 'Modern visual identity and design system for a fintech startup.',
-    tags: ['Figma', 'Branding', 'Typography'],
-    bg: '#222222',
-    status: 'Coming Soon',
-    img: 'https://images.unsplash.com/photo-1600132806370-bf17e65e942f?w=800&q=80'
   }
 ]
 
