@@ -235,7 +235,7 @@ export default function Footer() {
 
       {/* "Currently" Easter Egg Card */}
       <div className="visiting-card" data-cursor>
-        <div className="vc-pull-tab">Currently</div>
+        <div className="vc-pull-tab">CURRENTLY</div>
         <div className="vc-card-inner">
           <div className="vc-status-bar">
             <div className="vc-status-badge">

@@ -86,9 +86,7 @@ export default function Experience() {
   return (
     <section className="exp-cinematic" id="experience" ref={sectionRef}>
       
-      {/* Fixed UI Elements */}
-      <div className="ec-fixed-num">03</div>
-      
+
       <div className="ec-continuous-line">
         <div className="ec-progress-line" ref={lineRef}></div>
       </div>

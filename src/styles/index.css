@@ -1269,7 +1269,7 @@ img, video { display: block; max-width: 100%; }
   font-size: 0.75rem;
   color: #ffffff;
   opacity: 0.6;
-  
+  text-transform: uppercase;
   letter-spacing: 0.05em;
   margin-bottom: 24px;
 }
