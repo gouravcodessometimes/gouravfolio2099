@@ -52,7 +52,7 @@ export default function About() {
         </div>
 
         <div className="ac-text-wrap ac-top-anim">
-          <span className="ac-tag">(02) About</span>
+          <span className="section-label">(02) About</span>
           <h2 className="ac-title" style={{ color: '#737373', fontWeight: '500' }}>
             I'm <span style={{ color: 'var(--dark)' }}>Gourav</span>. A designer working across <span style={{ color: 'var(--dark)' }}>products, interfaces</span> and <span style={{ color: 'var(--dark)' }}>visual systems</span>.
           </h2>

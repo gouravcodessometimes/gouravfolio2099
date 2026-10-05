@@ -6,16 +6,6 @@ gsap.registerPlugin(ScrollTrigger)
 
 const experiences = [
   {
-    role: 'UI/UX & Design Lead',
-    company: 'GDG, SBSSU',
-    date: 'Aug 2025 – Present',
-    list: [
-      'Leading design initiatives for events and hackathons with 300+ participants',
-      'Overseeing branding and visual consistency across 10+ campaigns',
-      'Guiding a 3-member design team through research, design, and prototyping',
-    ],
-  },
-  {
     role: 'UI/UX Design Intern',
     company: 'Unison Flow',
     date: 'Oct 2025 – Dec 2025',
@@ -26,7 +16,17 @@ const experiences = [
     ],
   },
   {
-    role: 'Web Development Intern',
+    role: 'UI/UX & Design Lead',
+    company: 'GDG, SBSSU',
+    date: 'Aug 2025 – Present',
+    list: [
+      'Leading design initiatives for events and hackathons with 300+ participants',
+      'Overseeing branding and visual consistency across 10+ campaigns',
+      'Guiding a 3-member design team through research, design, and prototyping',
+    ],
+  },
+  {
+    role: 'React UI Development Intern',
     company: 'Solitaire Infosys',
     date: 'Jul 2025 – Aug 2025',
     list: [
@@ -98,7 +98,8 @@ export default function Experience() {
         
         <div className="ec-panel ec-intro">
           <div className="ec-top">
-             <h2 className="ec-intro-title">Professional<br/>Experience</h2>
+             <span className="section-label">(03) Experience</span>
+             <h2 className="ec-intro-title">Where I've<br/>Been</h2>
           </div>
         </div>
 

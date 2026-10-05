@@ -20,7 +20,7 @@ export default function AIMarquee() {
     <section className="ai-section" id="ai">
       <div className="ai-header">
         <h2 className="ai-title">Supercharged<br />With AI</h2>
-        <span className="ai-num">(07)</span>
+        <span className="section-label">(07) Philosophy</span>
       </div>
       
       <div className="ai-pill-marquee">

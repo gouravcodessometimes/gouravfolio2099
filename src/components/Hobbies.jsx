@@ -66,7 +66,7 @@ export default function Hobbies() {
   return (
     <section className="hobbies" id="hobbies" ref={sectionRef}>
       <div className="hobbies-top">
-        <span className="hobbies-label">(08)</span>
+        <span className="section-label">(08) Interests</span>
         <h2 className="hobbies-title">When I'm Not Designing</h2>
       </div>
 

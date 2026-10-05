@@ -73,8 +73,8 @@ export default function Projects() {
       <div className="ps-container">
         
         <div className="ps-header">
-          <span className="ps-label">(04) Selected Work</span>
-          <h2 className="ps-title">Featured Projects</h2>
+          <span className="section-label">(04) Selected Work</span>
+          <h2 className="ps-title">Stuff I've Built</h2>
         </div>
 
         <div className="ps-cards-wrapper">

@@ -5,10 +5,10 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 gsap.registerPlugin(ScrollTrigger)
 
 const statuses = [
-  { label: 'WATCHING', value: 'Severance (Season 2)', duration: '7s' },
-  { label: 'PLAYING', value: 'Elden Ring', duration: '5s' },
-  { label: 'READING', value: 'The Design of Everyday Things', duration: '9s' },
-  { label: 'LISTENING', value: 'Daft Punk • Discovery', duration: '6s' }
+  { label: 'Watching', value: 'Severance (Season 2)', duration: '7s' },
+  { label: 'Playing', value: 'Elden Ring', duration: '5s' },
+  { label: 'Reading', value: 'The Design of Everyday Things', duration: '9s' },
+  { label: 'Listening', value: 'Daft Punk • Discovery', duration: '6s' }
 ]
 
 export default function Footer() {
@@ -131,7 +131,7 @@ export default function Footer() {
   }, [])
 
   const handleCopy = () => {
-    const txt = 'hello@gourav.design'
+    const txt = 'gouravsbssu@gmail.com'
     if (navigator.clipboard) {
       navigator.clipboard.writeText(txt).then(() => {
         setCopied(true)
@@ -194,10 +194,9 @@ export default function Footer() {
             <div className="footer-col">
               <h4 className="footer-col-title">Socials</h4>
               <div className="footer-links">
-                <a href="#" className="footer-link" data-cursor>Twitter / X</a>
-                <a href="#" className="footer-link" data-cursor>LinkedIn</a>
-                <a href="#" className="footer-link" data-cursor>Instagram</a>
-                <a href="#" className="footer-link" data-cursor>Dribbble</a>
+                <a href="https://www.linkedin.com/in/gourav-151485330/" target="_blank" rel="noopener noreferrer" className="footer-link" data-cursor>LinkedIn</a>
+                <a href="https://github.com/gouravcodessometimes" target="_blank" rel="noopener noreferrer" className="footer-link" data-cursor>GitHub</a>
+                <a href="https://www.pinterest.com/randomryuga/" target="_blank" rel="noopener noreferrer" className="footer-link" data-cursor>Pinterest</a>
               </div>
             </div>
 
@@ -205,7 +204,7 @@ export default function Footer() {
               <h4 className="footer-col-title">Say Hello</h4>
               <div className="footer-links">
                 <div className="footer-email-wrap">
-                  <a href="mailto:hello@gourav.design" className="footer-link footer-link-main" data-cursor>hello@gourav.design</a>
+                  <a href="mailto:gouravsbssu@gmail.com" className="footer-link footer-link-main" data-cursor>gouravsbssu@gmail.com</a>
                   <button className="footer-copy-btn" onClick={handleCopy} data-cursor aria-label="Copy Email">
                     {copied ? (
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
@@ -236,7 +235,7 @@ export default function Footer() {
 
       {/* "Currently" Easter Egg Card */}
       <div className="visiting-card" data-cursor>
-        <div className="vc-pull-tab">CURRENTLY</div>
+        <div className="vc-pull-tab">Currently</div>
         <div className="vc-card-inner">
           <div className="vc-status-bar">
             <div className="vc-status-badge">
@@ -245,12 +244,12 @@ export default function Footer() {
             </div>
 
             <div className="vc-fun-btn" onClick={() => setClicks(clicks + 1)} data-cursor>
-              {clicks === 0 ? "DO NOT CLICK" :
-                clicks === 1 ? "I SAID NO" :
-                  clicks === 2 ? "SERIOUSLY?" :
-                    clicks === 3 ? "STOP IT" :
-                      clicks < 10 ? `CLICKS: ${clicks}` :
-                        "YOU WIN."}
+              {clicks === 0 ? "Do not click" :
+                clicks === 1 ? "I said no" :
+                  clicks === 2 ? "Seriously?" :
+                    clicks === 3 ? "Stop it" :
+                      clicks < 10 ? `Clicks: ${clicks}` :
+                        "You win."}
             </div>
           </div>
 

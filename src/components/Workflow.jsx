@@ -44,8 +44,8 @@ export default function Workflow() {
     <section className="workflow" id="workflow" ref={containerRef}>
       <div className="wf-container">
         <div className="wf-header">
-          <span className="wf-label">(06) Process</span>
-          <h2 className="wf-title">UX Workflow</h2>
+          <span className="section-label">(06) Process</span>
+          <h2 className="wf-title">How I Work</h2>
         </div>
 
         <div className="wf-racetrack-wrap">

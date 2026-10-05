@@ -63,12 +63,12 @@ export default function Nav() {
             <span className="menu-label">Connect</span>
             <div className="menu-sublinks">
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <a href="mailto:hello@gourav.design" className="menu-sublink" data-cursor>
-                  hello@gourav.design
+                <a href="mailto:gouravsbssu@gmail.com" className="menu-sublink" data-cursor>
+                  gouravsbssu@gmail.com
                 </a>
                 <button 
                   onClick={() => {
-                    const txt = 'hello@gourav.design';
+                    const txt = 'gouravsbssu@gmail.com';
                     if (navigator.clipboard) {
                       navigator.clipboard.writeText(txt);
                     } else {
@@ -97,7 +97,7 @@ export default function Nav() {
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
                 </button>
               </div>
-              <a href="https://linkedin.com/in/gourav" target="_blank" rel="noopener noreferrer" className="menu-sublink" style={{ display: 'flex', alignItems: 'center', gap: '6px' }} data-cursor>
+              <a href="https://www.linkedin.com/in/gourav-151485330/" target="_blank" rel="noopener noreferrer" className="menu-sublink" style={{ display: 'flex', alignItems: 'center', gap: '6px' }} data-cursor>
                 LinkedIn
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ opacity: 0.5 }}><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
               </a>
