@@ -27,7 +27,7 @@ export default function Nav() {
     <>
       <nav className="nav">
         <a href="#" className="nav-logo" data-cursor>
-          <img src="/logo.svg" alt="Gouravfolio" className="nav-logo-mark" />
+          <img src="/logo2.svg" alt="Gouravfolio" className="nav-logo-mark" />
           <span className="nav-logo-text">Gourav<span>folio</span></span>
         </a>
         <button

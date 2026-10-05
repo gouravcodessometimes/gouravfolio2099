@@ -14,8 +14,8 @@ export default function Cursor() {
     const move = (e) => { mx = e.clientX; my = e.clientY }
 
     const render = () => {
-      cx += (mx - cx) * 0.12
-      cy += (my - cy) * 0.12
+      cx += (mx - cx) * 1
+      cy += (my - cy) * 1
       if (wrapperRef.current) {
         wrapperRef.current.style.transform = `translate(${cx}px, ${cy}px)`
       }

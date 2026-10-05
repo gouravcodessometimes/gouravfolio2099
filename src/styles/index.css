@@ -53,11 +53,11 @@ img, video { display: block; max-width: 100%; }
   width: 80px;
   height: 80px;
   background-color: #737373;
-  -webkit-mask-image: url('/logo.svg');
+  -webkit-mask-image: url('/logo2.svg');
   -webkit-mask-size: contain;
   -webkit-mask-repeat: no-repeat;
   -webkit-mask-position: center;
-  mask-image: url('/logo.svg');
+  mask-image: url('/logo2.svg');
   mask-size: contain;
   mask-repeat: no-repeat;
   mask-position: center;
@@ -155,10 +155,10 @@ img, video { display: block; max-width: 100%; }
   filter: brightness(0) invert(1);
 }
 .nav-logo-text {
-  font-size: 1.05rem; font-weight: 600;
+  font-size: 1.05rem; font-weight: 400;
   letter-spacing: -0.02em;
 }
-.nav-logo-text span { font-weight: 400; }
+.nav-logo-text span { font-weight: 500; font-style: italic; }
 
 .nav-menu-btn {
   width: 28px; height: 18px;
