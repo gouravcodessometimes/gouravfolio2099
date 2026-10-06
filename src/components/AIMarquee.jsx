@@ -20,9 +20,9 @@ export default function AIMarquee() {
     <section className="ai-section" id="ai">
       <div className="ai-header">
         <h2 className="ai-title">Supercharged<br />With AI</h2>
-        <span className="section-label">(07) Philosophy</span>
+        <span className="section-label">(07) AI Toolkit</span>
       </div>
-      
+
       <div className="ai-pill-marquee">
         <div className="ai-pill-track">
           {[...aiTools, ...aiTools, ...aiTools].map((t, i) => (
