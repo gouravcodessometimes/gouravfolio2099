@@ -79,14 +79,14 @@ export default function About() {
           <div className="ac-marquee">
             <div className="ac-marquee-inner">
               {/* Items */}
-              <div className="ac-review-item"><p>"Gourav brings a very different perspective to the design process."</p><span>— Aarav Sharma</span></div>
-              <div className="ac-review-item"><p>"He doesn't just make things look good. He makes them make sense."</p><span>— Tanya Mehta</span></div>
-              <div className="ac-review-item"><p>"One of the most thoughtful designers I've worked with."</p><span>— Rishabh Jain</span></div>
+              <div className="ac-review-item"><p>"Gourav has a really good taste for designing visuals and coming up with new ideas and is good with teamwork and collaboration as well."</p><span>— Gagan · Designer</span></div>
+              <div className="ac-review-item"><p>"Splendid work on the team project Lume we did together, great sense of workflow and good adaptation according to software requirements."</p><span>— Achintya Narula · Team Member</span></div>
+              <div className="ac-review-item"><p>"He is genuinely good at what he does. He creates clean, user-friendly designs and pays attention to the details that make an interface feel intuitive. He’s creative, reliable, and easy to work with."</p><span>— Akshat Jain · Collaborator</span></div>
               
               {/* Duplicates for infinite scrolling */}
-              <div className="ac-review-item"><p>"Gourav brings a very different perspective to the design process."</p><span>— Aarav Sharma</span></div>
-              <div className="ac-review-item"><p>"He doesn't just make things look good. He makes them make sense."</p><span>— Tanya Mehta</span></div>
-              <div className="ac-review-item"><p>"One of the most thoughtful designers I've worked with."</p><span>— Rishabh Jain</span></div>
+              <div className="ac-review-item"><p>"Gourav has a really good taste for designing visuals and coming up with new ideas and is good with teamwork and collaboration as well."</p><span>— Gagan · Designer</span></div>
+              <div className="ac-review-item"><p>"Splendid work on the team project Lume we did together, great sense of workflow and good adaptation according to software requirements."</p><span>— Achintya Narula · Team Member</span></div>
+              <div className="ac-review-item"><p>"He is genuinely good at what he does. He creates clean, user-friendly designs and pays attention to the details that make an interface feel intuitive. He’s creative, reliable, and easy to work with."</p><span>— Akshat Jain · Collaborator</span></div>
             </div>
           </div>
         </div>

@@ -1,0 +1,1918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dibz — 0→1 Product Design Case Study</title>
+
+<!-- Matches portfolio font -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Fugaz+One&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700,900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #fdfdfc;
+  --dark: #141414;
+  --grey: #737373;
+  --muted: #9a9a9a;
+  --line: rgba(0, 0, 0, 0.09);
+  --soft: #f4f4f2;
+  --soft2: #ededeb;
+  --white: #fff;
+  --slot: rgba(0, 0, 0, 0.03);
+  --page-max: 1320px;
+  --content-max: 920px;
+  
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+html {
+  scroll-padding-top: 80px;
+  scroll-behavior: smooth;
+  background: var(--bg);
+  overflow-x: clip;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--dark);
+  font-family: 'Instrument Sans', system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+/* Layout: Left nav + Right content */
+.layout-wrapper {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: clamp(36px, 6vw, 96px);
+  padding: 0 clamp(18px, 4vw, 56px) 100px;
+  position: relative;
+  align-items: start;
+}
+
+/* Left Navigation */
+nav {
+  position: -webkit-sticky;
+  position: sticky;
+  top: 36px;
+  align-self: start;
+  height: fit-content;
+  max-height: calc(100vh - 60px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 50px;
+  padding-bottom: 24px;
+  border-right: 1px solid var(--line);
+  padding-right: 32px;
+  z-index: 20;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.15) transparent;
+}
+
+nav::-webkit-scrollbar {
+  width: 3px;
+}
+nav::-webkit-scrollbar-track {
+  background: transparent;
+}
+nav::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 3px;
+}
+
+nav strong {
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  margin-bottom: 16px;
+  color: var(--dark);
+}
+
+nav a {
+  color: var(--grey);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  padding: 3px 0;
+  display: block;
+  border-left: 2px solid transparent;
+}
+
+nav a:hover, nav a:focus-visible {
+  color: var(--dark);
+  padding-left: 6px;
+}
+
+nav a.active {
+  color: var(--dark);
+  font-weight: 600;
+  padding-left: 8px;
+  border-left: 2px solid var(--dark);
+}
+
+main {
+  padding-top: 50px;
+  max-width: 100%;
+  min-width: 0;
+}
+
+header {
+  max-width: var(--content-max);
+}
+
+section {
+  padding-top: clamp(80px, 10vw, 130px);
+  max-width: var(--content-max);
+}
+
+h1 {
+  font-size: clamp(3.2rem, 7.5vw, 6rem);
+  font-weight: 500;
+  letter-spacing: -0.055em;
+  line-height: 0.96;
+  margin: 0 0 28px;
+}
+
+h2 {
+  font-size: clamp(2.2rem, 4.5vw, 3.8rem);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+  margin: 0 0 24px;
+}
+
+h3 {
+  font-size: clamp(1.15rem, 2vw, 1.4rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  margin: 0 0 10px;
+}
+
+p {
+  margin: 0 0 1.4em;
+  max-width: 68ch;
+  color: var(--grey);
+  font-size: 1.04rem;
+  line-height: 1.65;
+}
+
+.lead {
+  font-size: clamp(1.12rem, 2vw, 1.38rem);
+  line-height: 1.5;
+  color: var(--dark);
+  font-weight: 500;
+  margin-bottom: 28px;
+  letter-spacing: -0.015em;
+}
+
+/* Meta Data Pills */
+.meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  border-top: 1px solid var(--line);
+  margin-top: 48px;
+  padding-top: 24px;
+}
+
+.meta > div {
+  padding: 0 24px 24px 0;
+}
+
+.meta small {
+  display: block;
+  color: var(--grey);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.meta span {
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--dark);
+}
+
+.ongoing-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+  padding: 10px 16px;
+  border: 1px solid var(--dark);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--dark);
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  transition: all .25s ease;
+}
+
+.ongoing-btn::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #77b900;
+  box-shadow: 0 0 0 4px rgba(119,185,0,.15);
+}
+
+.ongoing-btn:hover {
+  background: var(--dark);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* Slot Placeholders & Responsive Aspect-Ratio Images */
+.slot {
+  margin: 34px 0;
+  background: var(--soft);
+  border-radius: 22px;
+  min-height: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 22px 24px 26px;
+  border: 1px solid var(--line);
+  position: relative;
+  overflow: hidden;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.slot:hover {
+  background: #f0f0ee;
+  border-color: rgba(0, 0, 0, 0.16);
+}
+
+.slot.wide { min-height: auto; }
+.slot.tall { min-height: auto; }
+
+.slot img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 14px;
+  margin-bottom: 18px;
+  display: block;
+  border: 1px solid var(--line);
+  background: #0d0d0d;
+}
+
+.slot.wide img {
+  height: auto;
+}
+
+.slot.tall img {
+  height: auto;
+}
+
+.slot b {
+  font-weight: 600;
+  font-size: 16.5px;
+  color: var(--dark);
+  letter-spacing: -0.02em;
+}
+
+.slot small {
+  color: var(--grey);
+  font-size: 13.5px;
+  max-width: 65ch;
+  margin-top: 6px;
+  line-height: 1.45;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin: 24px 0;
+}
+
+.pair .slot { margin: 0; }
+
+.trio {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin: 24px 0;
+}
+
+.trio .slot { margin: 0; }
+
+/* Horizontally stacked Dashboard + Add Item Modal */
+.combo-dashboard {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+  margin: 34px 0;
+  align-items: stretch;
+}
+
+.combo-dashboard .slot {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.combo-dashboard .slot-modal img {
+  max-width: 100%;
+  margin: 0 auto 18px;
+}
+
+/* 3-Column Grid */
+.cols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  overflow: hidden;
+  margin: 44px 0;
+}
+
+.cols > div {
+  background: var(--bg);
+  padding: 28px;
+}
+
+.cols p {
+  font-size: 14px;
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* Callouts, Notes & Scale */
+.note, .callout {
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 22px 24px;
+  color: var(--grey);
+  font-size: 14.5px;
+  margin: 32px 0;
+  line-height: 1.55;
+}
+
+.callout {
+  border-left: 3px solid var(--dark);
+  border-radius: 0 16px 16px 0;
+}
+
+.callout p, .note p { margin: 0; }
+
+.scale {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  margin: 34px 0;
+  text-align: center;
+  font-size: 13.5px;
+}
+
+.scale div {
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 20px 8px;
+}
+
+.scale b {
+  display: block;
+  font-size: 24px;
+  font-weight: 500;
+  margin-bottom: 6px;
+  letter-spacing: -0.04em;
+  color: var(--dark);
+}
+
+/* Tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  margin: 32px 0;
+  display: table;
+  overflow-x: auto;
+}
+
+th, td {
+  text-align: left;
+  padding: 16px 20px 16px 0;
+  border-top: 1px solid var(--line);
+  vertical-align: top;
+}
+
+th {
+  color: var(--grey);
+  font-weight: 500;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+td { color: var(--dark); line-height: 1.5; }
+
+/* Research Pillar Cards */
+.pillar-card {
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: #fff;
+  padding: 24px;
+  margin: 18px 0;
+}
+
+.pillar-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.pillar-badge {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  background: var(--soft);
+  padding: 4px 10px;
+  border-radius: 999px;
+  color: var(--dark);
+}
+
+.pillar-items-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.pillar-items-list li {
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 48px 1fr auto;
+  align-items: center;
+  font-size: 14px;
+  gap: 12px;
+}
+
+.pillar-items-list li .p-num {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--grey);
+}
+
+.pillar-items-list li .p-tag {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  background: var(--soft);
+  padding: 3px 8px;
+  border-radius: 6px;
+  color: var(--grey);
+}
+
+/* Personas & Journey */
+.persona-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  overflow: hidden;
+  margin: 34px 0;
+}
+
+.info-card {
+  background: var(--bg);
+  padding: 28px;
+  min-width: 0;
+}
+
+.info-card .tag {
+  display: inline-block;
+  margin-bottom: 16px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--grey);
+}
+
+.info-card ul {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--grey);
+  font-size: 14px;
+}
+
+.info-card li { margin: 6px 0; }
+
+.journey {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 34px 0;
+}
+
+.journey > div {
+  background: var(--bg);
+  padding: 20px;
+  min-width: 0;
+}
+
+.journey b {
+  display: block;
+  color: var(--grey);
+  font-size: 10px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.journey strong {
+  display: block;
+  font-size: 14.5px;
+  margin-bottom: 8px;
+  color: var(--dark);
+}
+
+.journey span {
+  display: block;
+  color: var(--grey);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+/* Flow line */
+.flow-line {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 34px 0;
+}
+
+.flow-step {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--bg);
+  padding: 22px;
+  position: relative;
+}
+
+.flow-step:not(:last-child)::after {
+  content: '→';
+  position: absolute;
+  right: -15px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 20px;
+  height: 20px;
+  background: var(--bg);
+  color: var(--grey);
+  text-align: center;
+  line-height: 20px;
+}
+
+.flow-step b {
+  display: block;
+  color: var(--grey);
+  font-size: 10.5px;
+  margin-bottom: 6px;
+}
+
+.flow-step span {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--dark);
+}
+
+.flow-step small {
+  display: block;
+  margin-top: 6px;
+  color: var(--grey);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* Brand Swatches */
+.sw {
+  display: flex;
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 34px 0;
+}
+
+.sw div {
+  flex: 1;
+  min-height: 105px;
+  padding: 20px;
+  font-weight: 600;
+  font-size: 14px;
+  display: flex;
+  align-items: flex-end;
+}
+
+/* Design System Specimen */
+.ds-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin: 34px 0;
+}
+
+.ds-card {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 26px;
+}
+
+.ds-card .eyebrow {
+  color: var(--grey);
+  font-size: 11px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.ds-type {
+  font-family: 'Fugaz One', system-ui, sans-serif;
+  font-size: clamp(40px, 6vw, 68px);
+  line-height: 1;
+  margin: 16px 0 8px;
+  color: var(--dark);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.ds-body {
+  color: var(--grey);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.ds-scale {
+  margin-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.ds-scale > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+}
+
+.ds-scale strong { color: var(--dark); }
+.ds-scale span { color: var(--grey); }
+
+.ds-swatches {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.ds-swatch {
+  min-height: 72px;
+  padding: 10px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.ds-swatch span { font-weight: 500; opacity: .8; font-size: 10px; }
+
+.ds-ratio {
+  display: grid;
+  grid-template-columns: 8fr 1.5fr .35fr .35fr;
+  gap: 2px;
+  margin-top: 16px;
+  min-height: 32px;
+  border-radius: 999px;
+  overflow: hidden;
+  font-size: 9.5px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.ds-ratio span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+}
+
+.ds-ratio .neutral { background: #242424; color: #fff; }
+.ds-ratio .green { background: #C8FF24; color: #000; }
+.ds-ratio .purple { background: #5B4BE7; color: #fff; }
+.ds-ratio .functional { background: #FF4D4D; color: #fff; }
+
+.ds-note {
+  margin-top: 12px;
+  color: var(--grey);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+/* Hierarchy & Decision Log */
+.hierarchy {
+  margin: 30px 0;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 20px;
+  background: var(--bg);
+}
+
+.h-row {
+  display: grid;
+  grid-template-columns: 105px minmax(0, 1fr) 85px;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.h-row:last-child { border-bottom: 0; }
+.h-rank { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--grey); }
+.h-main strong { display: block; font-size: 14.5px; color: var(--dark); }
+.h-main span { color: var(--grey); font-size: 13px; }
+.h-weight { text-align: right; font-size: 12px; font-weight: 700; color: var(--grey); }
+
+.log {
+  border-left: 2px solid var(--dark);
+  padding-left: 24px;
+  margin: 34px 0;
+}
+
+.log dl {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 10px 18px;
+  margin: 18px 0 0;
+  font-size: 14px;
+}
+
+.log dt {
+  color: var(--grey);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.log dd {
+  margin: 0;
+  color: var(--dark);
+}
+
+/* SVG Diagrams */
+.diagram {
+  margin: 34px 0;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--soft);
+  padding: clamp(18px, 3vw, 30px);
+  overflow: hidden;
+}
+
+.diagram svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.diagram .d-label { font: 600 11px 'Instrument Sans', system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; fill: #737373; }
+.diagram .d-title { font: 600 15px 'Instrument Sans', system-ui, sans-serif; fill: #141414; }
+.diagram .d-copy { font: 400 11.5px 'Instrument Sans', system-ui, sans-serif; fill: #737373; }
+.diagram .d-box { fill: #fff; stroke: rgba(0,0,0,.12); }
+.diagram .d-dark { fill: #141414; }
+.diagram .d-lime { fill: #C8FF24; stroke: rgba(0,0,0,.15); }
+.diagram .d-purple { fill: #5B4BE7; }
+.diagram .d-line { stroke: #737373; stroke-width: 1.25; }
+.diagram .d-dash { stroke: #9a9a9a; stroke-width: 1.2; stroke-dasharray: 4 4; }
+
+footer {
+  grid-column: 1 / -1;
+  border-top: 1px solid var(--line);
+  padding: 60px 0;
+  margin-top: 80px;
+  color: var(--grey);
+  font-size: 14px;
+  text-align: center;
+}
+
+/* Responsive layout */
+@media (max-width: 900px) {
+  .layout-wrapper { display: block; padding: 0 20px 64px; }
+  nav {
+    width: calc(100% + 40px);
+    margin-left: -20px;
+    margin-right: -20px;
+    position: -webkit-sticky;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    overflow-x: auto;
+    overflow-y: hidden;
+    max-height: none;
+    align-self: auto;
+    flex-direction: row;
+    white-space: nowrap;
+    background: rgba(253, 253, 252, .97);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+    padding: 14px 20px;
+    gap: 16px;
+  }
+  nav strong { margin-bottom: 0; font-size: 18px; margin-right: 12px; }
+  nav a { font-size: 13px; border-left: none; padding: 4px 2px; border-bottom: 2px solid transparent; }
+  nav a:hover, nav a:focus-visible { padding-left: 0; }
+  nav a.active {
+    padding-left: 0;
+    border-left: none;
+    border-bottom: 2px solid var(--dark);
+  }
+  main { padding-top: 32px; }
+  section { padding-top: 72px; }
+  .cols, .pair, .trio, .persona-grid, .ds-grid, .combo-dashboard { grid-template-columns: 1fr !important; }
+  .flow-line { grid-template-columns: 1fr; gap: 8px; }
+  .flow-step:not(:last-child)::after { content: '↓'; right: auto; left: 50%; top: auto; bottom: -15px; transform: translateX(-50%); }
+  .journey { grid-template-columns: 1fr; }
+  .slot, .slot.wide, .slot.tall { min-height: auto; padding: 18px; }
+  .slot img, .slot.wide img, .slot.tall img { height: auto; }
+}
+
+@media (max-width: 560px) {
+  .meta { grid-template-columns: 1fr; }
+  .sw { display: grid; grid-template-columns: 1fr 1fr; }
+  .ds-swatches { grid-template-columns: repeat(2, 1fr); }
+  .scale { grid-template-columns: repeat(2, 1fr); }
+  .log dl { grid-template-columns: 1fr; }
+  .pillar-items-list li { grid-template-columns: 36px 1fr; }
+  .pillar-items-list li .p-tag { grid-column: 2; justify-self: start; }
+}
+</style>
+</head>
+<body>
+
+<div class="layout-wrapper">
+  
+  <!-- LEFT SIDE NAVIGATION -->
+  <nav aria-label="Case Study Navigation">
+    <strong>Dibz</strong>
+    <a href="#problem">Problem</a>
+    <a href="#research">Research</a>
+    <a href="#flow">Architecture &amp; Flow</a>
+    <a href="#personas">Personas</a>
+    <a href="#journey">Journey</a>
+    <a href="#scope">Scope</a>
+    <a href="#brand">Brand</a>
+    <a href="#system">System</a>
+    <a href="#onboarding">Onboarding</a>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#roadmap">Roadmap</a>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main>
+    <header>
+      <h1>Dibz</h1>
+      <p class="lead">Taking a 0→1 smart retail ecosystem from product positioning and brand geometry to dual-sided onboarding, design system architecture, and the live vendor command center.</p>
+      <p>Know where. Go there. Discover, identify, buy, and skip the queue.</p>
+      
+      <div class="meta">
+        <div><small>Role</small><span>Lead Product Designer (0→1 End-to-End)</span></div>
+        <div><small>Deliverables</small><span>Product Strategy, Brand Identity, Design System, Wireframes, High-Fidelity UI</span></div>
+        <div><small>Completed Surfaces</small><span>Customer &amp; Vendor Auth/Carousels, 5-Step Vendor Setup, Modals, Vendor Dashboard</span></div>
+        <div><small>Status</small><span>Active 0→1 Product · Core Flows &amp; Vendor Portal Complete</span></div>
+      </div>
+      <a class="ongoing-btn" href="#roadmap" aria-label="Ongoing project, view what is in active progress">Ongoing product · actively evolving</a>
+    </header>
+
+    <!-- 01 PROBLEM -->
+    <section id="problem">
+      <h2>Shopping should not feel like a search mission.</h2>
+      <p class="lead">Dibz started from a dual-sided friction in physical retail: shoppers lose hours walking store-to-store just to check if an item is in stock—only to wait in a checkout queue—while store operators run on instinct because legacy POS tools are disconnected from real-time floor discovery.</p>
+      
+      <div class="cols">
+        <div>
+          <h3>For shoppers</h3>
+          <p>Finding a specific item in a mall means walking floor-to-floor without knowing stock availability, exact aisle location, or whether a store two doors down carries a better option.</p>
+        </div>
+        <div>
+          <h3>For vendors</h3>
+          <p>Independent and mall-based merchants need a fast way to manage stock, offline sales, and store maps without drowning in complex enterprise ERP software built for IT teams.</p>
+        </div>
+        <div>
+          <h3>The opportunity</h3>
+          <p>Connect both sides through one live layer: shoppers verify stock before visiting and self-checkout via QR, while vendors get a zero-training workspace that syncs every sale automatically.</p>
+        </div>
+      </div>
+
+      <p>My core design challenge was bridging two contrasting mindsets inside one cohesive brand: high-energy, fast-paced discovery for the shopper on the move, and calm, high-contrast operational clarity for the merchant behind the counter.</p>
+      
+      <!-- SVG DIAGRAM 1: PROBLEM FRAMING & DUAL-SIDED RETAIL FRICTION -->
+      <div class="diagram" role="img" aria-label="Problem framing diagram showing shopper friction and vendor operational blindness bridged by Dibz">
+        <svg viewBox="0 0 860 410" xmlns="http://www.w3.org/2000/svg">
+          <text x="24" y="28" class="d-label">1.1 PROBLEM FRAMING / DUAL-SIDED RETAIL FRICTION &amp; THE DIBZ BRIDGE</text>
+
+          <!-- Left Column: Shopper Friction -->
+          <rect x="24" y="54" width="250" height="310" rx="18" class="d-box"/>
+          <text x="44" y="84" class="d-label">SHOPPER PAIN LOOP</text>
+          <text x="44" y="108" class="d-title">High-effort mall visits</text>
+
+          <rect x="44" y="128" width="210" height="58" rx="12" fill="#f4f4f2" stroke="rgba(0,0,0,0.08)"/>
+          <text x="58" y="151" class="d-title" style="font-size:13px;">01 · Pre-visit blind spot</text>
+          <text x="58" y="170" class="d-copy">Zero visibility into live shelf stock</text>
+
+          <rect x="44" y="198" width="210" height="58" rx="12" fill="#f4f4f2" stroke="rgba(0,0,0,0.08)"/>
+          <text x="58" y="221" class="d-title" style="font-size:13px;">02 · Floor &amp; aisle wandering</text>
+          <text x="58" y="240" class="d-copy">Walking store-to-store to compare</text>
+
+          <rect x="44" y="268" width="210" height="74" rx="12" fill="#fff0f0" stroke="#ff4d4d" stroke-opacity="0.35"/>
+          <text x="58" y="292" class="d-title" style="font-size:13px; fill:#b32020;">03 · Checkout bottleneck</text>
+          <text x="58" y="311" class="d-copy">15–25 min billing queues cause</text>
+          <text x="58" y="326" class="d-copy">basket abandonment</text>
+
+          <!-- Center Bridge: Dibz Core Engine -->
+          <rect x="315" y="84" width="230" height="250" rx="20" class="d-dark"/>
+          <rect x="335" y="104" width="96" height="24" rx="12" class="d-lime"/>
+          <text x="348" y="120" class="d-label" style="fill:#000; font-size:10px;">DIBZ LAYER</text>
+          <text x="335" y="152" class="d-title" style="fill:#fff; font-size:17px;">Real-time retail</text>
+          <text x="335" y="172" class="d-title" style="fill:#fff; font-size:17px;">synchronization</text>
+
+          <line x1="335" y1="190" x2="525" y2="190" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+          <text x="335" y="214" class="d-copy" style="fill:#d4d4d4;">• Live SKU &amp; aisle availability</text>
+          <text x="335" y="236" class="d-copy" style="fill:#d4d4d4;">• 5-step zero-ERP store setup</text>
+          <text x="335" y="258" class="d-copy" style="fill:#d4d4d4;">• Mobile QR Scan &amp; Go checkout</text>
+          <text x="335" y="280" class="d-copy" style="fill:#d4d4d4;">• Instant offline + app ledger sync</text>
+          <text x="335" y="308" class="d-label" style="fill:#C8FF24;">KNOW WHERE · GO THERE</text>
+
+          <!-- Right Column: Vendor Friction -->
+          <rect x="586" y="54" width="250" height="310" rx="18" class="d-box"/>
+          <text x="606" y="84" class="d-label">VENDOR PAIN LOOP</text>
+          <text x="606" y="108" class="d-title">Fragmented store ops</text>
+
+          <rect x="606" y="128" width="210" height="58" rx="12" fill="#f4f4f2" stroke="rgba(0,0,0,0.08)"/>
+          <text x="620" y="151" class="d-title" style="font-size:13px;">01 · Intimidating ERP bloat</text>
+          <text x="620" y="170" class="d-copy">Steep learning curves for staff</text>
+
+          <rect x="606" y="198" width="210" height="58" rx="12" fill="#f4f4f2" stroke="rgba(0,0,0,0.08)"/>
+          <text x="620" y="221" class="d-title" style="font-size:13px;">02 · Silent stockouts</text>
+          <text x="620" y="240" class="d-copy">No automated low-stock alerts</text>
+
+          <rect x="606" y="268" width="210" height="74" rx="12" fill="#fff0f0" stroke="#ff4d4d" stroke-opacity="0.35"/>
+          <text x="620" y="292" class="d-title" style="font-size:13px; fill:#b32020;">03 · Invisible footfall intent</text>
+          <text x="620" y="311" class="d-copy">Zero data on what nearby mall</text>
+          <text x="620" y="326" class="d-copy">shoppers are searching for</text>
+
+          <!-- Connector Lines -->
+          <path d="M274 209H315M545 209H586" class="d-line"/>
+          <circle cx="315" cy="209" r="3.5" fill="#C8FF24" stroke="#141414" stroke-width="1.5"/>
+          <circle cx="545" cy="209" r="3.5" fill="#C8FF24" stroke="#141414" stroke-width="1.5"/>
+
+          <text x="24" y="392" class="d-copy">Every inventory update on the vendor portal immediately powers pre-visit discovery and self-checkout on the shopper app.</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 02 RESEARCH -->
+    <section id="research">
+      <h2>Researching the ground truth before decorating screens.</h2>
+      <p class="lead">Because Dibz is a 0→1 product, research focused on auditing existing retail software, observing store operator workflows, and quantifying which capabilities actually move the needle on day one.</p>
+
+      <div class="cols">
+        <div>
+          <h3>Field &amp; operator discovery</h3>
+          <p>Speaking with store owners revealed a clear pattern: they rarely reject digital tools because of price—they abandon them because initial catalogue setup and daily stock logging take too many clicks during peak footfall hours.</p>
+        </div>
+        <div>
+          <h3>Competitive software audit</h3>
+          <p>Existing tools split into two extremes: legacy POS billing terminals with zero shopper discovery, or consumer quick-commerce apps that bypass the physical mall experience altogether.</p>
+        </div>
+        <div>
+          <h3>Interaction benchmarking</h3>
+          <p>I studied high-craft operational tools (Linear, Shopify POS, Stripe, Notion) to learn how dense financial and inventory telemetry can feel calm, scannable, and consumer-grade.</p>
+        </div>
+      </div>
+
+      <!-- SVG DIAGRAM 2: COMPETITIVE MATRIX & EMPIRICAL CAPABILITY SCORING -->
+      <div class="diagram" role="img" aria-label="Competitive landscape matrix and empirical vendor requirement priority scores">
+        <svg viewBox="0 0 860 390" xmlns="http://www.w3.org/2000/svg">
+          <text x="24" y="28" class="d-label">2.1 RESEARCH SYNTHESIS / MARKET POSITIONING &amp; TOP VENDOR PRIORITIES (N=25 CAPABILITIES)</text>
+
+          <!-- Left Panel: 2x2 Quadrant -->
+          <rect x="24" y="50" width="380" height="295" rx="18" class="d-box"/>
+          <text x="44" y="78" class="d-title" style="font-size:14px;">Competitive Landscape Quadrant</text>
+          
+          <!-- Axes -->
+          <line x1="64" y1="205" x2="364" y2="205" class="d-dash"/>
+          <line x1="214" y1="100" x2="214" y2="310" class="d-dash"/>
+          <text x="214" y="93" text-anchor="middle" class="d-label" style="font-size:9.5px;">HIGH SHOPPER DISCOVERY &amp; WAYFINDING</text>
+          <text x="214" y="328" text-anchor="middle" class="d-label" style="font-size:9.5px;">ZERO SHOPPER VISIBILITY</text>
+          <text x="48" y="198" class="d-label" style="font-size:9px;">COMPLEX ERP</text>
+          <text x="312" y="198" class="d-label" style="font-size:9px;">SIMPLE OPS</text>
+
+          <!-- Competitor Nodes -->
+          <circle cx="125" cy="265" r="8" fill="#9a9a9a"/>
+          <text x="90" y="285" class="d-copy" style="font-size:11px;">Legacy ERP / Tally</text>
+
+          <circle cx="295" cy="255" r="8" fill="#737373"/>
+          <text x="255" y="275" class="d-copy" style="font-size:11px;">Basic Counter POS</text>
+
+          <circle cx="135" cy="145" r="8" fill="#5B4BE7"/>
+          <text x="76" y="165" class="d-copy" style="font-size:11px;">Static Mall Directories</text>
+
+          <!-- Dibz Node -->
+          <rect x="256" y="114" width="118" height="44" rx="12" class="d-dark"/>
+          <circle cx="274" cy="136" r="6" fill="#C8FF24"/>
+          <text x="288" y="135" class="d-title" style="fill:#fff; font-size:13px;">Dibz</text>
+          <text x="288" y="149" class="d-copy" style="fill:#C8FF24; font-size:10px;">Target Sweet Spot</text>
+
+          <!-- Right Panel: Top Empirical Scores -->
+          <rect x="424" y="50" width="412" height="295" rx="18" class="d-box"/>
+          <text x="446" y="78" class="d-title" style="font-size:14px;">Highest-Rated Capabilities (1–5 Essential Scale)</text>
+          <text x="446" y="96" class="d-copy">Ranked by store operators to define the Day-1 MVP</text>
+
+          <!-- Bar 1 -->
+          <text x="446" y="126" class="d-title" style="font-size:12.5px;">#06 · Unified sales, stock &amp; alert dashboard</text>
+          <text x="786" y="126" class="d-label" style="fill:#141414;">4.9 / 5</text>
+          <rect x="446" y="134" width="368" height="10" rx="5" fill="#ededeb"/>
+          <rect x="446" y="134" width="358" height="10" rx="5" fill="#141414"/>
+
+          <!-- Bar 2 -->
+          <text x="446" y="168" class="d-title" style="font-size:12.5px;">#03 · Auto inventory sync after offline/app sale</text>
+          <text x="786" y="168" class="d-label" style="fill:#141414;">4.8 / 5</text>
+          <rect x="446" y="176" width="368" height="10" rx="5" fill="#ededeb"/>
+          <rect x="446" y="176" width="348" height="10" rx="5" fill="#141414"/>
+
+          <!-- Bar 3 -->
+          <text x="446" y="210" class="d-title" style="font-size:12.5px;">#02 · Instant low-stock &amp; out-of-stock alerts</text>
+          <text x="786" y="210" class="d-label" style="fill:#141414;">4.7 / 5</text>
+          <rect x="446" y="218" width="368" height="10" rx="5" fill="#ededeb"/>
+          <rect x="446" y="218" width="338" height="10" rx="5" fill="#141414"/>
+
+          <!-- Bar 4 -->
+          <text x="446" y="252" class="d-title" style="font-size:12.5px;">#12 · Pre-visit stock verification for shoppers</text>
+          <text x="786" y="252" class="d-label" style="fill:#141414;">4.6 / 5</text>
+          <rect x="446" y="260" width="368" height="10" rx="5" fill="#ededeb"/>
+          <rect x="446" y="260" width="326" height="10" rx="5" fill="#5B4BE7"/>
+
+          <!-- Bar 5 -->
+          <text x="446" y="294" class="d-title" style="font-size:12.5px;">#19 · Mobile QR Scan &amp; Go self-checkout</text>
+          <text x="786" y="294" class="d-label" style="fill:#141414;">4.5 / 5</text>
+          <rect x="446" y="302" width="368" height="10" rx="5" fill="#ededeb"/>
+          <rect x="446" y="302" width="315" height="10" rx="5" fill="#C8FF24" stroke="#141414" stroke-width="0.6"/>
+
+          <text x="24" y="372" class="d-copy">Insight: Store operators prioritized a unified, low-friction daily ledger (#06, #03, #02) as the prerequisite to shopper discovery.</text>
+        </svg>
+      </div>
+
+      <!-- 25-FEATURE REQUIREMENTS TAXONOMY -->
+      <h3>Empirical vendor requirements: the 25 capabilities</h3>
+      <p>Before sketching interfaces, I structured a 25-capability evaluation matrix across five operational pillars. Retail operators rated each capability on a 5-point scale (1 = Not useful to 5 = Essential), directly informing what earned prime real estate on the home dashboard versus secondary views.</p>
+
+      <div class="pillar-card">
+        <div class="pillar-head">
+          <h3 style="margin:0;">Pillar 01 · Sales, Inventory &amp; Analytics</h3>
+          <span class="pillar-badge">7 Capabilities</span>
+        </div>
+        <p style="font-size:13.5px; color:var(--grey); margin-bottom:12px;">Core ledger and inventory transparency to prevent out-of-stock situations.</p>
+        <ul class="pillar-items-list">
+          <li><span class="p-num">#01</span><span>Real-time inventory tracking across shelves</span><span class="p-tag">Core Stock</span></li>
+          <li><span class="p-num">#02</span><span>Low-stock alerts to prompt timely reorders</span><span class="p-tag">Alerts</span></li>
+          <li><span class="p-num">#03</span><span>Automatic inventory updates after every sale</span><span class="p-tag">Auto-Sync</span></li>
+          <li><span class="p-num">#04</span><span>Reports on best-selling and slow-moving products</span><span class="p-tag">Velocity</span></li>
+          <li><span class="p-num">#05</span><span>Daily, weekly and monthly sales analytics</span><span class="p-tag">Analytics</span></li>
+          <li><span class="p-num">#06</span><span>One unified dashboard combining sales, stock &amp; customer interest</span><span class="p-tag">Unified View</span></li>
+          <li><span class="p-num">#07</span><span>Automatic restocking suggestions</span><span class="p-tag">Smart Assist</span></li>
+        </ul>
+      </div>
+
+      <div class="pillar-card">
+        <div class="pillar-head">
+          <h3 style="margin:0;">Pillar 02 · Offers, Marketing &amp; Discovery</h3>
+          <span class="pillar-badge">6 Capabilities</span>
+        </div>
+        <p style="font-size:13.5px; color:var(--grey); margin-bottom:12px;">Connecting physical store inventory with pre-visit shopper discovery.</p>
+        <ul class="pillar-items-list">
+          <li><span class="p-num">#08</span><span>Create and publish offers digitally without technical overhead</span><span class="p-tag">1-Click Offer</span></li>
+          <li><span class="p-num">#09</span><span>Create coupons and promotional campaigns</span><span class="p-tag">Campaigns</span></li>
+          <li><span class="p-num">#10</span><span>Discount suggestions based on sales trends</span><span class="p-tag">Smart Pricing</span></li>
+          <li><span class="p-num">#11</span><span>Let shoppers discover the store inside the mobile app</span><span class="p-tag">Discovery</span></li>
+          <li><span class="p-num">#12</span><span>Let shoppers verify product availability before visiting</span><span class="p-tag">Pre-Visit</span></li>
+          <li><span class="p-num">#13</span><span>Help shoppers navigate to the store inside the mall complex</span><span class="p-tag">Wayfinding</span></li>
+        </ul>
+      </div>
+
+      <div class="pillar-card">
+        <div class="pillar-head">
+          <h3 style="margin:0;">Pillar 03 · In-Store Shopping Experience</h3>
+          <span class="pillar-badge">5 Capabilities</span>
+        </div>
+        <p style="font-size:13.5px; color:var(--grey); margin-bottom:12px;">Guiding the shopper from the mall entrance straight to the product shelf.</p>
+        <ul class="pillar-items-list">
+          <li><span class="p-num">#14</span><span>Help shoppers locate a product inside the store (Aisle Map)</span><span class="p-tag">Aisle Map</span></li>
+          <li><span class="p-num">#15</span><span>Show current store offers to nearby shoppers</span><span class="p-tag">Live Feed</span></li>
+          <li><span class="p-num">#16</span><span>Personalized product recommendations</span><span class="p-tag">Recommendations</span></li>
+          <li><span class="p-num">#17</span><span>Natural language product &amp; SKU search</span><span class="p-tag">Smart Search</span></li>
+          <li><span class="p-num">#18</span><span>Product and price comparison between stores in the mall</span><span class="p-tag">Comparison</span></li>
+        </ul>
+      </div>
+
+      <div class="pillar-card">
+        <div class="pillar-head">
+          <h3 style="margin:0;">Pillar 04 · Billing, Checkout &amp; Sync</h3>
+          <span class="pillar-badge">3 Capabilities</span>
+        </div>
+        <p style="font-size:13.5px; color:var(--grey); margin-bottom:12px;">Eliminating physical lines through mobile self-checkout and POS sync.</p>
+        <ul class="pillar-items-list">
+          <li><span class="p-num">#19</span><span>Scan and go self-checkout in the mobile app</span><span class="p-tag">Zero-Queue</span></li>
+          <li><span class="p-num">#20</span><span>Automatic sync between self-checkout, regular billing and inventory</span><span class="p-tag">Unified API</span></li>
+          <li><span class="p-num">#21</span><span>Digital receipts and verified QR exit passes</span><span class="p-tag">QR Gate Pass</span></li>
+        </ul>
+      </div>
+
+      <div class="pillar-card">
+        <div class="pillar-head">
+          <h3 style="margin:0;">Pillar 05 · Decision Support &amp; Demand</h3>
+          <span class="pillar-badge">4 Capabilities</span>
+        </div>
+        <p style="font-size:13.5px; color:var(--grey); margin-bottom:12px;">Giving merchants visibility into uncaptured demand and shopper intent.</p>
+        <ul class="pillar-items-list">
+          <li><span class="p-num">#22</span><span>Peak shopping periods and footfall demand patterns</span><span class="p-tag">Heatmaps</span></li>
+          <li><span class="p-num">#23</span><span>Products customers search for but cannot find in stock</span><span class="p-tag">Demand Radar</span></li>
+          <li><span class="p-num">#24</span><span>Which offers generate the highest conversion interest</span><span class="p-tag">Conversion</span></li>
+          <li><span class="p-num">#25</span><span>A single platform combining discovery, stock, billing &amp; analytics</span><span class="p-tag">Full Ecosystem</span></li>
+        </ul>
+      </div>
+
+      <h3>Key research insight: progressive onboarding over configuration walls</h3>
+      <p>Retail tools routinely lose merchants during onboarding by dumping tax fields, floor maps, payment gateways, and CSV uploads onto one overwhelming screen. I restructured store activation into a progressive 5-step wizard where each screen asks for one focused commitment.</p>
+
+      <div class="scale">
+        <div><b>01</b>Account</div>
+        <div><b>02</b>Store Profile</div>
+        <div><b>03</b>Configure Store</div>
+        <div><b>04</b>Payment Method</div>
+        <div><b>05</b>List Items</div>
+      </div>
+
+      <div class="note">
+        <strong>Product scope transparency:</strong> The brand identity, design system, customer &amp; vendor onboarding carousels, authentication flows (login, sign-up, states, modals), 5-step vendor onboarding wizard, and the dark-mode vendor operational dashboard represent completed high-fidelity design work. Deep in-aisle positioning and counter hardware bridges are mapped as upcoming ecosystem milestones.
+      </div>
+    </section>
+
+    <!-- 03 ARCHITECTURE & FLOW -->
+    <section id="flow">
+      <h2>Designing the architecture and flows before polishing pixels.</h2>
+      <p class="lead">Before jumping into dark-mode UI polish, I mapped the end-to-end user flows across both roles and structured the information architecture so merchants and shoppers never hit a dead end.</p>
+      
+      <div class="flow-line" aria-label="Dibz ecosystem flow">
+        <div class="flow-step"><b>01</b><span>Discover</span><small>Start from the exact item the shopper wants, not a static mall directory.</small></div>
+        <div class="flow-step"><b>02</b><span>Identify</span><small>Verify live shelf stock, store floor, and nearby alternatives.</small></div>
+        <div class="flow-step"><b>03</b><span>Buy</span><small>Locate the item in-store without waiting for staff assistance.</small></div>
+        <div class="flow-step"><b>04</b><span>Zero-Queue</span><small>Scan barcode, pay in-app, and auto-sync with the vendor's live ledger.</small></div>
+      </div>
+
+      <!-- SVG DIAGRAM 3: DUAL-SIDED USER FLOW GRAPH -->
+      <div class="diagram" role="img" aria-label="End-to-end user flow diagram for both Customer and Vendor journeys">
+        <svg viewBox="0 0 860 440" xmlns="http://www.w3.org/2000/svg">
+          <text x="24" y="28" class="d-label">3.1 USER FLOW ARCHITECTURE / DUAL-SIDED ONBOARDING, AUTH &amp; CORE LOOP</text>
+
+          <!-- LANE 1: VENDOR FLOW -->
+          <text x="24" y="62" class="d-label" style="fill:#141414;">LANE A · VENDOR ONBOARDING, SETUP WIZARD &amp; DAILY OPERATIONS</text>
+
+          <rect x="24" y="76" width="118" height="72" rx="14" class="d-box"/>
+          <text x="38" y="98" class="d-label">ENTRY</text>
+          <text x="38" y="118" class="d-title" style="font-size:13px;">Vendor Carousel</text>
+          <text x="38" y="134" class="d-copy">Value prop slides</text>
+
+          <rect x="160" y="76" width="118" height="72" rx="14" class="d-box"/>
+          <text x="174" y="98" class="d-label">AUTH + STATES</text>
+          <text x="174" y="118" class="d-title" style="font-size:13px;">Login / Sign Up</text>
+          <text x="174" y="134" class="d-copy">OTP &amp; error modals</text>
+
+          <rect x="296" y="76" width="118" height="72" rx="14" class="d-box"/>
+          <text x="310" y="98" class="d-label">STEP 01–02</text>
+          <text x="310" y="118" class="d-title" style="font-size:13px;">Store Profile</text>
+          <text x="310" y="134" class="d-copy">Identity &amp; category</text>
+
+          <rect x="432" y="76" width="118" height="72" rx="14" class="d-box"/>
+          <text x="446" y="98" class="d-label">STEP 03–04</text>
+          <text x="446" y="118" class="d-title" style="font-size:13px;">Config &amp; Payout</text>
+          <text x="446" y="134" class="d-copy">Inventory &amp; bank</text>
+
+          <rect x="568" y="76" width="122" height="72" rx="14" class="d-box"/>
+          <text x="582" y="98" class="d-label">STEP 05 + MODAL</text>
+          <text x="582" y="118" class="d-title" style="font-size:13px;">List Items</text>
+          <text x="582" y="134" class="d-copy">Add Item modal</text>
+
+          <rect x="708" y="76" width="128" height="72" rx="14" class="d-dark"/>
+          <text x="722" y="98" class="d-label" style="fill:#C8FF24;">SETUP DONE</text>
+          <text x="722" y="118" class="d-title" style="font-size:13px; fill:#fff;">Live Dashboard</text>
+          <text x="722" y="134" class="d-copy" style="fill:#b8b8b8;">Sales &amp; stock hub</text>
+
+          <!-- Connectors Row 1 -->
+          <path d="M142 112H160M278 112H296M414 112H432M550 112H568M690 112H708" class="d-line"/>
+
+          <!-- Skip Branch on Step 03 -->
+          <path d="M491 148V172H629V148" class="d-dash" fill="none"/>
+          <text x="512" y="167" class="d-copy" style="font-size:10.5px;">Optional map/config skip path</text>
+
+          <!-- Divider -->
+          <line x1="24" y1="205" x2="836" y2="205" stroke="rgba(0,0,0,0.08)" stroke-width="1"/>
+
+          <!-- LANE 2: CUSTOMER FLOW & SYNC -->
+          <text x="24" y="236" class="d-label" style="fill:#5B4BE7;">LANE B · CUSTOMER ONBOARDING, AUTH &amp; LIVE INVENTORY INTERACTION</text>
+
+          <rect x="24" y="252" width="145" height="76" rx="14" class="d-box"/>
+          <text x="40" y="274" class="d-label">SPLASH &amp; INTRO</text>
+          <text x="40" y="294" class="d-title" style="font-size:13px;">Customer Carousel</text>
+          <text x="40" y="312" class="d-copy">110° motion sting + slides</text>
+
+          <rect x="193" y="252" width="145" height="76" rx="14" class="d-box"/>
+          <text x="209" y="274" class="d-label">CUSTOMER AUTH</text>
+          <text x="209" y="294" class="d-title" style="font-size:13px;">Login &amp; Sign Up</text>
+          <text x="209" y="312" class="d-copy">Phone OTP / Social auth</text>
+
+          <rect x="362" y="252" width="150" height="76" rx="14" class="d-box"/>
+          <text x="378" y="274" class="d-label">PRE-VISIT SEARCH</text>
+          <text x="378" y="294" class="d-title" style="font-size:13px;">Verify Store Stock</text>
+          <text x="378" y="312" class="d-copy">Pulls live listed items</text>
+
+          <rect x="536" y="252" width="145" height="76" rx="14" class="d-box"/>
+          <text x="552" y="274" class="d-label">IN-STORE</text>
+          <text x="552" y="294" class="d-title" style="font-size:13px;">Locate &amp; Scan QR</text>
+          <text x="552" y="312" class="d-copy">Self-checkout pass</text>
+
+          <rect x="705" y="252" width="131" height="76" rx="14" class="d-lime"/>
+          <text x="721" y="274" class="d-label" style="fill:#000;">REAL-TIME SYNC</text>
+          <text x="721" y="294" class="d-title" style="font-size:13px; fill:#000;">Order Logged</text>
+          <text x="721" y="312" class="d-copy" style="fill:#141414;">Updates #DIBZ feed</text>
+
+          <!-- Connectors Row 2 -->
+          <path d="M169 290H193M338 290H362M512 290H536M681 290H705" class="d-line"/>
+
+          <!-- Cross-Lane Sync Arrows -->
+          <path d="M629 148V252" class="d-dash" fill="none"/>
+          <text x="636" y="226" class="d-copy" style="font-size:10px;">Published SKUs</text>
+
+          <path d="M772 252V148" class="d-line" fill="none"/>
+          <circle cx="772" cy="148" r="3.5" fill="#C8FF24" stroke="#141414" stroke-width="1.5"/>
+          <text x="780" y="226" class="d-copy" style="font-size:10px;">Live Sale +1</text>
+
+          <text x="24" y="368" class="d-copy">Both roles begin with tailored value carousels and resilient authentication before converging on the shared inventory ledger.</text>
+          <text x="24" y="388" class="d-copy">Every modal state (Add Item, Setup Done, Add Offline Sale, Close Store) was mapped to prevent accidental data loss.</text>
+        </svg>
+      </div>
+
+      <!-- SVG DIAGRAM 4: INFORMATION ARCHITECTURE -->
+      <h3>Information architecture</h3>
+      <p>To keep the vendor portal effortless for non-technical store operators, I flattened the information architecture into five primary sidebar destinations (`Dashboard`, `Inventory`, `Transactions`, `Analytics`, `Store Map`) plus persistent global triggers (`Search Anything`, Date Filter, and `+ Add Sale`).</p>
+
+      <div class="diagram" role="img" aria-label="Information architecture sitemap of the Dibz platform">
+        <svg viewBox="0 0 860 380" xmlns="http://www.w3.org/2000/svg">
+          <text x="24" y="28" class="d-label">3.2 INFORMATION ARCHITECTURE / VENDOR WEB PORTAL &amp; GLOBAL OVERLAYS</text>
+
+          <!-- Root Node -->
+          <rect x="310" y="48" width="240" height="52" rx="14" class="d-dark"/>
+          <text x="332" y="71" class="d-label" style="fill:#C8FF24;">ROOT WORKSPACE</text>
+          <text x="332" y="88" class="d-title" style="fill:#fff; font-size:14px;">Dibz For Vendors Shell</text>
+
+          <!-- Stem lines -->
+          <path d="M430 100V128M95 128H765M95 128V148M262 128V148M430 128V148M598 128V148M765 128V148" class="d-line" fill="none"/>
+
+          <!-- Col 1: Dashboard -->
+          <rect x="24" y="148" width="142" height="175" rx="14" class="d-box"/>
+          <rect x="38" y="162" width="68" height="18" rx="9" class="d-lime"/>
+          <text x="46" y="174" class="d-label" style="font-size:9px; fill:#000;">01 · HOME</text>
+          <text x="38" y="198" class="d-title" style="font-size:14px;">Dashboard</text>
+          <text x="38" y="220" class="d-copy">• 4 Live KPI Cards</text>
+          <text x="38" y="238" class="d-copy">• Sales Overview (7D)</text>
+          <text x="38" y="256" class="d-copy">• Recent Activity Feed</text>
+          <text x="38" y="274" class="d-copy">• Best Sellers Rank</text>
+          <text x="38" y="292" class="d-copy">• Quick Actions &amp; Tips</text>
+
+          <!-- Col 2: Inventory -->
+          <rect x="191" y="148" width="142" height="175" rx="14" class="d-box"/>
+          <text x="205" y="174" class="d-label" style="font-size:9.5px;">02 · CATALOGUE</text>
+          <text x="205" y="198" class="d-title" style="font-size:14px;">Inventory</text>
+          <text x="205" y="220" class="d-copy">• Listed Items (1,344)</text>
+          <text x="205" y="238" class="d-copy">• Low Stock Filter (95)</text>
+          <text x="205" y="256" class="d-copy">• Out of Stock (20)</text>
+          <text x="205" y="274" class="d-copy">• Add / Edit Item Modal</text>
+          <text x="205" y="292" class="d-copy">• Bulk CSV Import</text>
+
+          <!-- Col 3: Transactions -->
+          <rect x="359" y="148" width="142" height="175" rx="14" class="d-box"/>
+          <text x="373" y="174" class="d-label" style="font-size:9.5px;">03 · LEDGER</text>
+          <text x="373" y="198" class="d-title" style="font-size:14px;">Transactions</text>
+          <text x="373" y="220" class="d-copy">• App Scan &amp; Go Orders</text>
+          <text x="373" y="238" class="d-copy">• Offline Counter Sales</text>
+          <text x="373" y="256" class="d-copy">• QR Receipt Verification</text>
+          <text x="373" y="274" class="d-copy">• Payout Settlements</text>
+          <text x="373" y="292" class="d-copy">• Refund / Void States</text>
+
+          <!-- Col 4: Analytics -->
+          <rect x="527" y="148" width="142" height="175" rx="14" class="d-box"/>
+          <text x="541" y="174" class="d-label" style="font-size:9.5px;">04 · INSIGHTS</text>
+          <text x="541" y="198" class="d-title" style="font-size:14px;">Analytics</text>
+          <text x="541" y="220" class="d-copy">• 7D / 30D / 90D Trends</text>
+          <text x="541" y="238" class="d-copy">• Category Velocity</text>
+          <text x="541" y="256" class="d-copy">• Uncaptured Searches</text>
+          <text x="541" y="274" class="d-copy">• Offer Conversion</text>
+          <text x="541" y="292" class="d-copy">• Peak Footfall Hours</text>
+
+          <!-- Col 5: Store Map & Settings -->
+          <rect x="694" y="148" width="142" height="175" rx="14" class="d-box"/>
+          <text x="708" y="174" class="d-label" style="font-size:9.5px;">05 · SPATIAL &amp; OPS</text>
+          <text x="708" y="198" class="d-title" style="font-size:14px;">Store Map</text>
+          <text x="708" y="220" class="d-copy">• Aisle &amp; Zone Grid</text>
+          <text x="708" y="238" class="d-copy">• Shelf Tag Mapping</text>
+          <text x="708" y="256" class="d-copy">• Store Profile Settings</text>
+          <text x="708" y="274" class="d-copy">• Open / Close Toggle</text>
+          <text x="708" y="292" class="d-copy">• Staff Permissions</text>
+
+          <text x="24" y="356" class="d-copy">Global Persistent Actions: Command Search ("Search Anything"), Date Range Picker, "+ Add Sale" Modal, and Notifications.</text>
+        </svg>
+      </div>
+
+      <!-- SCREENSHOT SLOT: Wireframes of Vendor Onboarding -->
+      <figure class="slot wide">
+        <img src="/dibz case study photos/onboaridng wireframes initial.png" onerror="if(!this.dataset.retry){this.dataset.retry='1';this.src='/dibz case study photos/onboaridng wireframes initial.png';}" alt="Vendor onboarding wireframes initial sketches and layout exploration" loading="lazy">
+        <b>3.3 Low-fidelity wireframes: Vendor onboarding &amp; layout explorations</b>
+        <small>Early structural wireframes mapping the 5-step vendor setup wizard, form validation groupings, and dashboard card density before applying the dark-mode visual system.</small>
+      </figure>
+    </section>
+
+    <!-- 04 PERSONAS -->
+    <section id="personas">
+      <h2>Three people, three different jobs.</h2>
+      <p class="lead">These working proto-personas anchored every layout decision, ensuring each surface matched the environment and time pressure of the person using it.</p>
+
+      <div class="persona-grid">
+        <div class="info-card">
+          <span class="tag">Proto-persona · Shopper</span>
+          <h3>The purposeful shopper</h3>
+          <p>They know what they want and refuse to spend an afternoon wandering blindly across four mall floors.</p>
+          <ul>
+            <li>Needs immediate stock availability signals before heading out</li>
+            <li>Needs exact store floor and aisle context</li>
+            <li>Wants mobile Scan &amp; Go to skip weekend billing queues</li>
+          </ul>
+        </div>
+
+        <div class="info-card">
+          <span class="tag">Proto-persona · Vendor</span>
+          <h3>The store operator</h3>
+          <p>They need Dibz to fit smoothly into daily shop operations without demanding IT training or complex setup.</p>
+          <ul>
+            <li>Needs a familiar, step-by-step onboarding wizard</li>
+            <li>Needs real-time collection, items sold, and low-stock visibility</li>
+            <li>Needs 1-click access to log offline counter sales and add items</li>
+          </ul>
+        </div>
+
+        <div class="info-card">
+          <span class="tag">Proto-persona · Counter staff</span>
+          <h3>The checkout operator</h3>
+          <p>They work the physical counter where transaction speed, live order verification, and stock accuracy matter most.</p>
+          <ul>
+            <li>Needs instant visibility into incoming `#DIBZ` mobile orders</li>
+            <li>Needs fast offline sale entry without digging through menus</li>
+            <li>Needs automatic inventory deduction across both channels</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="note">
+        <strong>Design implication:</strong> A single brand connects the ecosystem, but visual intensity adapts by role. Customer onboarding and discovery lean into energetic Electric Lime motion, while the vendor workspace uses calm dark surfaces (`#0A0A0A`–`#141414`) where bright colour only appears when an action or alert requires attention.
+      </div>
+    </section>
+
+    <!-- 05 JOURNEY -->
+    <section id="journey">
+      <h2>The journey is bigger than the app screen.</h2>
+      <p class="lead">Dibz is choreographed across the entire physical shopping trip—connecting pre-visit intent at home with in-store navigation and counter-free exit.</p>
+
+      <div class="journey">
+        <div>
+          <b>Before the visit</b>
+          <strong>Know what is there</strong>
+          <span>Search items, verify live store stock, and confirm availability before leaving home.</span>
+        </div>
+        <div>
+          <b>Arrive</b>
+          <strong>Know where to go</strong>
+          <span>Navigate directly to the right mall floor and storefront without aimless walking.</span>
+        </div>
+        <div>
+          <b>Inside</b>
+          <strong>Find the item</strong>
+          <span>Locate products via store zone mapping and live stock indicators.</span>
+        </div>
+        <div>
+          <b>Compare</b>
+          <strong>Decide with context</strong>
+          <span>Check active in-store offers and compare options across nearby merchants.</span>
+        </div>
+        <div>
+          <b>Checkout</b>
+          <strong>Move with zero queue</strong>
+          <span>Scan the barcode, pay digitally, and trigger an instant order log on the vendor's dashboard.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 SCOPE -->
+    <section id="scope">
+      <h2>One ecosystem, three connected surfaces.</h2>
+      <p class="lead">Dibz operates as a synchronized retail network where customer discovery, merchant inventory, and counter billing read and write to the same live ledger.</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Surface</th>
+            <th>Target User</th>
+            <th>Role in Ecosystem &amp; Design Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Vendor Web Portal</strong></td>
+            <td>Store owners &amp; managers</td>
+            <td><strong>Designed (High-Fidelity):</strong> Onboarding carousel, Login/Sign-up + validation states, 5-step store setup wizard, Add Item modal, and full Dark-Mode Operational Dashboard.</td>
+          </tr>
+          <tr>
+            <td><strong>Shopper Mobile App</strong></td>
+            <td>Mall visitors &amp; shoppers</td>
+            <td><strong>Entry Flow Designed / Core Discovery Ongoing:</strong> Animated splash screen, Customer onboarding carousel, Login &amp; Sign-up flow complete; in-mall search and Scan &amp; Go flows in active iteration.</td>
+          </tr>
+          <tr>
+            <td><strong>Billing &amp; Offline Sync</strong></td>
+            <td>Counter checkout staff</td>
+            <td><strong>Integrated via Dashboard Quick Actions:</strong> Direct `Add Sale` CTA and `List Offline Sale` workflow built directly into the vendor command center.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- ARCHITECTURE SVG DIAGRAM -->
+      <div class="diagram" role="img" aria-label="Dibz ecosystem system diagram">
+        <svg viewBox="0 0 820 360" xmlns="http://www.w3.org/2000/svg">
+          <text x="20" y="24" class="d-label">6.1 SYSTEM ARCHITECTURE / SHARED RETAIL LEDGER</text>
+          <rect x="25" y="58" width="220" height="105" rx="18" class="d-box"/>
+          <text x="45" y="90" class="d-title">Shopper mobile app</text>
+          <text x="45" y="115" class="d-copy">Onboarding · auth · discovery</text>
+          <text x="45" y="135" class="d-copy">maps · comparison · Scan &amp; Go</text>
+          
+          <rect x="300" y="58" width="220" height="105" rx="18" class="d-box"/>
+          <text x="320" y="90" class="d-title">Shared backend engine</text>
+          <text x="320" y="115" class="d-copy">Catalogue · inventory · orders</text>
+          <text x="320" y="135" class="d-copy">real-time stock &amp; alert sync</text>
+          
+          <rect x="575" y="58" width="220" height="105" rx="18" class="d-box"/>
+          <text x="595" y="90" class="d-title">Vendor web portal</text>
+          <text x="595" y="115" class="d-copy">5-step setup · live dashboard</text>
+          <text x="595" y="135" class="d-copy">stock alerts · sales analytics</text>
+          
+          <rect x="300" y="235" width="220" height="95" rx="18" class="d-dark"/>
+          <text x="320" y="267" class="d-title" style="fill:#fff">Counter &amp; offline billing</text>
+          <text x="320" y="292" class="d-copy" style="fill:#b8b8b8">Add Sale · QR pass · instant deduction</text>
+          
+          <path d="M245 110H300M520 110H575M410 163V235" class="d-line" fill="none"/>
+          <circle cx="300" cy="110" r="3.5" fill="#141414"/>
+          <circle cx="520" cy="110" r="3.5" fill="#141414"/>
+          <circle cx="410" cy="235" r="3.5" fill="#C8FF24" stroke="#141414" stroke-width="1.5"/>
+          
+          <text x="25" y="345" class="d-copy">One unified data layer ensures an item bought at the physical counter never shows as available in the app.</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 07 BRAND -->
+    <section id="brand">
+      <h2>A brand engineered for speed, tested on real home screens.</h2>
+      <p class="lead">Calling "dibs" on something means claiming it first. I wanted the visual identity to capture that exact momentum—fast, unmistakable, and built around the promise: "Know where. Go there."</p>
+
+      <div class="sw">
+        <div style="background:#000; color:#fff;">#000000<br><span style="font-weight:400;font-size:11px;opacity:.7;">Primary Carbon Black</span></div>
+        <div style="background:#C8FF24; color:#000;">#C8FF24<br><span style="font-weight:400;font-size:11px;opacity:.8;">Electric Lime (Brand Primary)</span></div>
+        <div style="background:#5B4BE7; color:#fff;">#5B4BE7<br><span style="font-weight:400;font-size:11px;opacity:.8;">Accent Electric Purple</span></div>
+      </div>
+
+      <h3>From paper sketches to Figma: inside the branding exploration</h3>
+      <p>The logo design began with rapid pencil sketches on paper—capturing silhouettes of fast-moving shopping carts, kinetic motion lines, and bold typographic marks before moving into vector tools. Once on canvas, I ran an intensive divergence-and-convergence exploration: testing mascots, slant angles, display typefaces, and real-world mobile dock legibility:</p>
+
+      <div class="cols">
+        <div>
+          <h3>Why I killed the mascot</h3>
+          <p>Early moodboards explored a playful "Gremlin" mascot concept. While memorable for consumer social media, it undermined trust on the vendor billing and inventory side. Pivoting to a sharp geometric mark gave Dibz credibility across both surfaces.</p>
+        </div>
+        <div>
+          <h3>The 110° slant geometry</h3>
+          <p>I tested construction grids at 0° upright versus a <strong>110° forward slant</strong>. The 110° angle turned a static shape into a triple-read glyph: a lowercase <strong>"d"</strong>, a speeding <strong>shopping trolley</strong>, and an exclamation mark (<strong>!</strong>).</p>
+        </div>
+        <div>
+          <h3>Home screen squint tests</h3>
+          <p>A logo does not live in a giant Figma frame—it lives at 60×60px on a crowded phone screen. I mocked up 11 icon variants directly inside iOS and Android docks next to Spotify, Safari, and Apple Music, scoring each out of 5 for instant recognizability.</p>
+        </div>
+      </div>
+
+      <div class="log">
+        <h3>Brand &amp; typography decision log</h3>
+        <dl>
+          <dt>Origin</dt><dd>Started with raw paper sketches exploring trolley silhouettes and forward momentum, translating the strongest sketch into the 110° geometric vector mark.</dd>
+          <dt>Exploration</dt><dd>Tested 5 display typefaces alongside the 110° mark: <em>Aldrich, Alan Sans, Anta, Badeen Display,</em> and <em>Fugaz One</em>.</dd>
+          <dt>Why Fugaz One</dt><dd>Its natural italic slant locks into the exact forward trajectory of the trolley glyph, giving the wordmark kinetic energy without custom-lettering overhead.</dd>
+          <dt>Why Satoshi</dt><dd>Paired <em>Satoshi</em> as the UI workhorse because dense vendor tables, currency figures (`₹ 18,240`), and form inputs demand clean geometric neutrality.</dd>
+          <dt>Icon Verdict</dt><dd>Electric Lime (`#C8FF24`) glyph on Carbon Black (`#000000`) and vice-versa scored `4/5` in dock contrast tests, beating purple-on-white variants (`0.5/5`–`1/5`).</dd>
+        </dl>
+      </div>
+
+      <!-- SCREENSHOT SLOTS: Brand Brainstorming & Final Identity -->
+      <figure class="slot wide">
+        <img src="/dibz case study photos/branding brainstorming.png" onerror="if(!this.dataset.retry){this.dataset.retry='1';this.src='/dibz case study photos/branding brainstorming.png';}" alt="Icon and branding brainstorming Figma exploration canvas" loading="lazy">
+        <b>4.1 Icon &amp; branding brainstorming canvas (Moodboard, Gremlin mascot test &amp; iOS/Android dock ratings)</b>
+        <small>Raw Figma exploration board showing colour pairing trials, 0° vs. 110° line slant geometry, typeface candidates (Aldrich, Alan Sans, Anta, Badeen Display, Fugaz One), and real-world phone dock recognizability scores.</small>
+      </figure>
+
+      <div class="pair">
+        <figure class="slot">
+          <img src="/dibz case study photos/brand bento.png" onerror="if(!this.dataset.retry){this.dataset.retry='1';this.src='/dibz case study photos/brand bento.png';}" alt="Final brand identity bento showcase" loading="lazy">
+          <b>4.2 Final brand identity bento &amp; visual system</b>
+          <small>Locked brand kit showcasing the #000000, #C8FF24, and #5B4BE7 system, "Know Where. Go There." typography, and repetitive pattern surfaces.</small>
+        </figure>
+        <figure class="slot">
+          <img src="/dibz case study photos/animating the splash screen prototype.png" onerror="if(!this.dataset.retry){this.dataset.retry='1';this.src='/dibz case study photos/animating the splash screen prototype.png';}" alt="Animated splash screen prototype and kinetic loading states" loading="lazy">
+          <b>4.3 Vector splash sting &amp; logo geometry prototype</b>
+          <small>Motion specification using the 110° slanted grid and custom SVG path transitions for the mobile splash screen and kinetic loading states.</small>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 08 SYSTEM -->
+    <section id="system">
+      <h2>One design language, calibrated by role intensity.</h2>
+      <p class="lead">The design system had to make the customer app and the vendor portal feel unmistakably like siblings without forcing a back-office tool to behave like a consumer promotional page.</p>
+      
+      <p>Shared colour tokens, typographic scales, border radii, and state badges create systemic unity. However, token ratios shift intentionally: customer onboarding uses vibrant lime surfaces to build excitement, while the vendor portal runs on an 85% carbon-dark canvas so store operators can work for 10 hours without visual fatigue.</p>
+
+      <div class="cols">
+        <div>
+          <h3>Tokenized foundation</h3>
+          <p>Unified dark/light surface tiers (`#000000` to `#242424`), semantic alert colours (`#FF4D4D` for out-of-stock, `#FFB800` for warnings), and 8px spatial rhythm.</p>
+        </div>
+        <div>
+          <h3>Icons &amp; illustrations</h3>
+          <p><strong>Google Material Symbols</strong> were used for interface iconography—providing crisp, standardized functional glyphs across all controls. <strong>unDraw</strong> vector illustrations were utilized for onboarding storytelling and empty states.</p>
+        </div>
+        <div>
+          <h3>High-contrast focus</h3>
+          <p>By restricting `#C8FF24` Electric Lime to 10–15% of the viewport, primary CTAs like `+ Add Sale` and active chart toggles attract the eye in milliseconds.</p>
+        </div>
+      </div>
+
+      <!-- DESIGN SYSTEM SPECIMEN -->
+      <div class="ds-grid">
+        <div class="ds-card">
+          <div class="eyebrow">Typography / Display &amp; Lockups</div>
+          <div class="ds-type">Dibz</div>
+          <div class="ds-body">Fugaz One · Regular 400 · Brand wordmark, splash headers &amp; high-energy callouts</div>
+          <div class="ds-scale">
+            <div><strong>Display XL</strong><span>64 / 40px · 400</span></div>
+            <div><strong>Display L</strong><span>48 / 32px · 400</span></div>
+            <div><strong>Brand Lockup</strong><span>28 / 24px · 400</span></div>
+          </div>
+        </div>
+
+        <div class="ds-card">
+          <div class="eyebrow">Typography / Product UI &amp; Data</div>
+          <div style="font:700 32px/1.2 'Satoshi',system-ui,sans-serif; margin:16px 0 8px; color:var(--dark);">Satoshi</div>
+          <div class="ds-body">The interface workhorse: KPI metrics, form controls, data tables, modals, and sidebar navigation.</div>
+          <div class="ds-scale">
+            <div><strong>KPI Metric XL</strong><span>36 / 28px · 700</span></div>
+            <div><strong>Section H1 / H2</strong><span>28 / 20px · 700</span></div>
+            <div><strong>Body / Input</strong><span>15 / 14px · 400–500</span></div>
+          </div>
+        </div>
+
+        <div class="ds-card">
+          <div class="eyebrow">Core Dark &amp; Neutral Surfaces</div>
+          <div class="ds-swatches">
+            <div class="ds-swatch" style="background:#000;color:#fff">Carbon<span>#000000</span></div>
+            <div class="ds-swatch" style="background:#0a0a0a;color:#fff">Canvas 900<span>#0A0A0A</span></div>
+            <div class="ds-swatch" style="background:#151515;color:#fff">Card 800<span>#151515</span></div>
+            <div class="ds-swatch" style="background:#242424;color:#fff">Stroke 700<span>#242424</span></div>
+            <div class="ds-swatch" style="background:#3a3a3a;color:#fff">Muted 600<span>#3A3A3A</span></div>
+            <div class="ds-swatch" style="background:#777;color:#fff">Label 500<span>#777777</span></div>
+            <div class="ds-swatch" style="background:#b8b8b8;color:#000">Copy 400<span>#B8B8B8</span></div>
+            <div class="ds-swatch" style="background:#fff;color:#000;border:1px solid #ddd">White<span>#FFFFFF</span></div>
+          </div>
+        </div>
+
+        <div class="ds-card">
+          <div class="eyebrow">Brand &amp; Semantic Tokens</div>
+          <div class="ds-swatches">
+            <div class="ds-swatch" style="background:#c8ff24;color:#000">Electric Lime<span>#C8FF24</span></div>
+            <div class="ds-swatch" style="background:#5b4be7;color:#fff">Accent Purple<span>#5B4BE7</span></div>
+            <div class="ds-swatch" style="background:#ff4d4d;color:#fff">Critical Red<span>#FF4D4D</span></div>
+            <div class="ds-swatch" style="background:#ffb800;color:#000">Warning Amber<span>#FFB800</span></div>
+          </div>
+          <div class="ds-ratio">
+            <span class="neutral">80–85%</span>
+            <span class="green">10–15%</span>
+            <span class="purple">2–3%</span>
+            <span class="functional">2–3%</span>
+          </div>
+          <div class="ds-note">Strict colour discipline: dark neutrals carry the workspace; Electric Lime highlights primary actions and positive trends; Critical Red isolates urgent states like "20 Items Out of Stock" and "Close Store".</div>
+        </div>
+      </div>
+
+      <!-- AI TOKEN WORKFLOW NOTE -->
+      <div class="note">
+        <strong>Figma-to-Markdown &amp; AI-Assisted Development:</strong> Once I built and locked the design system components in Figma, I fed the full visual structure, colour variables, typography scale, and states into an AI model to generate a dedicated markdown specification file (`DESIGN_SYSTEM.md`). This gave our developers a clean, machine-readable blueprint for automated design token creation (CSS/Tailwind variables) and allowed them to build with AI-assisted coding tools far more effectively and consistently.
+      </div>
+
+      <!-- SCREENSHOT SLOT: Component System -->
+      <figure class="slot wide">
+        <img src="/dibz case study photos/design system , concise.png" onerror="if(!this.dataset.retry){this.dataset.retry='1';this.src='/dibz case study photos/design system , concise.png';}" alt="Dibz design system and component library in Figma" loading="lazy">
+        <b>5.1 Design system &amp; reusable component library (Figma canvas → AI Markdown handoff)</b>
+        <small>Atomic component sheet covering button hierarchies, input validation states, step indicators, KPI metric cards, navigation pills, and modal overlays—fed to AI to generate markdown specs for automated design token creation and developer velocity.</small>
+      </figure>
+    </section>
+
+    <!-- 09 ONBOARDING & AUTHENTICATION -->
+    <section id="onboarding">
+      <h2>Dual-sided entry &amp; a 5-step vendor setup that feels effortless.</h2>
+      <p class="lead">First impressions happen before the dashboard ever loads. I designed tailored onboarding carousels and authentication flows for both customers and vendors, followed by a progressive 5-step store builder that gets a merchant live in under ten minutes.</p>
+
+      <div class="cols">
+        <div>
+          <h3>Customer &amp; vendor carousels</h3>
+          <p>Role-specific onboarding carousels set clear expectations up front—showing shoppers how to find stock and skip lines, while showing vendors how effortless digital inventory can be.</p>
+        </div>
+        <div>
+          <h3>Resilient authentication</h3>
+          <p>Complete Login and Sign-Up flows for both roles, including inline field validation, OTP verification modals, password recovery states, and friendly error handling.</p>
+        </div>
+        <div>
+          <h3>5-step progressive wizard</h3>
+          <p>Instead of dropping new vendors into an empty dashboard with 40 settings tabs, a guided wizard walks them through Account, Store Profile, Store Config, Payment, and Item Listing.</p>
+        </div>
+      </div>
+
+      <div class="log">
+        <h3>Onboarding UX decision log</h3>
+        <dl>
+          <dt>Problem</dt><dd>Merchants abandon setup when forced to configure floor maps and full SKU catalogues before seeing the product.</dd>
+          <dt>Options</dt><dd>Single long-scroll configuration page vs. a modular 5-step wizard with modal-assisted item entry.</dd>
+          <dt>Decision</dt><dd>Built a 5-step sequential flow (`Build Store Profile` → `Configure Store` → `Payment Method` → `List Items` via `Add Item Modal` → `Setup Done` state) with optional map skipping.</dd>
+          <dt>Impact</dt><dd>Separating catalogue creation into a focused `Add Item Modal` keeps the underlying wizard clean while letting vendors add their first 3–5 hero items immediately.</dd>
+        </dl>
+      </div>
+
+      <!-- SCREENSHOT SLOTS: Customer & Vendor Onboarding + Complete 5-Step Setup -->
+      <h3>Customer discovery onboarding &amp; authentication suite</h3>
+      <p>Before shoppers explore store inventory, an introductory carousel primes them on zero-queue shopping, followed by a streamlined login and sign-up flow.</p>
+
+      <div class="pair">
+        <figure class="slot">
+          <img src="/dibz case study photos/customer onboarding czrousel.png" onerror="if(!this.dataset.retry){this.dataset.retry='1';this.src='/dibz case study photos/customer onboarding czrousel.png';}" alt="Customer onboarding carousel" loading="lazy">
+          <b>6.1 Customer onboarding carousel</b>
+          <small>Value proposition walkthrough introducing live shelf stock verification, aisle-level store wayfinding, and mobile QR self-checkout.</small>
+        </figure>
+        <figure class="slot">
+          <img src="/dibz case study photos/customer login signup screens.png" onerror="if(!this.dataset.retry){this.dataset.retry='1';this.src='/dibz case study photos/customer login signup screens.png';}" alt="Customer login and sign up screens" loading="lazy">
+          <b>6.2 Customer authentication &amp; sign-up suite</b>
+          <small>Complete mobile authentication states: phone OTP verification, social login, account creation, and inline validation.</small>
+        </figure>
+      </div>
+
+      <h3>Vendor value proposition &amp; merchant portal authentication</h3>
+      <p>Vendors receive a tailored business onboarding carousel detailing automated inventory sync and footfall analytics, coupled with secure merchant credential creation.</p>
+
+      <figure class="slot wide">
+        <img src="/dibz case study photos/vendor onboarding carousel.png" onerror="if(!this.dataset.retry){this.dataset.retry='1';this.src='/dibz case study photos/vendor onboarding carousel.png';}" alt="Vendor onboarding value carousel walkthrough" loading="lazy">
+        <b>6.3 Vendor onboarding value carousel (Multi-screen flow)</b>
+        <small>Step-by-step introduction demonstrating effortless catalogue management, offline sales synchronization, and automated stock alerts.</small>
+      </figure>
+
+      <figure class="slot wide">
+        <img src="/dibz case study photos/login and signup for vendor.png" onerror="if(!this.dataset.retry){this.dataset.retry='1';this.src='/dibz case study photos/login and signup for vendor.png';}" alt="Vendor login and signup screens suite" loading="lazy">
+        <b>6.4 Vendor authentication, store registration &amp; credential recovery</b>
+        <small>Multi-screen merchant authentication flow: store verification, business email authentication, password reset states, and validation safeguards.</small>
+      </figure>
+
+      <h3>5-Step guided store setup wizard</h3>
+      <p>Instead of an intimidating wall of settings, new merchants are guided through a structured 5-step wizard to get their store live in under ten minutes.</p>
+
+      <figure class="slot wide">
+        <img src="/dibz case study photos/onboarding 1 and 2.png" onerror="if(!this.dataset.retry){this.dataset.retry='1';this.src='/dibz case study photos/onboarding 1 and 2.png';}" alt="Steps 01 and 02: Build Store Profile" loading="lazy">
+        <b>6.5 Steps 01 &amp; 02 · Store identity &amp; mall profile builder</b>
+        <small>Vendor setup screens for basic merchant credentials, store name, retail category tags, and mall unit placement.</small>
+      </figure>
+
+      <figure class="slot wide">
+        <img src="/dibz case study photos/onboarding steps 3 to end.png" onerror="if(!this.dataset.retry){this.dataset.retry='1';this.src='/dibz case study photos/onboarding steps 3 to end.png';}" alt="Steps 03 to End: Configure Store, Payment, Add Item Modal, and Setup Done" loading="lazy">
+        <b>6.6 Steps 03 to 05 · Store configuration, payout linking, catalogue modal &amp; setup complete</b>
+        <small>Panoramic walkthrough: Step 03 store configuration with optional floor map setup, Step 04 payment &amp; settlement linking, Step 05 catalogue seeding via focused Add Item Modal, and final "Setup Done" transition into the live workspace.</small>
+      </figure>
+    </section>
+
+    <!-- 10 DASHBOARD -->
+    <section id="dashboard">
+      <h2>A command center built around what a shop actually does.</h2>
+      <p class="lead">Once onboarding completes, the vendor lands in a high-contrast dark-mode workspace designed for split-second scanability during busy store hours.</p>
+
+      <div class="cols">
+        <div>
+          <h3>Act in one click</h3>
+          <p><strong>+ Add Sale</strong> sits anchored in the top-right header in solid `#C8FF24` Electric Lime, paired with a `List Offline Sale` quick action below—so logging a counter transaction never requires leaving home base.</p>
+        </div>
+        <div>
+          <h3>4-card live state pulse</h3>
+          <p>The top row answers four daily questions immediately: <strong>Today's Collection</strong> (`₹ 18,240`, `+12%`), <strong>Items Sold</strong> (`199`), <strong>Total Items</strong> (`29,810` / `1,344 Listed`), and <strong>Low Stock</strong> (`95`, with a critical red callout for `20 Items Out of Stock`).</p>
+        </div>
+        <div>
+          <h3>Velocity + live order stream</h3>
+          <p>An interactive <strong>Sales Overview</strong> curve (`7D / 30D / 90D / Custom`) sits beside a real-time <strong>Recent Activity</strong> feed (`New Order #DIBZ198283 · ₹14,200 · 2 min ago`) and ranked <strong>Best Sellers</strong>.</p>
+        </div>
+      </div>
+
+      <h3>Information hierarchy</h3>
+      <div class="hierarchy">
+        <div class="h-row">
+          <div class="h-rank">01 · Primary</div>
+          <div class="h-main"><strong>+ Add Sale · Search Anything · Date Filter</strong><span>Global command bar for immediate transaction logging and SKU lookup.</span></div>
+          <div class="h-weight">Act now</div>
+        </div>
+        <div class="h-row">
+          <div class="h-rank">02 · State KPIs</div>
+          <div class="h-main"><strong>Today's Collection · Items Sold · Total Items · Low Stock (Out of Stock Alert)</strong><span>Four-column health check with week-over-week growth badges (`+12% vs last 7 days`).</span></div>
+          <div class="h-weight">Know now</div>
+        </div>
+        <div class="h-row">
+          <div class="h-rank">03 · Trajectory</div>
+          <div class="h-main"><strong>Sales Overview (7D / 30D / 90D / Custom)</strong><span>Electric Lime revenue curve with daily hover tooltips (`Tuesday · ₹16,200`).</span></div>
+          <div class="h-weight">Understand</div>
+        </div>
+        <div class="h-row">
+          <div class="h-rank">04 · Live Stream</div>
+          <div class="h-main"><strong>Recent Activity (#DIBZ Order Feed) &amp; Best Sellers</strong><span>Live incoming order verification paired with top-moving SKUs (`Lays Blue 40g · 120 Sold · ↑ 14%`).</span></div>
+          <div class="h-weight">Verify</div>
+        </div>
+        <div class="h-row">
+          <div class="h-rank">05 · Controls</div>
+          <div class="h-main"><strong>Quick Actions (List Offline Sale · Open Inventory · Close Store) &amp; Quick Tips</strong><span>One-click operational triggers and automated weekly coaching (`Sales up by 12.5%`).</span></div>
+          <div class="h-weight">Operate</div>
+        </div>
+      </div>
+
+      <!-- SCREENSHOT SLOTS: Dashboard Command Center & Add Item Modal (Horizontally Stacked) -->
+      <div class="combo-dashboard">
+        <figure class="slot slot-dashboard">
+          <img src="/dibz case study photos/dashboard dibz.png" onerror="if(!this.dataset.retry){this.dataset.retry='1';this.src='/dibz case study photos/dashboard dibz.png';}" alt="Dibz For Vendors full dark-mode operational command center screenshot" loading="lazy">
+          <div>
+            <b>7.1 Dibz For Vendors — Full dark-mode command center</b>
+            <small>High-fidelity desktop workspace featuring the 4 primary KPI cards (Today's Collection, Items Sold, Total Items, Low Stock), 7D Sales Overview curve, real-time Recent Activity order stream, Best Sellers rank, and high-frequency Quick Actions.</small>
+          </div>
+        </figure>
+
+        <figure class="slot slot-modal">
+          <img src="/dibz case study photos/add item modal.png" onerror="if(!this.dataset.retry){this.dataset.retry='1';this.src='/dibz case study photos/add item modal.png';}" alt="Add Item focused modal overlay in vendor dashboard" loading="lazy">
+          <div>
+            <b>7.2 Focused Add Item modal</b>
+            <small>Compact, non-blocking modal overlay allowing staff to input item title, price, stock, SKU, and aisle tags without losing scroll context.</small>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 11 ROADMAP & REFLECTION -->
+    <section id="roadmap">
+      <h2>Designing a 0→1 ecosystem into existence.</h2>
+      <p class="lead">Taking Dibz from a blank canvas to a cohesive brand system, dual-sided authentication suite, 5-step vendor onboarding flow, and operational command center taught me how to balance expressive brand energy with sober operational utility.</p>
+
+      <div class="cols">
+        <div>
+          <h3>Product &amp; brand ownership</h3>
+          <p>Defined the end-to-end positioning, 25-capability prioritization, 110° brand geometry, home-screen icon testing, and dual-role colour calibration.</p>
+        </div>
+        <div>
+          <h3>System &amp; flow execution</h3>
+          <p>Built the tokenized Figma component library, low-fidelity wireframes, customer &amp; vendor onboarding carousels, auth states, and the 5-step vendor setup wizard.</p>
+        </div>
+        <div>
+          <h3>What is next on the canvas</h3>
+          <p>With the vendor portal foundation and customer entry flows complete, active design work now focuses on the interactive in-mall discovery map and mobile Scan &amp; Go checkout screens.</p>
+        </div>
+      </div>
+
+      <div class="info-card" style="margin-top:28px; border:1px solid var(--line); border-radius:22px;">
+        <span class="tag">The Team &amp; Project Status</span>
+        <h3>Built collaboratively with an active collective.</h3>
+        <p>Dibz is brought to life through close cross-functional collaboration across engineering, systems architecture, and product design alongside <strong>Chinar Singla</strong>, <strong>Akshat Jain</strong>, <strong>Achintya Narula</strong> &amp; <strong>Gaurav</strong>.</p>
+        <p style="margin-top:14px; font-size:14px; color:var(--grey); line-height:1.6;">
+          <strong>Active Development Notice:</strong> The project is currently in progress and actively being updated, so changes may be rapid and interface or documentation inconsistencies are expected as features continue to evolve.
+        </p>
+        <a class="ongoing-btn" href="#problem">Back to top · 0→1 case study</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    Dibz · 0→1 Product by Gourav with Chinar Singla, Akshat Jain, Achintya Narula &amp; Gaurav
+  </footer>
+
+</div>
+
+<script>
+  (function() {
+    const navLinks = Array.from(document.querySelectorAll('nav a[href^="#"]'));
+    if (!navLinks.length) return;
+    
+    const targets = navLinks.map(link => {
+      const id = link.getAttribute('href').slice(1);
+      const el = document.getElementById(id);
+      return { link, el };
+    }).filter(item => item.el !== null);
+
+    function updateActiveNav() {
+      const scrollPos = window.scrollY || window.pageYOffset;
+      const offsetMargin = 160;
+      let activeItem = null;
+
+      for (let i = 0; i < targets.length; i++) {
+        const top = targets[i].el.getBoundingClientRect().top + scrollPos;
+        if (scrollPos + offsetMargin >= top) {
+          activeItem = targets[i];
+        } else {
+          break;
+        }
+      }
+
+      targets.forEach(item => {
+        if (activeItem && item.link === activeItem.link) {
+          item.link.classList.add('active');
+          if (window.innerWidth <= 900) {
+            item.link.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+          }
+        } else {
+          item.link.classList.remove('active');
+        }
+      });
+    }
+
+    window.addEventListener('scroll', updateActiveNav, { passive: true });
+    window.addEventListener('resize', updateActiveNav, { passive: true });
+    updateActiveNav();
+  })();
+</script>
+
+</body>
+</html>

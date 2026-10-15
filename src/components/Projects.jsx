@@ -7,16 +7,17 @@ gsap.registerPlugin(ScrollTrigger)
 const projects = [
   {
     name: 'Dibz',
-    category: 'Brand Identity',
-    desc: 'Modern visual identity and design system.',
+    category: 'Product Design, UI/UX & Visual Identity.',
+    desc: 'Shopping & Retail Ecosystem',
     tags: ['Figma', 'Branding', 'Typography'],
     bg: '#222222',
-    status: 'Coming Soon',
-    img: '/projects/Dibz.png'
+    status: 'Ongoing',
+    img: '/projects/Dibz.png',
+    link: '/casestudy/dibz.html'
   },
   {
     name: 'Lume',
-    category: 'Mobile App Design',
+    category: 'UI/UX Design',
     desc: 'Cozy Mental Wellness & Dopamine Detox App - mood tracking and mindful habit building.',
     tags: ['Figma', 'FigJam', 'Illustrator'],
     bg: '#1a1a1a',
@@ -49,10 +50,10 @@ export default function Projects() {
   useEffect(() => {
     const ctx = gsap.context(() => {
       const cards = gsap.utils.toArray('.ps-card')
-      
+
       cards.forEach((card, i) => {
         if (i === cards.length - 1) return; // Last card doesn't scale down
-        
+
         gsap.to(card, {
           scale: 0.95,
           scrollTrigger: {
@@ -71,38 +72,54 @@ export default function Projects() {
   return (
     <section className="projects-stacked" id="projects" ref={sectionRef}>
       <div className="ps-container">
-        
+
         <div className="ps-header">
           <span className="section-label">(04) Selected Work</span>
           <h2 className="ps-title">Stuff I've Built</h2>
         </div>
 
         <div className="ps-cards-wrapper">
-          {projects.map((p, i) => (
-            <div className="ps-card" key={i}>
-              <div className="ps-card-inner" style={{ backgroundColor: p.bg }} data-cursor="View Project" data-cursor-theme="light">
-                <div className="ps-content">
-                  <div className="ps-meta">
-                    <div className="ps-meta-left">
-                      <span className="ps-num">0{i + 1}</span>
-                      <span className="ps-category">{p.category}</span>
+          {projects.map((p, i) => {
+            const CardElement = p.link ? 'a' : 'div'
+            const linkProps = p.link ? {
+              href: p.link,
+              target: '_blank',
+              rel: 'noopener noreferrer',
+              'aria-label': `View ${p.name} case study (opens in new tab)`
+            } : {}
+
+            return (
+              <div className="ps-card" key={i}>
+                <CardElement
+                  className="ps-card-inner"
+                  style={{ backgroundColor: p.bg }}
+                  data-cursor="View Project"
+                  data-cursor-theme="light"
+                  {...linkProps}
+                >
+                  <div className="ps-content">
+                    <div className="ps-meta">
+                      <div className="ps-meta-left">
+                        <span className="ps-num">0{i + 1}</span>
+                        <span className="ps-category">{p.category}</span>
+                      </div>
+                      {p.status && <span className="ps-status">{p.status}</span>}
                     </div>
-                    {p.status && <span className="ps-status">{p.status}</span>}
+                    <h3 className="ps-name">{p.name}</h3>
+                    <p className="ps-desc">{p.desc}</p>
+                    <div className="ps-tags">
+                      {p.tags.map(t => <span key={t}>{t}</span>)}
+                    </div>
                   </div>
-                  <h3 className="ps-name">{p.name}</h3>
-                  <p className="ps-desc">{p.desc}</p>
-                  <div className="ps-tags">
-                    {p.tags.map(t => <span key={t}>{t}</span>)}
+                  <div className="ps-image">
+                    <img src={p.img} alt={p.name} />
                   </div>
-                </div>
-                <div className="ps-image">
-                  <img src={p.img} alt={p.name} />
-                </div>
+                </CardElement>
               </div>
-            </div>
-          ))}
+            )
+          })}
         </div>
-        
+
       </div>
     </section>
   )
