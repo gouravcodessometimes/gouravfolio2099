@@ -407,7 +407,7 @@ img, video { display: block; max-width: 100%; }
 .music-album {
   width: 30px; height: 30px;
   border-radius: 50%;
-  background-image: url('/cover.jpg');
+  background-image: url('/cover.webp');
   background-size: cover;
   background-position: center;
   flex-shrink: 0;

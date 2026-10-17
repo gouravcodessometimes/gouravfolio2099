@@ -48,7 +48,7 @@ export default function About() {
         
         {/* ROW 1 */}
         <div className="ac-photo-wrap ac-top-anim">
-          <img src="/cover.jpg" alt="Gourav" className="ac-photo" loading="lazy" />
+          <img src="/cover.webp" alt="Gourav" className="ac-photo" loading="lazy" />
         </div>
 
         <div className="ac-text-wrap ac-top-anim">

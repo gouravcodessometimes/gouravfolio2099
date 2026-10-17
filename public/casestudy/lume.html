@@ -1,0 +1,2681 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>LUME — 0→1 Product Design &amp; Architecture Case Study</title>
+
+  <!-- Portfolio fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Fugaz+One&display=swap"
+    rel="stylesheet">
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700,900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #fdfdfc;
+      --dark: #141414;
+      --grey: #737373;
+      --muted: #9a9a9a;
+      --line: rgba(0, 0, 0, 0.09);
+      --soft: #f4f4f2;
+      --soft2: #ededeb;
+      --white: #fff;
+      --slot: rgba(0, 0, 0, 0.03);
+      --page-max: 1320px;
+      --content-max: 920px;
+
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    html {
+      scroll-padding-top: 80px;
+      scroll-behavior: smooth;
+      background: var(--bg);
+      overflow-x: clip;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--dark);
+      font-family: 'Instrument Sans', system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    /* Layout: Left nav + Right content */
+    .layout-wrapper {
+      max-width: var(--page-max);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: clamp(36px, 6vw, 96px);
+      padding: 0 clamp(18px, 4vw, 56px) 100px;
+      position: relative;
+      align-items: start;
+    }
+
+    /* Left Navigation */
+    nav {
+      position: -webkit-sticky;
+      position: sticky;
+      top: 36px;
+      align-self: start;
+      height: fit-content;
+      max-height: calc(100vh - 60px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 50px;
+      padding-bottom: 24px;
+      border-right: 1px solid var(--line);
+      padding-right: 32px;
+      z-index: 20;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(0, 0, 0, 0.15) transparent;
+    }
+
+    nav::-webkit-scrollbar {
+      width: 3px;
+    }
+
+    nav::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    nav::-webkit-scrollbar-thumb {
+      background: rgba(0, 0, 0, 0.15);
+      border-radius: 3px;
+    }
+
+    nav strong {
+      font-size: 24px;
+      font-weight: 500;
+      letter-spacing: -0.04em;
+      margin-bottom: 16px;
+      color: var(--dark);
+    }
+
+    nav a {
+      color: var(--grey);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.2s ease;
+      padding: 3px 0;
+      display: block;
+      border-left: 2px solid transparent;
+    }
+
+    nav a:hover,
+    nav a:focus-visible {
+      color: var(--dark);
+      padding-left: 6px;
+    }
+
+    nav a.active {
+      color: var(--dark);
+      font-weight: 600;
+      padding-left: 8px;
+      border-left: 2px solid var(--dark);
+    }
+
+    main {
+      padding-top: 50px;
+      max-width: 100%;
+      min-width: 0;
+    }
+
+    header {
+      max-width: var(--content-max);
+    }
+
+    section {
+      padding-top: clamp(80px, 10vw, 130px);
+      max-width: var(--content-max);
+    }
+
+    h1 {
+      font-size: clamp(3.2rem, 7.5vw, 6rem);
+      font-weight: 500;
+      letter-spacing: -0.055em;
+      line-height: 0.96;
+      margin: 0 0 28px;
+    }
+
+    h2 {
+      font-size: clamp(2.2rem, 4.5vw, 3.8rem);
+      font-weight: 500;
+      letter-spacing: -0.045em;
+      line-height: 1.05;
+      margin: 0 0 24px;
+    }
+
+    h3 {
+      font-size: clamp(1.15rem, 2vw, 1.4rem);
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      margin: 0 0 10px;
+    }
+
+    p {
+      margin: 0 0 1.4em;
+      max-width: 68ch;
+      color: var(--grey);
+      font-size: 1.04rem;
+      line-height: 1.65;
+    }
+
+    .lead {
+      font-size: clamp(1.12rem, 2vw, 1.38rem);
+      line-height: 1.5;
+      color: var(--dark);
+      font-weight: 500;
+      margin-bottom: 28px;
+      letter-spacing: -0.015em;
+    }
+
+    /* Meta Data Pills */
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0;
+      border-top: 1px solid var(--line);
+      margin-top: 48px;
+      padding-top: 24px;
+    }
+
+    .meta>div {
+      padding: 0 24px 24px 0;
+    }
+
+    .meta small {
+      display: block;
+      color: var(--grey);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .meta span {
+      font-weight: 500;
+      font-size: 15px;
+      line-height: 1.4;
+      color: var(--dark);
+    }
+
+    .ongoing-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 18px;
+      padding: 10px 16px;
+      border: 1px solid var(--dark);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--dark);
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      transition: all .25s ease;
+    }
+
+    .ongoing-btn::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #77b900;
+      box-shadow: 0 0 0 4px rgba(119, 185, 0, .15);
+    }
+
+    .ongoing-btn:hover {
+      background: var(--dark);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    /* Slot Placeholders & Responsive Aspect-Ratio Images */
+    .slot {
+      margin: 34px 0;
+      background: var(--soft);
+      border-radius: 22px;
+      min-height: auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      padding: 22px 24px 26px;
+      border: 1px solid var(--line);
+      position: relative;
+      overflow: hidden;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .slot:hover {
+      background: #f0f0ee;
+      border-color: rgba(0, 0, 0, 0.16);
+    }
+
+    .slot.wide {
+      min-height: auto;
+    }
+
+    .slot.tall {
+      min-height: auto;
+    }
+
+    .slot img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      border-radius: 14px;
+      margin-bottom: 18px;
+      display: block;
+      border: 1px solid var(--line);
+      background: #0d0d0d;
+    }
+
+    .slot.wide img {
+      height: auto;
+    }
+
+    .slot.tall img {
+      height: auto;
+    }
+
+    .slot b {
+      font-weight: 600;
+      font-size: 16.5px;
+      color: var(--dark);
+      letter-spacing: -0.02em;
+    }
+
+    .slot small {
+      color: var(--grey);
+      font-size: 13.5px;
+      max-width: 65ch;
+      margin-top: 6px;
+      line-height: 1.45;
+    }
+
+    .pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin: 24px 0;
+      align-items: stretch;
+    }
+
+    .pair .slot {
+      margin: 0;
+    }
+
+    /* Aspect-ratio calibrated column pair: Wellness Tests (16:9, ratio 1.778) + Breathing Bubbles (compact, ratio 1.258)
+   Widths proportional to aspect ratios ensure identical rendered heights without whitespace or cropping */
+    .pair-wellness-bubbles {
+      display: grid;
+      grid-template-columns: 1.778fr 1.258fr;
+      gap: 20px;
+      margin: 24px 0;
+      align-items: stretch;
+    }
+
+    .pair-wellness-bubbles .slot {
+      margin: 0;
+    }
+
+    .trio {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      margin: 24px 0;
+      align-items: stretch;
+    }
+
+    .trio .slot {
+      margin: 0;
+    }
+
+    /* Balanced 16:9 Dashboard + AI Companion Screen (Both widescreen 16:9, ratio ~1.77) */
+    .combo-dashboard {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin: 34px 0;
+      align-items: stretch;
+    }
+
+    .combo-dashboard .slot {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    .combo-dashboard .slot img {
+      width: 100%;
+      height: auto;
+      margin-bottom: 18px;
+    }
+
+    /* 3-Column Grid */
+    .cols {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      overflow: hidden;
+      margin: 44px 0;
+    }
+
+    .cols>div {
+      background: var(--bg);
+      padding: 28px;
+    }
+
+    .cols p {
+      font-size: 14px;
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    /* Callouts, Notes & Scale */
+    .note,
+    .callout {
+      background: var(--soft);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 22px 24px;
+      color: var(--grey);
+      font-size: 14.5px;
+      margin: 32px 0;
+      line-height: 1.55;
+    }
+
+    .callout {
+      border-left: 3px solid var(--dark);
+      border-radius: 0 16px 16px 0;
+    }
+
+    .callout p,
+    .note p {
+      margin: 0;
+    }
+
+    .scale {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin: 34px 0;
+      text-align: center;
+      font-size: 13.5px;
+    }
+
+    .scale div {
+      background: var(--soft);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 20px 8px;
+    }
+
+    .scale b {
+      display: block;
+      font-size: 24px;
+      font-weight: 500;
+      margin-bottom: 6px;
+      letter-spacing: -0.04em;
+      color: var(--dark);
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      margin: 32px 0;
+      display: table;
+      overflow-x: auto;
+    }
+
+    th,
+    td {
+      text-align: left;
+      padding: 16px 20px 16px 0;
+      border-top: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    th {
+      color: var(--grey);
+      font-weight: 500;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+    }
+
+    td {
+      color: var(--dark);
+      line-height: 1.5;
+    }
+
+    /* Research Pillar Cards */
+    .pillar-card {
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: #fff;
+      padding: 24px;
+      margin: 18px 0;
+    }
+
+    .pillar-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .pillar-badge {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      background: var(--soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      color: var(--dark);
+    }
+
+    .pillar-items-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .pillar-items-list li {
+      padding: 10px 0;
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 48px 1fr auto;
+      align-items: center;
+      font-size: 14px;
+      gap: 12px;
+    }
+
+    .pillar-items-list li .p-num {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--grey);
+    }
+
+    .pillar-items-list li .p-tag {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .04em;
+      background: var(--soft);
+      padding: 3px 8px;
+      border-radius: 6px;
+      color: var(--grey);
+      white-space: nowrap;
+    }
+
+    /* Personas & Journey */
+    .persona-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      overflow: hidden;
+      margin: 34px 0;
+    }
+
+    .info-card {
+      background: var(--bg);
+      padding: 28px;
+      min-width: 0;
+    }
+
+    .info-card .tag {
+      display: inline-block;
+      margin-bottom: 16px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--grey);
+    }
+
+    .info-card ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--grey);
+      font-size: 14px;
+    }
+
+    .info-card li {
+      margin: 6px 0;
+    }
+
+    .journey {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      overflow: hidden;
+      margin: 34px 0;
+    }
+
+    .journey>div {
+      background: var(--bg);
+      padding: 20px;
+      min-width: 0;
+    }
+
+    .journey b {
+      display: block;
+      color: var(--grey);
+      font-size: 10px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .journey strong {
+      display: block;
+      font-size: 14.5px;
+      margin-bottom: 8px;
+      color: var(--dark);
+    }
+
+    .journey span {
+      display: block;
+      color: var(--grey);
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+
+    /* Flow line */
+    .flow-line {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin: 34px 0;
+    }
+
+    .flow-step {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--bg);
+      padding: 22px;
+      position: relative;
+    }
+
+    .flow-step:not(:last-child)::after {
+      content: '→';
+      position: absolute;
+      right: -15px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 2;
+      width: 20px;
+      height: 20px;
+      background: var(--bg);
+      color: var(--grey);
+      text-align: center;
+      line-height: 20px;
+    }
+
+    .flow-step b {
+      display: block;
+      color: var(--grey);
+      font-size: 10.5px;
+      margin-bottom: 6px;
+    }
+
+    .flow-step span {
+      display: block;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--dark);
+    }
+
+    .flow-step small {
+      display: block;
+      margin-top: 6px;
+      color: var(--grey);
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    /* Brand Swatches */
+    .sw {
+      display: flex;
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      overflow: hidden;
+      margin: 34px 0;
+    }
+
+    .sw div {
+      flex: 1;
+      min-height: 105px;
+      padding: 20px;
+      font-weight: 600;
+      font-size: 14px;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    /* Design System Specimen */
+    .ds-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin: 34px 0;
+    }
+
+    .ds-card {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 26px;
+    }
+
+    .ds-card .eyebrow {
+      color: var(--grey);
+      font-size: 11px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .ds-type {
+      font-family: 'Satoshi', system-ui, sans-serif;
+      font-size: clamp(40px, 6vw, 64px);
+      line-height: 1;
+      margin: 16px 0 8px;
+      color: var(--dark);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+    }
+
+    .ds-body {
+      color: var(--grey);
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+
+    .ds-scale {
+      margin-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+
+    .ds-scale>div {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 13px;
+    }
+
+    .ds-scale strong {
+      color: var(--dark);
+    }
+
+    .ds-scale span {
+      color: var(--grey);
+    }
+
+    .ds-swatches {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .ds-swatch {
+      min-height: 72px;
+      padding: 10px;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .ds-swatch span {
+      font-weight: 500;
+      opacity: .8;
+      font-size: 10px;
+    }
+
+    .ds-ratio {
+      display: grid;
+      grid-template-columns: 8fr 1.4fr .3fr .3fr;
+      gap: 2px;
+      margin-top: 16px;
+      min-height: 32px;
+      border-radius: 999px;
+      overflow: hidden;
+      font-size: 9.5px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .ds-ratio span {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+    }
+
+    .ds-ratio .neutral {
+      background: #181523;
+      color: #fff;
+    }
+
+    .ds-ratio .green {
+      background: #7C5CFC;
+      color: #fff;
+    }
+
+    .ds-ratio .purple {
+      background: #10B981;
+      color: #fff;
+    }
+
+    .ds-ratio .functional {
+      background: #F59E0B;
+      color: #000;
+    }
+
+    .ds-note {
+      margin-top: 12px;
+      color: var(--grey);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    /* Hierarchy & Decision Log */
+    .hierarchy {
+      margin: 30px 0;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 20px;
+      background: var(--bg);
+    }
+
+    .h-row {
+      display: grid;
+      grid-template-columns: 105px minmax(0, 1fr) 85px;
+      gap: 12px;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .h-row:last-child {
+      border-bottom: 0;
+    }
+
+    .h-rank {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--grey);
+    }
+
+    .h-main strong {
+      display: block;
+      font-size: 14.5px;
+      color: var(--dark);
+    }
+
+    .h-main span {
+      color: var(--grey);
+      font-size: 13px;
+    }
+
+    .h-weight {
+      text-align: right;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--grey);
+    }
+
+    .log {
+      border-left: 2px solid var(--dark);
+      padding-left: 24px;
+      margin: 34px 0;
+    }
+
+    .log dl {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 10px 18px;
+      margin: 18px 0 0;
+      font-size: 14px;
+    }
+
+    .log dt {
+      color: var(--grey);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .log dd {
+      margin: 0;
+      color: var(--dark);
+    }
+
+    /* SVG Diagrams */
+    .diagram {
+      margin: 34px 0;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: var(--soft);
+      padding: clamp(18px, 3vw, 30px);
+      overflow: hidden;
+    }
+
+    .diagram svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .diagram .d-label {
+      font: 600 10.5px 'Instrument Sans', system-ui, sans-serif;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      fill: #737373;
+    }
+
+    .diagram .d-title {
+      font: 600 14px 'Instrument Sans', system-ui, sans-serif;
+      fill: #141414;
+    }
+
+    .diagram .d-copy {
+      font: 400 11.5px 'Instrument Sans', system-ui, sans-serif;
+      fill: #737373;
+    }
+
+    .diagram .d-box {
+      fill: #fff;
+      stroke: rgba(0, 0, 0, .12);
+    }
+
+    .diagram .d-dark {
+      fill: #141414;
+    }
+
+    .diagram .d-lime {
+      fill: #EDE5FF;
+      stroke: rgba(124, 92, 252, .35);
+    }
+
+    .diagram .d-purple {
+      fill: #7C5CFC;
+    }
+
+    .diagram .d-line {
+      stroke: #737373;
+      stroke-width: 1.25;
+    }
+
+    .diagram .d-dash {
+      stroke: #9a9a9a;
+      stroke-width: 1.2;
+      stroke-dasharray: 4 4;
+    }
+
+    footer {
+      grid-column: 1 / -1;
+      border-top: 1px solid var(--line);
+      padding: 60px 0;
+      margin-top: 80px;
+      color: var(--grey);
+      font-size: 14px;
+      text-align: center;
+    }
+
+    /* Responsive layout */
+    @media (max-width: 900px) {
+      .layout-wrapper {
+        display: block;
+        padding: 0 20px 64px;
+      }
+
+      nav {
+        width: calc(100% + 40px);
+        margin-left: -20px;
+        margin-right: -20px;
+        position: -webkit-sticky;
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        overflow-x: auto;
+        overflow-y: hidden;
+        max-height: none;
+        align-self: auto;
+        flex-direction: row;
+        white-space: nowrap;
+        background: rgba(253, 253, 252, .97);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+        padding: 14px 20px;
+        gap: 16px;
+      }
+
+      nav strong {
+        margin-bottom: 0;
+        font-size: 18px;
+        margin-right: 12px;
+      }
+
+      nav a {
+        font-size: 13px;
+        border-left: none;
+        padding: 4px 2px;
+        border-bottom: 2px solid transparent;
+      }
+
+      nav a:hover,
+      nav a:focus-visible {
+        padding-left: 0;
+      }
+
+      nav a.active {
+        padding-left: 0;
+        border-left: none;
+        border-bottom: 2px solid var(--dark);
+      }
+
+      main {
+        padding-top: 32px;
+      }
+
+      section {
+        padding-top: 72px;
+      }
+
+      .cols,
+      .pair,
+      .pair-wellness-bubbles,
+      .trio,
+      .persona-grid,
+      .ds-grid,
+      .combo-dashboard {
+        grid-template-columns: 1fr !important;
+      }
+
+      .flow-line {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .flow-step:not(:last-child)::after {
+        content: '↓';
+        right: auto;
+        left: 50%;
+        top: auto;
+        bottom: -15px;
+        transform: translateX(-50%);
+      }
+
+      .journey {
+        grid-template-columns: 1fr;
+      }
+
+      .slot,
+      .slot.wide,
+      .slot.tall {
+        min-height: auto;
+        padding: 18px;
+      }
+
+      .slot img,
+      .slot.wide img,
+      .slot.tall img {
+        height: auto;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .meta {
+        grid-template-columns: 1fr;
+      }
+
+      .sw {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .ds-swatches {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .scale {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .log dl {
+        grid-template-columns: 1fr;
+      }
+
+      .pillar-items-list li {
+        grid-template-columns: 36px 1fr;
+      }
+
+      .pillar-items-list li .p-tag {
+        grid-column: 2;
+        justify-self: start;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="layout-wrapper">
+
+    <!-- LEFT SIDE NAVIGATION -->
+    <nav aria-label="Case Study Navigation">
+      <strong>LUME</strong>
+      <a href="#problem">Problem</a>
+      <a href="#research">Research</a>
+      <a href="#flow">Architecture &amp; Flow</a>
+      <a href="#personas">Personas</a>
+      <a href="#journey">Journey</a>
+      <a href="#scope">Cohesion &amp; Scope</a>
+      <a href="#brand">Brand</a>
+      <a href="#system">System</a>
+      <a href="#onboarding">Journal &amp; Calm</a>
+      <a href="#dashboard">Dashboard &amp; AI</a>
+      <a href="#roadmap">Roadmap</a>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main>
+      <header>
+        <h1>LUME</h1>
+        <p class="lead">Designing and building a 0→1 local-first mental wellness and habit companion—combining private
+          journaling, freehand canvas doodling, sensory mindfulness, dopamine detox tracking, and optional Gemini AI
+          reflection without storing personal logs in the cloud.</p>
+        <p>Log your mood in one tap. Write or sketch offline. Reset high-dopamine habits on your own terms.</p>
+
+        <div class="meta">
+          <div><small>Role</small><span>UI/UX Designer &amp; Frontend Developer</span></div>
+          <div><small>Deliverables</small><span>User Research (N=20), System Architecture, Design System, Custom Vector
+              Mandalas, React/TypeScript Web App</span></div>
+          <div><small>Completed Surfaces</small><span>Auth, 12-Week Heatmap Dashboard, Write/Doodle Journal, 4-7-8
+              Breathing, Mandala &amp; Calm Flow, Detox Menu, Gemini Chat, Data Export</span></div>
+          <div><small>Status</small><span>Completed College Project</span></div>
+        </div>
+        <a class="ongoing-btn" href="#roadmap" aria-label="Completed college project, view team & summary">Completed
+          College Project</a>
+      </header>
+
+      <!-- 01 PROBLEM -->
+      <section id="problem">
+        <h2>Self-care apps should not require a cloud account for your private thoughts.</h2>
+        <p class="lead">LUME started from a recurring friction we observed among students and shift workers: the people
+          who need a daily mental reset the most quit wellness apps within days because existing tools demand cloud
+          sign-ins for private journals, push noisy streak notifications, or split mood tracking and habit resets across
+          four separate apps.</p>
+
+        <div class="cols">
+          <div>
+            <h3>Cloud privacy distrust</h3>
+            <p>People hesitate to write honest journal entries or log low moods when they know their personal entries
+              are synced to third-party remote databases.</p>
+          </div>
+          <div>
+            <h3>Blank-page fatigue</h3>
+            <p>Traditional journaling apps expect long text entries every night. When users are exhausted from classes
+              or shifts, a blank text cursor feels like homework.</p>
+          </div>
+          <div>
+            <h3>The LUME approach</h3>
+            <p>Isolate login credentials from personal logs: keep 100% of journals, doodles, moods, and detox streaks in
+              browser <code>localStorage</code>, while keeping AI reflection strictly opt-in.</p>
+          </div>
+        </div>
+
+        <p>The core design problem was reducing the effort required to check in with yourself: making mood logging a
+          single click, supporting non-verbal expression through an embedded doodle canvas, and replacing rigid streak
+          guilt with a calm 5-step daily progress bar.</p>
+
+        <!-- SVG DIAGRAM 1: PROBLEM FRAMING -->
+        <div class="diagram" role="img"
+          aria-label="Problem framing diagram comparing legacy cloud wellness friction against LUME's local-first model">
+          <svg viewBox="0 0 860 380" xmlns="http://www.w3.org/2000/svg">
+            <text x="24" y="28" class="d-label">1.1 PROBLEM FRAMING / WHY USERS ABANDON EXISTING WELLNESS TOOLS</text>
+
+            <!-- Left Column: User Friction -->
+            <rect x="24" y="52" width="256" height="284" rx="18" class="d-box" />
+            <text x="44" y="80" class="d-label">EXISTING APP FRICTION</text>
+            <text x="44" y="102" class="d-title">Why users drop off</text>
+
+            <rect x="44" y="120" width="216" height="58" rx="12" fill="#f4f4f2" stroke="rgba(0,0,0,0.08)" />
+            <text x="58" y="142" class="d-title" style="font-size:13px;">01 · Cloud storage anxiety</text>
+            <text x="58" y="161" class="d-copy">Private logs saved on remote servers</text>
+
+            <rect x="44" y="190" width="216" height="58" rx="12" fill="#f4f4f2" stroke="rgba(0,0,0,0.08)" />
+            <text x="58" y="212" class="d-title" style="font-size:13px;">02 · Blank-page pressure</text>
+            <text x="58" y="231" class="d-copy">Text-only diaries feel like a chore</text>
+
+            <rect x="44" y="260" width="216" height="58" rx="12" fill="#fff0f0" stroke="#ff4d4d"
+              stroke-opacity="0.35" />
+            <text x="58" y="282" class="d-title" style="font-size:13px; fill:#b32020;">03 · Tool fragmentation</text>
+            <text x="58" y="301" class="d-copy">Split across 3–4 separate apps</text>
+
+            <!-- Center Bridge: LUME Engine -->
+            <rect x="312" y="72" width="236" height="244" rx="20" class="d-dark" />
+            <rect x="332" y="92" width="110" height="22" rx="11" class="d-purple" />
+            <text x="344" y="107" class="d-label" style="fill:#fff; font-size:9.5px;">LUME ARCHITECTURE</text>
+            <text x="332" y="138" class="d-title" style="fill:#fff; font-size:16px;">Local-first workspace</text>
+            <text x="332" y="158" class="d-title" style="fill:#fff; font-size:16px;">with optional AI</text>
+
+            <line x1="332" y1="176" x2="528" y2="176" stroke="rgba(255,255,255,0.15)" stroke-width="1" />
+            <text x="332" y="198" class="d-copy" style="fill:#d4d4d4;">• 100% browser localStorage logs</text>
+            <text x="332" y="218" class="d-copy" style="fill:#d4d4d4;">• 1-tap mood + 12-week heatmap</text>
+            <text x="332" y="238" class="d-copy" style="fill:#d4d4d4;">• Dual Write + Doodle composer</text>
+            <text x="332" y="258" class="d-copy" style="fill:#d4d4d4;">• 4-7-8 breath &amp; SVG mandalas</text>
+            <text x="332" y="278" class="d-copy" style="fill:#d4d4d4;">• Opt-in Gemini chat + JSON export</text>
+
+            <!-- Right Column: Design Outcome -->
+            <rect x="580" y="52" width="256" height="284" rx="18" class="d-box" />
+            <text x="600" y="80" class="d-label">PRODUCT OUTCOME</text>
+            <text x="600" y="102" class="d-title">Low-friction daily loop</text>
+
+            <rect x="600" y="120" width="216" height="58" rx="12" fill="#f4f4f2" stroke="rgba(0,0,0,0.08)" />
+            <text x="614" y="142" class="d-title" style="font-size:13px;">01 · Zero cloud exposure</text>
+            <text x="614" y="161" class="d-copy">Entries never leave the device</text>
+
+            <rect x="600" y="190" width="216" height="58" rx="12" fill="#f4f4f2" stroke="rgba(0,0,0,0.08)" />
+            <text x="614" y="212" class="d-title" style="font-size:13px;">02 · 15-second check-ins</text>
+            <text x="614" y="231" class="d-copy">Tap a mood or sketch a quick doodle</text>
+
+            <rect x="600" y="260" width="216" height="58" rx="12" fill="#eefcf6" stroke="#10b981"
+              stroke-opacity="0.4" />
+            <text x="614" y="282" class="d-title" style="font-size:13px; fill:#065f46;">03 · Unified daily
+              progress</text>
+            <text x="614" y="301" class="d-copy">5 micro-goals tracked in one view</text>
+
+            <!-- Connectors -->
+            <path d="M280 194H312M548 194H580" class="d-line" />
+            <circle cx="312" cy="194" r="3.5" fill="#7C5CFC" stroke="#141414" stroke-width="1.5" />
+            <circle cx="548" cy="194" r="3.5" fill="#7C5CFC" stroke="#141414" stroke-width="1.5" />
+
+            <text x="24" y="362" class="d-copy">Separating authentication (MongoDB) from personal wellness records
+              (localStorage) removes the primary barrier to honest reflection.</text>
+          </svg>
+        </div>
+      </section>
+
+      <!-- 02 RESEARCH -->
+      <section id="research">
+        <h2>Researching why people quit wellness tools on day three.</h2>
+        <p class="lead">Before designing screens, we ran a 10-question structured survey and informal interviews with 20
+          participants (aged 18–31)—including engineering and arts students, a staff nurse, a warehouse worker, remote
+          freelancers, and a hydrotechnical engineer.</p>
+
+        <div class="cols">
+          <div>
+            <h3>Local storage wins trust</h3>
+            <p>Over <strong>80% of respondents</strong> preferred an offline, local-storage journal over cloud-based
+              apps, citing discomfort with personal reflections living online.</p>
+          </div>
+          <div>
+            <h3>Reactive reflection habits</h3>
+            <p>Most participants reported journaling <em>"rarely"</em> or <em>"only when stressed"</em> because writing
+              full paragraphs takes too much energy after work or classes.</p>
+          </div>
+          <div>
+            <h3>Interface calm matters</h3>
+            <p>Nearly all participants rated a clean, clutter-free interface at <strong>4 or 5 out of 5</strong> (4.89
+              mean across core interviewees), validating soft lavender surfaces and theme toggles.</p>
+          </div>
+        </div>
+
+        <!-- SVG DIAGRAM 2: COMPETITIVE QUADRANT & SURVEY TELEMETRY -->
+        <div class="diagram" role="img" aria-label="Competitive landscape matrix and 20-participant survey results">
+          <svg viewBox="0 0 860 390" xmlns="http://www.w3.org/2000/svg">
+            <text x="24" y="28" class="d-label">2.1 RESEARCH SYNTHESIS / MARKET POSITIONING &amp; EMPIRICAL SURVEY
+              SCORES (N=20)</text>
+
+            <!-- Left Panel: 2x2 Quadrant -->
+            <rect x="24" y="50" width="380" height="295" rx="18" class="d-box" />
+            <text x="44" y="78" class="d-title" style="font-size:14px;">Competitive Landscape Quadrant</text>
+
+            <!-- Axes -->
+            <line x1="64" y1="205" x2="364" y2="205" class="d-dash" />
+            <line x1="214" y1="100" x2="214" y2="310" class="d-dash" />
+            <text x="214" y="92" text-anchor="middle" class="d-label" style="font-size:9.5px;">UNIFIED JOURNAL + CALM
+              TOOLS + AI</text>
+            <text x="214" y="328" text-anchor="middle" class="d-label" style="font-size:9.5px;">SINGLE-FEATURE
+              TRACKER</text>
+            <text x="48" y="198" class="d-label" style="font-size:9px;">CLOUD-LOCKED</text>
+            <text x="304" y="198" class="d-label" style="font-size:9px;">LOCAL-FIRST</text>
+
+            <!-- Competitor Nodes -->
+            <circle cx="125" cy="150" r="8" fill="#9a9a9a" />
+            <text x="78" y="170" class="d-copy" style="font-size:11px;">Headspace / Calm</text>
+
+            <circle cx="130" cy="260" r="8" fill="#737373" />
+            <text x="82" y="280" class="d-copy" style="font-size:11px;">Cloud Habit Apps</text>
+
+            <circle cx="290" cy="255" r="8" fill="#737373" />
+            <text x="246" y="275" class="d-copy" style="font-size:11px;">Daylio / Notes</text>
+
+            <!-- LUME Node -->
+            <rect x="252" y="114" width="124" height="44" rx="12" class="d-dark" />
+            <circle cx="270" cy="136" r="6" fill="#7C5CFC" />
+            <text x="284" y="135" class="d-title" style="fill:#fff; font-size:13px;">LUME</text>
+            <text x="284" y="149" class="d-copy" style="fill:#b9a6ff; font-size:10px;">Offline + AI Suite</text>
+
+            <!-- Right Panel: Quantitative Survey Bars -->
+            <rect x="424" y="50" width="412" height="295" rx="18" class="d-box" />
+            <text x="446" y="78" class="d-title" style="font-size:14px;">Survey Feature Validation (N=20, Ages
+              18–31)</text>
+            <text x="446" y="96" class="d-copy">Share of participants validating core product decisions</text>
+
+            <!-- Bar 1 -->
+            <text x="446" y="126" class="d-title" style="font-size:12.5px;">Q10 · Clean, calming UI rated 4 or 5 out of
+              5</text>
+            <text x="782" y="126" class="d-label" style="fill:#141414;">95%</text>
+            <rect x="446" y="134" width="368" height="10" rx="5" fill="#ededeb" />
+            <rect x="446" y="134" width="350" height="10" rx="5" fill="#141414" />
+
+            <!-- Bar 2 -->
+            <text x="446" y="168" class="d-title" style="font-size:12.5px;">Q02 · Prefer offline local storage over
+              cloud</text>
+            <text x="782" y="168" class="d-label" style="fill:#141414;">85%</text>
+            <rect x="446" y="176" width="368" height="10" rx="5" fill="#ededeb" />
+            <rect x="446" y="176" width="313" height="10" rx="5" fill="#141414" />
+
+            <!-- Bar 3 -->
+            <text x="446" y="210" class="d-title" style="font-size:12.5px;">Q04 · Visual mood calendar / heatmap
+              helps</text>
+            <text x="782" y="210" class="d-label" style="fill:#141414;">82%</text>
+            <rect x="446" y="218" width="368" height="10" rx="5" fill="#ededeb" />
+            <rect x="446" y="218" width="302" height="10" rx="5" fill="#141414" />
+
+            <!-- Bar 4 -->
+            <text x="446" y="252" class="d-title" style="font-size:12.5px;">Q07 · Custom digital detox goals &amp;
+              streaks</text>
+            <text x="782" y="252" class="d-label" style="fill:#141414;">80%</text>
+            <rect x="446" y="260" width="368" height="10" rx="5" fill="#ededeb" />
+            <rect x="446" y="260" width="294" height="10" rx="5" fill="#7C5CFC" />
+
+            <!-- Bar 5 -->
+            <text x="446" y="294" class="d-title" style="font-size:12.5px;">Q05 · Open to optional AI reflection
+              assistant</text>
+            <text x="782" y="294" class="d-label" style="fill:#141414;">70%</text>
+            <rect x="446" y="302" width="368" height="10" rx="5" fill="#ededeb" />
+            <rect x="446" y="302" width="258" height="10" rx="5" fill="#10B981" />
+
+            <text x="24" y="372" class="d-copy">Insight: Users welcomed AI reflection and habit tracking only when built
+              on top of a private, offline-first storage model.</text>
+          </svg>
+        </div>
+
+        <!-- 10-QUESTION SURVEY TABLE -->
+        <h3>Questionnaire summary (N=20)</h3>
+        <p>The 10-question survey combined binary preference checks, multiple-choice frequency items, and open-ended
+          prompts to identify what keeps people consistent:</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Q. No.</th>
+              <th>Question</th>
+              <th>Type</th>
+              <th>Summary of Responses</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>01</strong></td>
+              <td>Do you currently track your mood or emotions?</td>
+              <td>Yes / No</td>
+              <td>Majority do not, but showed clear interest in starting if input is fast.</td>
+            </tr>
+            <tr>
+              <td><strong>02</strong></td>
+              <td>Would you prefer a private, offline journaling app over online ones?</td>
+              <td>Yes / No</td>
+              <td>Most preferred local storage for privacy reasons.</td>
+            </tr>
+            <tr>
+              <td><strong>03</strong></td>
+              <td>What activities help you relax during digital overload?</td>
+              <td>Open-ended</td>
+              <td>Common answers: meditation, coloring, music, breathing, journaling.</td>
+            </tr>
+            <tr>
+              <td><strong>04</strong></td>
+              <td>Would a visual mood calendar or heatmap help you reflect better?</td>
+              <td>Yes / No</td>
+              <td>Over 80% found a visual heatmap helpful for emotional awareness.</td>
+            </tr>
+            <tr>
+              <td><strong>05</strong></td>
+              <td>Would you like an AI assistant for motivation or guided reflection?</td>
+              <td>Yes / No</td>
+              <td>Many were open to it, provided they kept control over AI interaction.</td>
+            </tr>
+            <tr>
+              <td><strong>06</strong></td>
+              <td>How often do you journal or reflect on your day?</td>
+              <td>Multiple Choice</td>
+              <td>Mostly responded with "rarely" or "only when stressed."</td>
+            </tr>
+            <tr>
+              <td><strong>07</strong></td>
+              <td>Would you like to set custom digital detox goals (e.g., less social media)?</td>
+              <td>Yes / No</td>
+              <td>Strong interest in flexible, user-defined detox features.</td>
+            </tr>
+            <tr>
+              <td><strong>08</strong></td>
+              <td>What kind of wellness features would you like in the app?</td>
+              <td>Open-ended</td>
+              <td>Suggestions: breathing tools, habit trackers, doodle pad, reminders.</td>
+            </tr>
+            <tr>
+              <td><strong>09</strong></td>
+              <td>Would you prefer light/dark theme support for better comfort?</td>
+              <td>Yes / No</td>
+              <td>Most users said yes; theme flexibility was important for night use.</td>
+            </tr>
+            <tr>
+              <td><strong>10</strong></td>
+              <td>How important is a clean and calming interface for mental health apps?</td>
+              <td>Rating (1–5)</td>
+              <td>Almost all rated 4 or 5; visual calm directly impacts usability.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- 9-PARTICIPANT INTERVIEW MATRIX -->
+        <h3>Participant observation &amp; response matrix (N=9 lead interviews)</h3>
+        <p>Informal interviews across nine participants connected individual work/study pressures to specific interface
+          decisions in LUME:</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Participant</th>
+              <th>Age &amp; Background</th>
+              <th>Q1 / Q2 / Q4 / Q5</th>
+              <th>Relaxation &amp; Frequency (Q3, Q6)</th>
+              <th>Desired Features &amp; UI Score (Q8, Q10)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Chinar Singla</strong></td>
+              <td>19 · Student (B.Tech CSE)</td>
+              <td>No / Yes / Yes / Yes</td>
+              <td>Breathing, meditation · Rarely</td>
+              <td>Clean UI, breathing, reminders · <strong>UI: 5/5</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Akshat Jain</strong></td>
+              <td>21 · Creative Writing &amp; Tech</td>
+              <td>No / Yes / Yes / Yes</td>
+              <td>Journaling, coloring · Occasionally</td>
+              <td>Doodle journal, calm theme · <strong>UI: 5/5</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Gaurav</strong></td>
+              <td>20 · Student (B.Tech CSE)</td>
+              <td>Yes / Yes / Yes / Yes</td>
+              <td>AI chat, music · Occasionally</td>
+              <td>AI assistant, streaks · <strong>UI: 4/5</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Abhay Yadav</strong></td>
+              <td>22 · Psychology Major (Noida)</td>
+              <td>No / Yes / Yes / Yes</td>
+              <td>Reflection, nature sounds · When stressed</td>
+              <td>Heatmap, privacy-first journal · <strong>UI: 5/5</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Ashish Gill</strong></td>
+              <td>25 · Staff Nurse (UK)</td>
+              <td>No / Yes / Yes / No</td>
+              <td>Breathing, ambient sounds · Rarely</td>
+              <td>One-tap mood logging, minimal UI · <strong>UI: 4/5</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Arshdeep Yadav</strong></td>
+              <td>19 · Student (Arts)</td>
+              <td>No / Yes / Yes / No</td>
+              <td>Coloring, music · Rarely</td>
+              <td>Simpler journaling, detox checklist · <strong>UI: 5/5</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Amish Gill</strong></td>
+              <td>23 · Warehouse Worker (Canada)</td>
+              <td>No / Yes / Yes / Yes</td>
+              <td>Breathing, Calm Flow game · When stressed</td>
+              <td>Offline tracking, detox monitor · <strong>UI: 5/5</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Kunwar Harnishchay</strong></td>
+              <td>22 · Remote Freelancer (UK)</td>
+              <td>Yes / Yes / Yes / No</td>
+              <td>Meditation, habit review · Occasionally</td>
+              <td>Reports, activity streaks · <strong>UI: 5/5</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Rahul Narula</strong></td>
+              <td>31 · Hydrotechnical Eng. (Canada)</td>
+              <td>No / Yes / Yes / Yes</td>
+              <td>Short journaling, breathing · Occasionally</td>
+              <td>Export, local logs, no clutter · <strong>UI: 5/5</strong></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- LITERATURE JUSTIFICATION -->
+        <h3>Research-backed justification of requirements</h3>
+        <p>Each module selected for implementation was cross-checked against behavioral psychology literature and public
+          health guidelines:</p>
+
+        <div class="pillar-card">
+          <div class="pillar-head">
+            <h3 style="margin:0;">Core Feature Justification &amp; Literature References</h3>
+            <span class="pillar-badge">5 Validated Modules</span>
+          </div>
+          <p style="font-size:13.5px; color:var(--grey); margin-bottom:12px;">Every feature in LUME maps to a documented
+            psychological benefit and an explicit user need from our survey.</p>
+          <ul class="pillar-items-list">
+            <li><span class="p-num">#01</span><span><strong>Journaling &amp; Doodle Canvas:</strong> Supports emotional
+                processing, reduces anxiety, and improves clarity.</span><span class="p-tag">APA · Dr. James
+                Pennebaker</span></li>
+            <li><span class="p-num">#02</span><span><strong>Mood Tracking &amp; Heatmap:</strong> Builds self-awareness
+                by helping users recognize emotional patterns over time.</span><span class="p-tag">NAMI Mood
+                Charting</span></li>
+            <li><span class="p-num">#03</span><span><strong>Breathing Exercises (Box &amp; 4-7-8):</strong> Reduces
+                acute stress and activates the parasympathetic calm response.</span><span class="p-tag">Frontiers in
+                Psychology</span></li>
+            <li><span class="p-num">#04</span><span><strong>Dopamine Detox Tracking:</strong> Encourages mindful screen
+                habits and restores sustained attention.</span><span class="p-tag">Harvard Health Publishing</span></li>
+            <li><span class="p-num">#05</span><span><strong>AI Chat (Wellness Assistant):</strong> Provides supportive,
+                non-clinical prompts for guided self-reflection.</span><span class="p-tag">WHO Digital Health
+                Report</span></li>
+          </ul>
+        </div>
+
+        <h3>Iterative delivery across 5 builds</h3>
+        <p>Instead of building everything behind closed doors, we shipped LUME in five iterative increments, testing UI
+          comfort and offline storage persistence after each stage:</p>
+
+        <div class="scale">
+          <div><b>01</b>Shell &amp; Auth</div>
+          <div><b>02</b>Journal &amp; Doodle</div>
+          <div><b>03</b>Breath &amp; Mandala</div>
+          <div><b>04</b>Detox &amp; Heatmap</div>
+          <div><b>05</b>Gemini &amp; Export</div>
+        </div>
+      </section>
+
+      <!-- 03 ARCHITECTURE & FLOW -->
+      <section id="flow">
+        <h2>Splitting authentication from personal storage.</h2>
+        <p class="lead">To guarantee that journals, moods, and assessment scores stay private, we designed a split data
+          architecture: MongoDB validates login credentials only, while all personal wellness data is read and written
+          directly to browser <code>localStorage</code>.</p>
+
+        <div class="flow-line" aria-label="LUME core loop">
+          <div class="flow-step"><b>01</b><span>Check In</span><small>Log today's mood (Great, Okay, Low) in one click
+              on the dashboard banner.</small></div>
+          <div class="flow-step"><b>02</b><span>Express</span><small>Write a journal entry, draw on the doodle canvas,
+              or save an AI chat reply.</small></div>
+          <div class="flow-step"><b>03</b><span>Regulate</span><small>Run a 4-7-8 breathing timer, color a vector
+              mandala, or trace Calm Flow paths.</small></div>
+          <div class="flow-step"><b>04</b><span>Reset &amp; Export</span><small>Mark off daily dopamine detox habits and
+              export all local logs as JSON or CSV.</small></div>
+        </div>
+
+        <!-- SVG DIAGRAM 3: DFD LEVEL 0 & LEVEL 1 -->
+        <div class="diagram" role="img"
+          aria-label="Data flow diagrams showing Level 0 context and Level 1 module routing">
+          <svg viewBox="0 0 860 510" xmlns="http://www.w3.org/2000/svg">
+            <text x="24" y="28" class="d-label">3.1 DATA FLOW ARCHITECTURE / DFD LEVEL 0 (CONTEXT) &amp; DFD LEVEL 1
+              (MODULE ROUTING)</text>
+
+            <!-- TOP PANEL: DFD LEVEL 0 -->
+            <rect x="24" y="44" width="812" height="130" rx="16" class="d-box" />
+            <text x="44" y="68" class="d-label">DFD LEVEL 0 · SYSTEM CONTEXT</text>
+
+            <rect x="44" y="82" width="130" height="72" rx="12" class="d-dark" />
+            <text x="62" y="106" class="d-label" style="fill:#b9a6ff;">ACTOR</text>
+            <text x="62" y="126" class="d-title" style="fill:#fff;">User</text>
+            <text x="62" y="142" class="d-copy" style="fill:#b8b8b8;">Web Client</text>
+
+            <rect x="276" y="82" width="184" height="72" rx="12" class="d-lime" />
+            <text x="294" y="106" class="d-label" style="fill:#141414;">APPLICATION</text>
+            <text x="294" y="126" class="d-title">LUME Web App</text>
+            <text x="294" y="142" class="d-copy" style="fill:#444;">React + Context State</text>
+
+            <rect x="576" y="56" width="240" height="32" rx="8" fill="#f4f4f2" stroke="rgba(0,0,0,0.1)" />
+            <text x="590" y="76" class="d-title" style="font-size:12px;">MongoDB Auth DB <tspan class="d-copy">
+                (Credentials)</tspan></text>
+
+            <rect x="576" y="96" width="240" height="32" rx="8" fill="#eefcf6" stroke="#10b981" stroke-opacity="0.45" />
+            <text x="590" y="116" class="d-title" style="font-size:12px; fill:#065f46;">Browser localStorage <tspan
+                class="d-copy">(All Logs)</tspan></text>
+
+            <rect x="576" y="136" width="240" height="28" rx="8" fill="#f4f4f2" stroke="rgba(0,0,0,0.1)" />
+            <text x="590" y="154" class="d-title" style="font-size:12px;">Gemini API <tspan class="d-copy">(Opt-in AI
+                Chat)</tspan></text>
+
+            <path d="M174 108H276M276 130H174" class="d-line" />
+            <text x="184" y="102" class="d-copy" style="font-size:10px;">Inputs &amp; Prompts</text>
+            <text x="184" y="144" class="d-copy" style="font-size:10px;">Progress &amp; UI</text>
+
+            <path d="M460 98L576 72M460 114H576M460 132L576 150" class="d-line" />
+            <text x="478" y="80" class="d-copy" style="font-size:10px;">Validate Auth</text>
+            <text x="478" y="109" class="d-copy" style="font-size:10px;">Read / Write</text>
+            <text x="478" y="148" class="d-copy" style="font-size:10px;">Query / Reply</text>
+
+            <!-- BOTTOM PANEL: DFD LEVEL 1 (8 MODULES) -->
+            <text x="24" y="202" class="d-label">DFD LEVEL 1 · USER INTERACTION ACROSS 8 APPLICATION MODULES &amp; 3
+              DATA STORES</text>
+
+            <!-- Left Actor Box -->
+            <rect x="24" y="218" width="126" height="248" rx="16" class="d-dark" />
+            <text x="42" y="248" class="d-label" style="fill:#b9a6ff;">PRIMARY ACTOR</text>
+            <text x="42" y="272" class="d-title" style="fill:#fff; font-size:16px;">User</text>
+            <text x="42" y="296" class="d-copy" style="fill:#b8b8b8;">Interacts with</text>
+            <text x="42" y="312" class="d-copy" style="fill:#b8b8b8;">8 independent</text>
+            <text x="42" y="328" class="d-copy" style="fill:#b8b8b8;">feature modules</text>
+
+            <!-- Center Stack: 8 Modules -->
+            <rect x="210" y="218" width="320" height="26" rx="7" class="d-box" />
+            <text x="224" y="235" class="d-title" style="font-size:12px;">01 · Auth Module <tspan class="d-copy">—
+                Login, signup &amp; session state</tspan></text>
+
+            <rect x="210" y="250" width="320" height="26" rx="7" class="d-box" />
+            <text x="224" y="267" class="d-title" style="font-size:12px;">02 · Dashboard Module <tspan class="d-copy">—
+                5 goals &amp; 12-week heatmap</tspan></text>
+
+            <rect x="210" y="282" width="320" height="26" rx="7" class="d-box" />
+            <text x="224" y="299" class="d-title" style="font-size:12px;">03 · Journal &amp; Mood <tspan class="d-copy">
+                — Write, doodle canvas &amp; tags</tspan></text>
+
+            <rect x="210" y="314" width="320" height="26" rx="7" class="d-box" />
+            <text x="224" y="331" class="d-title" style="font-size:12px;">04 · Activities Module <tspan class="d-copy">—
+                Mandala, Calm Flow &amp; audio</tspan></text>
+
+            <rect x="210" y="346" width="320" height="26" rx="7" class="d-box" />
+            <text x="224" y="363" class="d-title" style="font-size:12px;">05 · Dopamine Detox <tspan class="d-copy">—
+                Habits, resets &amp; streaks</tspan></text>
+
+            <rect x="210" y="378" width="320" height="26" rx="7" class="d-box" />
+            <text x="224" y="395" class="d-title" style="font-size:12px;">06 · Tests &amp; Mindfulness <tspan
+                class="d-copy">— 5-Q quizzes &amp; 4-7-8 breath</tspan></text>
+
+            <rect x="210" y="410" width="320" height="26" rx="7" class="d-box" />
+            <text x="224" y="427" class="d-title" style="font-size:12px;">07 · AI Chat Module <tspan class="d-copy">—
+                Gemini chat &amp; journal save</tspan></text>
+
+            <rect x="210" y="442" width="320" height="26" rx="7" class="d-box" />
+            <text x="224" y="459" class="d-title" style="font-size:12px;">08 · Settings &amp; Export <tspan
+                class="d-copy">— Profile, theme &amp; JSON/CSV</tspan></text>
+
+            <!-- Right Column: 3 Stores -->
+            <rect x="600" y="218" width="236" height="54" rx="12" class="d-box" />
+            <text x="616" y="240" class="d-label">REMOTE AUTH STORE</text>
+            <text x="616" y="258" class="d-title" style="font-size:13px;">MongoDB Auth Database</text>
+
+            <rect x="600" y="284" width="236" height="118" rx="12" fill="#eefcf6" stroke="#10b981"
+              stroke-opacity="0.5" />
+            <text x="616" y="308" class="d-label" style="fill:#065f46;">PRIMARY LOCAL STORE</text>
+            <text x="616" y="328" class="d-title" style="font-size:14px; fill:#065f46;">Browser localStorage</text>
+            <text x="616" y="348" class="d-copy" style="fill:#047857;">• Session info &amp; theme</text>
+            <text x="616" y="365" class="d-copy" style="fill:#047857;">• Journals, moods &amp; doodles</text>
+            <text x="616" y="382" class="d-copy" style="fill:#047857;">• Detox streaks, tests &amp; export</text>
+
+            <rect x="600" y="414" width="236" height="54" rx="12" class="d-box" />
+            <text x="616" y="436" class="d-label">EXTERNAL LLM SERVICE</text>
+            <text x="616" y="454" class="d-title" style="font-size:13px;">Google Gemini API</text>
+
+            <!-- Connectors Left to Center -->
+            <path
+              d="M150 342H180M180 231V455M180 231H210M180 263H210M180 295H210M180 327H210M180 359H210M180 391H210M180 423H210M180 455H210"
+              class="d-line" fill="none" />
+
+            <!-- Connectors Center to Right -->
+            <path d="M530 231H600" class="d-line" />
+            <path
+              d="M530 231L568 298M530 263H568M530 295H568M530 327H568M530 359H568M530 391H568M530 423L568 380M530 455L568 392M568 263V392M568 342H600"
+              class="d-line" fill="none" />
+            <path d="M530 423H600" class="d-dash" />
+
+            <text x="24" y="494" class="d-copy">Only Auth communicates with MongoDB; all 7 wellness modules read and
+              write directly to Browser localStorage.</text>
+          </svg>
+        </div>
+
+        <!-- SVG DIAGRAM 4: INFORMATION ARCHITECTURE -->
+        <h3>Information architecture</h3>
+        <p>To prevent navigation fatigue, I organized the application around a persistent left sidebar
+          (<code>Your Wellness Journey</code>) with 8 flat destinations, anchored by a live
+          <code>Today's Progress (20%)</code> status bar in the bottom-left corner and a global Light/Dark theme switch
+          in the top header.</p>
+
+        <div class="diagram" role="img" aria-label="Information architecture sitemap of LUME">
+          <svg viewBox="0 0 860 390" xmlns="http://www.w3.org/2000/svg">
+            <text x="24" y="28" class="d-label">3.2 INFORMATION ARCHITECTURE / APPLICATION SHELL &amp; 8 SIDEBAR
+              DESTINATIONS</text>
+
+            <!-- Root Node -->
+            <rect x="270" y="44" width="320" height="48" rx="14" class="d-dark" />
+            <text x="292" y="65" class="d-label" style="fill:#b9a6ff;">ROOT WORKSPACE SHELL (`AppLayout.tsx`)</text>
+            <text x="292" y="81" class="d-title" style="fill:#fff; font-size:13.5px;">Left Sidebar + Top Theme Header +
+              Goal Bar</text>
+
+            <!-- Row 1: 4 Modules -->
+            <rect x="24" y="114" width="192" height="112" rx="14" class="d-box" />
+            <text x="40" y="136" class="d-label" style="fill:#7C5CFC;">01 · HOME HUB</text>
+            <text x="40" y="156" class="d-title">Dashboard</text>
+            <text x="40" y="176" class="d-copy">• 1-Tap Mood Check-in</text>
+            <text x="40" y="193" class="d-copy">• Today's 5 Goals (20% each)</text>
+            <text x="40" y="210" class="d-copy">• 12-Week Mood Heatmap</text>
+
+            <rect x="230" y="114" width="192" height="112" rx="14" class="d-box" />
+            <text x="246" y="136" class="d-label">02 · REFLECTIVE AI</text>
+            <text x="246" y="156" class="d-title">AI Companion</text>
+            <text x="246" y="176" class="d-copy">• Gemini API Chat Stream</text>
+            <text x="246" y="193" class="d-copy">• Non-clinical Prompts</text>
+            <text x="246" y="210" class="d-copy">• 1-Click "Save to Journal"</text>
+
+            <rect x="438" y="114" width="192" height="112" rx="14" class="d-box" />
+            <text x="454" y="136" class="d-label">03 · EXPRESSION</text>
+            <text x="454" y="156" class="d-title">Daily Journal</text>
+            <text x="454" y="176" class="d-copy">• 5-State Mood Tagging</text>
+            <text x="454" y="193" class="d-copy">• Write &amp; Doodle Canvas</text>
+            <text x="454" y="210" class="d-copy">• Search &amp; Mood Filter</text>
+
+            <rect x="644" y="114" width="192" height="112" rx="14" class="d-box" />
+            <text x="660" y="136" class="d-label">04 · SELF-CHECK</text>
+            <text x="660" y="156" class="d-title">Wellness Tests</text>
+            <text x="660" y="176" class="d-copy">• Stress Assessment (5 Qs)</text>
+            <text x="660" y="193" class="d-copy">• Mindfulness Quiz (5 Qs)</text>
+            <text x="660" y="210" class="d-copy">• Instant Score &amp; Guidance</text>
+
+            <!-- Row 2: 4 Modules -->
+            <rect x="24" y="244" width="192" height="112" rx="14" class="d-box" />
+            <text x="40" y="266" class="d-label">05 · BREATHWORK</text>
+            <text x="40" y="286" class="d-title">Mindfulness</text>
+            <text x="40" y="306" class="d-copy">• Box Breathing (4-4-4-4)</text>
+            <text x="40" y="323" class="d-copy">• 4-7-8 Relaxation Timer</text>
+            <text x="40" y="340" class="d-copy">• Ocean Waves &amp; Doodle</text>
+
+            <rect x="230" y="244" width="192" height="112" rx="14" class="d-box" />
+            <text x="246" y="266" class="d-label">06 · SENSORY PLAY</text>
+            <text x="246" y="286" class="d-title">Activities</text>
+            <text x="246" y="306" class="d-copy">• SVG Mandala Coloring</text>
+            <text x="246" y="323" class="d-copy">• Calm Flow Path Game</text>
+            <text x="246" y="340" class="d-copy">• Bubbles &amp; Nature Sounds</text>
+
+            <rect x="438" y="244" width="192" height="112" rx="14" class="d-box" />
+            <text x="454" y="266" class="d-label">07 · HABIT RESET</text>
+            <text x="454" y="286" class="d-title">Dopamine Menu</text>
+            <text x="454" y="306" class="d-copy">• 3 Live Streak KPI Cards</text>
+            <text x="454" y="323" class="d-copy">• 6 Premade Categories</text>
+            <text x="454" y="340" class="d-copy">• Custom Detox Builder</text>
+
+            <rect x="644" y="244" width="192" height="112" rx="14" class="d-box" />
+            <text x="660" y="266" class="d-label">08 · DATA CONTROL</text>
+            <text x="660" y="286" class="d-title">Settings</text>
+            <text x="660" y="306" class="d-copy">• Display Name &amp; Avatar</text>
+            <text x="660" y="323" class="d-copy">• JSON / CSV Data Export</text>
+            <text x="660" y="340" class="d-copy">• Account &amp; Storage Wipe</text>
+
+            <text x="24" y="378" class="d-copy">Global Persistent Controls: Left Navigation Rail, Bottom-Left Daily
+              Goals Progress Bar (0–100%), and Header Dark Mode Toggle.</text>
+          </svg>
+        </div>
+
+      </section>
+
+      <!-- 04 PERSONAS -->
+      <section id="personas">
+        <h2>Three people, three different triggers.</h2>
+        <p class="lead">Based on informal interviews and peer observation, three working personas anchored our layout
+          decisions across every module.</p>
+
+        <div class="persona-grid">
+          <div class="info-card">
+            <span class="tag">Persona 01 · Overwhelmed Student</span>
+            <h3>Aarav (20) · Engineering Student</h3>
+            <p>Overwhelmed by intense coursework and late-night screen fatigue; wants fast stress relief without complex
+              setup.</p>
+            <ul>
+              <li>Rarely journals unless stressed; dislikes cluttered dashboards</li>
+              <li>Uses 3-minute <strong>4-7-8 Breathing</strong> and <strong>Dopamine Detox</strong> resets</li>
+              <li>Directly influenced the minimal card layout and breathing countdown UI</li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <span class="tag">Persona 02 · Expressive Creator</span>
+            <h3>Ananya (21) · Visual Designer &amp; Writer</h3>
+            <p>Interested in creative writing and visual art; looking for a quiet, offline reflection space free from
+              cloud tracking.</p>
+            <ul>
+              <li>Enjoys both freeform writing and sketching when words feel heavy</li>
+              <li>Helped shape the dual <strong>Write + Doodle Canvas</strong> inside the journal</li>
+              <li>Uses <strong>Enhanced Mandala Coloring</strong> during study breaks</li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <span class="tag">Persona 03 · AI-Native Pragmatist</span>
+            <h3>Kabir (22) · Tech-Forward Professional</h3>
+            <p>Uses AI tools daily and wants mood-based motivation and pattern visibility without external judgment.</p>
+            <ul>
+              <li>Talks through daily friction with the <strong>Gemini AI Companion</strong></li>
+              <li>Uses <strong>Save to Journal</strong> to archive helpful AI reflections locally</li>
+              <li>Tracks consistency through streaks and the <strong>12-Week Mood Heatmap</strong></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="note">
+          <strong>Design implication:</strong> Users enter LUME in different mental states. Some want to type, some want
+          to draw, and some want a 3-minute breathing timer. Every core action counts equally (<code>+20%</code>) toward
+          the 5-part daily goal bar.
+        </div>
+      </section>
+
+      <!-- 05 JOURNEY -->
+      <section id="journey">
+        <h2>The habit loop is bigger than a single module.</h2>
+        <p class="lead">LUME connects five small moments across a user's day—moving from initial emotional check-in to
+          active decompression and full data ownership.</p>
+
+        <div class="journey">
+          <div>
+            <b>01 · Notice</b>
+            <strong>Spot the overload</strong>
+            <span>Recognize screen fatigue or coursework stress instead of scrolling another hour.</span>
+          </div>
+          <div>
+            <b>02 · Check In</b>
+            <strong>Log mood in one tap</strong>
+            <span>Select <em>Great</em>, <em>Okay</em>, or <em>Low</em> directly on the dashboard welcome banner.</span>
+          </div>
+          <div>
+            <b>03 · Express</b>
+            <strong>Write, sketch, or chat</strong>
+            <span>Capture a journal note, draw on the Doodle Canvas, or talk with the AI Companion.</span>
+          </div>
+          <div>
+            <b>04 · Regulate</b>
+            <strong>Pace your breathing</strong>
+            <span>Complete a 3-minute 4-7-8 breathing cycle, color a mandala, or play Calm Flow.</span>
+          </div>
+          <div>
+            <b>05 · Review</b>
+            <strong>Track &amp; own the history</strong>
+            <span>Check off a dopamine detox habit, review the 12-week heatmap, and export logs as JSON.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 06 COHESION, COUPLING & SCOPE -->
+      <section id="scope">
+        <h2>High functional cohesion, low data coupling.</h2>
+        <p class="lead">To keep the codebase maintainable and testable as features grew, we structured LUME around
+          independent functional modules connected only through lightweight React contexts.</p>
+
+        <div class="cols">
+          <div>
+            <h3>Functional cohesion</h3>
+            <p><code>Journal</code>, <code>Detox</code>, <code>Chat</code>, <code>Tests</code>, and
+              <code>Settings</code> each perform one focused job without mixing unrelated business logic.</p>
+          </div>
+          <div>
+            <h3>Communicational hub</h3>
+            <p><code>Dashboard</code> is the intentional exception: it uses communicational cohesion to aggregate mood
+              logs, streaks, and test completions in one summary view.</p>
+          </div>
+          <div>
+            <h3>Low data coupling</h3>
+            <p>Modules never manipulate each other's internal state; they exchange primitives via
+              <code>AuthContext</code>, <code>ThemeContext</code>, and <code>DataContext</code>.</p>
+          </div>
+        </div>
+
+        <!-- SVG DIAGRAM 5: COHESION & COUPLING -->
+        <div class="diagram" role="img" aria-label="Module cohesion and React context coupling diagram">
+          <svg viewBox="0 0 860 390" xmlns="http://www.w3.org/2000/svg">
+            <text x="24" y="28" class="d-label">6.1 SOFTWARE ARCHITECTURE / FUNCTIONAL COHESION vs. COMMUNICATIONAL
+              AGGREGATION</text>
+
+            <!-- Left Box: Functional Cohesion -->
+            <rect x="24" y="50" width="260" height="295" rx="18" class="d-box" />
+            <text x="44" y="76" class="d-label" style="fill:#141414;">FUNCTIONAL COHESION</text>
+            <text x="44" y="96" class="d-copy">Focused, self-contained modules</text>
+
+            <rect x="44" y="112" width="220" height="36" rx="8" fill="#f4f4f2" />
+            <text x="56" y="135" class="d-title" style="font-size:12.5px;">Journal <tspan class="d-copy">· Write, mood,
+                doodle</tspan></text>
+
+            <rect x="44" y="156" width="220" height="36" rx="8" fill="#f4f4f2" />
+            <text x="56" y="179" class="d-title" style="font-size:12.5px;">Detox <tspan class="d-copy">· Habits, goals,
+                streaks</tspan></text>
+
+            <rect x="44" y="200" width="220" height="36" rx="8" fill="#f4f4f2" />
+            <text x="56" y="223" class="d-title" style="font-size:12.5px;">Chat (Gemini) <tspan class="d-copy">· AI
+                &amp; callback</tspan></text>
+
+            <rect x="44" y="244" width="220" height="36" rx="8" fill="#f4f4f2" />
+            <text x="56" y="267" class="d-title" style="font-size:12.5px;">Tests <tspan class="d-copy">· Quizzes &amp;
+                scores</tspan></text>
+
+            <rect x="44" y="288" width="220" height="36" rx="8" fill="#f4f4f2" />
+            <text x="56" y="311" class="d-title" style="font-size:12.5px;">Settings <tspan class="d-copy">· Profile,
+                theme, export</tspan></text>
+
+            <!-- Center Box: Shared Context Layer (Data Coupling) -->
+            <rect x="320" y="90" width="220" height="215" rx="18" class="d-box" />
+            <text x="340" y="118" class="d-label" style="fill:#7C5CFC;">SHARED CONTEXT LAYER</text>
+            <text x="340" y="138" class="d-title">Low Data Coupling</text>
+
+            <rect x="340" y="154" width="180" height="40" rx="10" class="d-lime" />
+            <text x="354" y="178" class="d-title" style="font-size:12.5px;">Data &amp; Mood Context</text>
+
+            <rect x="340" y="204" width="180" height="40" rx="10" fill="#f4f4f2" />
+            <text x="354" y="228" class="d-title" style="font-size:12.5px;">Progress Context</text>
+
+            <rect x="340" y="254" width="180" height="36" rx="10" fill="#f4f4f2" />
+            <text x="354" y="276" class="d-title" style="font-size:12.5px;">Auth &amp; Theme Context</text>
+
+            <!-- Right Box: Communicational Cohesion -->
+            <rect x="576" y="50" width="260" height="295" rx="18" class="d-dark" />
+            <rect x="596" y="72" width="190" height="22" rx="11" class="d-purple" />
+            <text x="608" y="87" class="d-label" style="fill:#fff; font-size:9px;">COMMUNICATIONAL COHESION</text>
+            <text x="596" y="118" class="d-title" style="fill:#fff; font-size:16px;">Dashboard Aggregator</text>
+            <text x="596" y="138" class="d-copy" style="fill:#b8b8b8;">Stamp &amp; Data Coupling View</text>
+
+            <rect x="596" y="158" width="220" height="44" rx="10" fill="rgba(255,255,255,0.08)" />
+            <text x="610" y="178" class="d-title" style="fill:#fff; font-size:12.5px;">Mood &amp; Doodles</text>
+            <text x="610" y="193" class="d-copy" style="fill:#b8b8b8;">Renders 12-week heatmap</text>
+
+            <rect x="596" y="212" width="220" height="44" rx="10" fill="rgba(255,255,255,0.08)" />
+            <text x="610" y="232" class="d-title" style="fill:#fff; font-size:12.5px;">Habit Streaks</text>
+            <text x="610" y="247" class="d-copy" style="fill:#b8b8b8;">Updates daily detox status</text>
+
+            <rect x="596" y="266" width="220" height="44" rx="10" fill="rgba(255,255,255,0.08)" />
+            <text x="610" y="286" class="d-title" style="fill:#fff; font-size:12.5px;">Quiz &amp; Activity Logs</text>
+            <text x="610" y="301" class="d-copy" style="fill:#b8b8b8;">Computes 1/5 → 5/5 goal bar</text>
+
+            <!-- Connectors -->
+            <path d="M284 198H320M540 198H576" class="d-line" />
+            <circle cx="320" cy="198" r="3.5" fill="#141414" />
+            <circle cx="576" cy="198" r="3.5" fill="#7C5CFC" stroke="#fff" stroke-width="1.5" />
+
+            <text x="24" y="372" class="d-copy">Chat passes saved snippets to Journal via a clean callback; Dashboard
+              reads shared state objects without mutating module internals.</text>
+          </svg>
+        </div>
+
+        <h3>Module cohesion &amp; coupling breakdown</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Module</th>
+              <th>Cohesion Type</th>
+              <th>Coupling Type &amp; Connected With</th>
+              <th>Justification</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Journal</strong></td>
+              <td>Functional</td>
+              <td><strong>Data Coupling</strong> (<code>MoodContext</code>, <code>Dashboard</code>)</td>
+              <td>Manages writing, mood tagging, and doodles only; sends entry data to Dashboard via context.</td>
+            </tr>
+            <tr>
+              <td><strong>Detox</strong></td>
+              <td>Functional</td>
+              <td><strong>Data Coupling</strong> (<code>ProgressContext</code>, <code>Dashboard</code>)</td>
+              <td>Tracks habits, goals, and streaks independently; updates streak state in context.</td>
+            </tr>
+            <tr>
+              <td><strong>Chat (Gemini)</strong></td>
+              <td>Functional</td>
+              <td><strong>External / Data Coupling</strong> (<code>Gemini API</code>, <code>Journal</code>)</td>
+              <td>Calls external Gemini API cleanly; shares chat snippets with Journal only when saved via callback.
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Dashboard</strong></td>
+              <td>Communicational</td>
+              <td><strong>Stamp / Data Coupling</strong> (<code>Journal</code>, <code>Detox</code>, <code>Tests</code>)
+              </td>
+              <td>Displays structured data objects (daily logs, streaks, scores) from other modules in one view.</td>
+            </tr>
+            <tr>
+              <td><strong>Tests</strong></td>
+              <td>Functional</td>
+              <td><strong>Data Coupling</strong> (<code>Dashboard</code>)</td>
+              <td>Runs 5-question quizzes, calculates scores, and passes summary for daily progress calculation.</td>
+            </tr>
+            <tr>
+              <td><strong>Settings</strong></td>
+              <td>Functional</td>
+              <td><strong>Data Coupling</strong> (<code>AuthContext</code>, <code>ThemeContext</code>)</td>
+              <td>Handles user profile, JSON/CSV export, and theme switching within one focused scope.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- 07 BRAND -->
+      <section id="brand">
+        <h2>A calm interface tested against midnight screen glare.</h2>
+        <p class="lead">Because survey participants rated a clean, calming interface as their single highest priority
+          (4.89 / 5), we avoided loud productivity reds and clinical hospital blues in favor of soft Electric Lavender,
+          warm porcelain neutrals, and midnight slate.</p>
+
+        <div class="sw">
+          <div style="background:#7C5CFC; color:#fff;">#7C5CFC<br><span
+              style="font-weight:400;font-size:11px;opacity:.85;">Electric Lavender (Primary)</span></div>
+          <div style="background:#EDE5FF; color:#141414;">#EDE5FF<br><span
+              style="font-weight:400;font-size:11px;opacity:.8;">Lavender Mist (Active Surface)</span></div>
+          <div style="background:#10B981; color:#fff;">#10B981<br><span
+              style="font-weight:400;font-size:11px;opacity:.85;">Calm Emerald (Great Mood / Done)</span></div>
+          <div style="background:#181523; color:#fff;">#181523<br><span
+              style="font-weight:400;font-size:11px;opacity:.8;">Midnight Slate (Dark Mode)</span></div>
+        </div>
+
+        <h3>Inside the visual &amp; branding decisions</h3>
+        <div class="cols">
+          <div>
+            <h3>Why lavender over clinical teal</h3>
+            <p>Early tests with medical blue-green palettes felt like hospital portals. Shifting to soft violet
+              gradients (<code>#8B6EFF</code> to <code>#6E48F5</code>) gave the workspace warmth without sacrificing
+              contrast.</p>
+          </div>
+          <div>
+            <h3>Crescent &amp; heart iconography</h3>
+            <p>The LUME mark pairs a crescent moon in the sidebar header with a subtle heart badge on welcome
+              banners—reinforcing late-night rest and non-judgmental check-ins.</p>
+          </div>
+          <div>
+            <h3>Custom vector mandalas</h3>
+            <p>Instead of static stock graphics, we built five multi-path SVG mandalas (<code>mandala-1.svg</code> to
+              <code>mandala-4.svg</code>) that users can interactively color inside the app.</p>
+          </div>
+        </div>
+
+        <div class="log">
+          <h3>Brand &amp; visual system decision log</h3>
+          <dl>
+            <dt>Identity</dt>
+            <dd>Named the product <strong>LUME</strong> (soft light) with a rounded violet crescent emblem and
+              <code>Alpha 1.0</code> release badge in the top-left rail.</dd>
+            <dt>Header Banners</dt>
+            <dd>Used full-width rounded purple gradient banners at the top of each module to orient users immediately
+              without heavy borders.</dd>
+            <dt>Iconography</dt>
+            <dd>Standardized on <strong>Lucide React</strong> stroke icons paired with soft pastel icon containers
+              (teal, green, lavender, blue, rose) on the dashboard launcher.</dd>
+            <dt>Theme Parity</dt>
+            <dd>Engineered instant Light/Dark theme switching via <code>ThemeContext</code> so late-night journaling
+              never strains the eyes.</dd>
+          </dl>
+        </div>
+
+        <!-- SCREENSHOT SLOT: Branding & Icon Exploration -->
+        <figure class="slot wide">
+          <img src="/lume case study photos/EXPLORATION FOR BRANDING AND ICON.webp" style="aspect-ratio: 1151 / 662;"
+            onerror="if(!this.dataset.retry){this.dataset.retry='1';this.src='../public/lume case study photos/EXPLORATION FOR BRANDING AND ICON.webp';}"
+            alt="LUME brand identity, logo geometry and icon exploration canvas" loading="lazy">
+          <b>7.1 Brand identity, lavender gradient trials &amp; icon exploration</b>
+          <small>Figma canvas exploration board: emblem geometry, rounded violet crescent iterations, pastel icon
+            container palettes, and light/dark surface contrast testing.</small>
+        </figure>
+      </section>
+
+      <!-- 08 DESIGN SYSTEM -->
+      <section id="system">
+        <h2>One token system across eight modules.</h2>
+        <p class="lead">Built with React, Tailwind CSS, shadcn/ui primitives, and Framer Motion, LUME's design system
+          keeps spacing, radii, mood badges, and toast notifications consistent across every screen.</p>
+
+        <!-- SVG DIAGRAM 6: SVG TYPOGRAPHY, COLOR TOKENS & COMPONENT SPECIMEN -->
+        <div class="diagram" role="img"
+          aria-label="SVG Design System Specimen showing typography, color tokens, mood badges, and UI components">
+          <svg viewBox="0 0 860 460" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="bannerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#8B6EFF" />
+                <stop offset="100%" stop-color="#6E48F5" />
+              </linearGradient>
+            </defs>
+
+            <text x="24" y="28" class="d-label">8.1 DESIGN SYSTEM SPECIMEN / TYPOGRAPHY, SEMANTIC TOKENS &amp; COMPONENT
+              ANATOMY</text>
+
+            <!-- Top Left: Typography Scale -->
+            <rect x="24" y="48" width="400" height="196" rx="18" class="d-box" />
+            <text x="44" y="74" class="d-label">TYPOGRAPHY SCALE</text>
+
+            <text x="44" y="120"
+              style="font: 700 40px 'Satoshi', sans-serif; fill: #141414; letter-spacing: -0.03em;">Aa Bb Cc</text>
+            <rect x="256" y="92" width="148" height="32" rx="8" fill="#EDE5FF" />
+            <text x="270" y="112" class="d-label" style="fill:#5b3fd6;">Display · 28–36px</text>
+
+            <line x1="44" y1="138" x2="404" y2="138" stroke="rgba(0,0,0,0.08)" />
+            <text x="44" y="162" class="d-title" style="font-size:14px;">Banner H1 · "Welcome back!" — 24px Bold</text>
+            <text x="44" y="186" class="d-copy" style="font-size:12.5px; fill:#444;">Journal &amp; Chat Body — 15px
+              Regular · 1.65 Line Height</text>
+            <text x="44" y="210" class="d-title" style="font-size:13px; fill:#7C5CFC;">Breathing Timer &amp; KPIs — 2:47
+              · 20% Complete · 1/5</text>
+
+            <!-- Top Right: Mood & Semantic Tokens -->
+            <rect x="444" y="48" width="392" height="196" rx="18" class="d-box" />
+            <text x="464" y="74" class="d-label">BRAND &amp; MOOD STATE TOKENS</text>
+
+            <rect x="464" y="88" width="82" height="60" rx="10" fill="url(#bannerGrad)" />
+            <text x="474" y="126" style="font:700 10px sans-serif; fill:#fff;">Primary</text>
+            <text x="474" y="140" style="font:400 9.5px monospace; fill:#e2ddf5;">#7C5CFC</text>
+
+            <rect x="554" y="88" width="82" height="60" rx="10" fill="#EDE5FF" stroke="#7C5CFC" stroke-opacity="0.3" />
+            <text x="564" y="126" style="font:700 10px sans-serif; fill:#141414;">Lav Tint</text>
+            <text x="564" y="140" style="font:400 9.5px monospace; fill:#555;">#EDE5FF</text>
+
+            <rect x="644" y="88" width="82" height="60" rx="10" fill="#10B981" />
+            <text x="654" y="126" style="font:700 10px sans-serif; fill:#fff;">Great</text>
+            <text x="654" y="140" style="font:400 9.5px monospace; fill:#d1fae5;">#10B981</text>
+
+            <rect x="734" y="88" width="82" height="60" rx="10" fill="#F59E0B" />
+            <text x="744" y="126" style="font:700 10px sans-serif; fill:#000;">Okay</text>
+            <text x="744" y="140" style="font:400 9.5px monospace; fill:#222;">#F59E0B</text>
+
+            <text x="464" y="174" class="d-label" style="font-size:9.5px;">5-STATE MOOD SELECTOR &amp; HEATMAP
+              SCALE</text>
+            <rect x="464" y="186" width="108" height="36" rx="9" fill="#ecfdf5" stroke="#10b981" />
+            <circle cx="482" cy="204" r="5" fill="#10b981" />
+            <text x="496" y="208" class="d-title" style="font-size:12px; fill:#065f46;">Great</text>
+
+            <rect x="582" y="186" width="108" height="36" rx="9" fill="#fffbeb" stroke="#f59e0b" />
+            <circle cx="600" cy="204" r="5" fill="#f59e0b" />
+            <text x="614" y="208" class="d-title" style="font-size:12px; fill:#92400e;">Okay</text>
+
+            <rect x="700" y="186" width="108" height="36" rx="9" fill="#fff1f2" stroke="#f43f5e" />
+            <circle cx="718" cy="204" r="5" fill="#f43f5e" />
+            <text x="732" y="208" class="d-title" style="font-size:12px; fill:#9f1239;">Low</text>
+
+            <!-- Bottom Full Width: Live UI Component Replica -->
+            <rect x="24" y="262" width="812" height="174" rx="18" class="d-box" />
+            <text x="44" y="288" class="d-label">UI COMPONENT ANATOMY / HERO WELCOME BANNER, PROGRESS WIDGET &amp;
+              SONNER TOAST</text>
+
+            <!-- Hero Banner Replica -->
+            <rect x="44" y="302" width="480" height="114" rx="14" fill="url(#bannerGrad)" />
+            <circle cx="74" cy="334" r="13" fill="rgba(255,255,255,0.18)" />
+            <path d="M74 339 C70 335 68 332 70 330 C72 328 74 331 74 331 C74 331 76 328 78 330 C80 332 78 335 74 339 Z"
+              fill="#fff" />
+            <text x="98" y="332" style="font:700 16px sans-serif; fill:#fff;">Welcome back!</text>
+            <text x="98" y="350" style="font:400 12px sans-serif; fill:#e9e3ff;">How are you feeling today?</text>
+
+            <text x="430" y="330" style="font:500 10px sans-serif; fill:#e9e3ff;">Today's Progress</text>
+            <text x="472" y="350" style="font:700 18px monospace; fill:#fff;">1/5</text>
+
+            <rect x="64" y="368" width="84" height="32" rx="8" fill="rgba(255,255,255,0.22)"
+              stroke="rgba(255,255,255,0.4)" />
+            <text x="90" y="388" style="font:600 12px sans-serif; fill:#fff;">Great</text>
+
+            <rect x="158" y="368" width="84" height="32" rx="8" fill="rgba(255,255,255,0.14)"
+              stroke="rgba(255,255,255,0.25)" />
+            <text x="186" y="388" style="font:600 12px sans-serif; fill:#fff;">Okay</text>
+
+            <rect x="252" y="368" width="84" height="32" rx="8" fill="rgba(255,255,255,0.14)"
+              stroke="rgba(255,255,255,0.25)" />
+            <text x="282" y="388" style="font:600 12px sans-serif; fill:#fff;">Low</text>
+
+            <!-- Sonner Toast & Progress Bar on Right -->
+            <rect x="544" y="302" width="272" height="52" rx="10" fill="#f0fdf4" stroke="#10b981"
+              stroke-opacity="0.45" />
+            <circle cx="566" cy="328" r="8" fill="#10b981" />
+            <path d="M562 328 L565 331 L570 325" stroke="#fff" stroke-width="1.8" fill="none" />
+            <text x="584" y="324" class="d-title" style="font-size:12px; fill:#065f46;">Journal Saved</text>
+            <text x="584" y="340" class="d-copy" style="font-size:11px; fill:#047857;">Entry encrypted &amp; stored
+              locally.</text>
+
+            <rect x="544" y="364" width="272" height="52" rx="10" fill="#f8f7fc" stroke="#7c5cfc"
+              stroke-opacity="0.35" />
+            <text x="562" y="384" class="d-title" style="font-size:12px;">Today's Progress · Daily Goals</text>
+            <text x="774" y="384" style="font:700 12px monospace; fill:#7C5CFC;">20%</text>
+            <rect x="562" y="394" width="236" height="8" rx="4" fill="#e5e0f7" />
+            <rect x="562" y="394" width="58" height="8" rx="4" fill="#7C5CFC" />
+          </svg>
+        </div>
+
+        <!-- DESIGN SYSTEM SPECIMEN CARDS -->
+        <div class="ds-grid">
+          <div class="ds-card">
+            <div class="eyebrow">Typography / Brand &amp; Module Headers</div>
+            <div class="ds-type">Lume</div>
+            <div class="ds-body">Geometric Sans · Bold 700 · Used for module banners, card titles, and navigation
+              headers.</div>
+            <div class="ds-scale">
+              <div><strong>Banner Header H1</strong><span>28 / 24px · 700</span></div>
+              <div><strong>Card Title H2</strong><span>20 / 18px · 600</span></div>
+              <div><strong>Sidebar Lockup</strong><span>18 / 16px · 700</span></div>
+            </div>
+          </div>
+
+          <div class="ds-card">
+            <div class="eyebrow">Typography / Journaling, Chat &amp; Timers</div>
+            <div
+              style="font:700 32px/1.2 'Instrument Sans',system-ui,sans-serif; margin:16px 0 8px; color:var(--dark);">UI
+              &amp; Numerals</div>
+            <div class="ds-body">Clean prose legibility for long journal entries paired with tabular numerals for
+              countdowns (`2:47`).</div>
+            <div class="ds-scale">
+              <div><strong>Breathing Timer XL</strong><span>36 / 32px · 700</span></div>
+              <div><strong>Journal &amp; Chat Copy</strong><span>16 / 15px · 400</span></div>
+              <div><strong>Badges &amp; Labels</strong><span>12 / 11px · 500</span></div>
+            </div>
+          </div>
+
+          <div class="ds-card">
+            <div class="eyebrow">Light &amp; Dark Surface Tokens</div>
+            <div class="ds-swatches">
+              <div class="ds-swatch" style="background:#FAF9FC;color:#141414;border:1px solid #ddd">
+                Porcelain<span>#FAF9FC</span></div>
+              <div class="ds-swatch" style="background:#FFFFFF;color:#141414;border:1px solid #ddd">Card
+                White<span>#FFFFFF</span></div>
+              <div class="ds-swatch" style="background:#F3EEFF;color:#5b3fd6">Lav Soft<span>#F3EEFF</span></div>
+              <div class="ds-swatch" style="background:#EAE6F3;color:#141414">Border<span>#EAE6F3</span></div>
+              <div class="ds-swatch" style="background:#6E6A7C;color:#fff">Muted<span>#6E6A7C</span></div>
+              <div class="ds-swatch" style="background:#2A2438;color:#fff">Dark Card<span>#2A2438</span></div>
+              <div class="ds-swatch" style="background:#1E1B2E;color:#fff">Dark Bg<span>#1E1B2E</span></div>
+              <div class="ds-swatch" style="background:#181523;color:#fff">Midnight<span>#181523</span></div>
+            </div>
+          </div>
+
+          <div class="ds-card">
+            <div class="eyebrow">Brand &amp; Semantic State Tokens</div>
+            <div class="ds-swatches">
+              <div class="ds-swatch" style="background:#7C5CFC;color:#fff">Lavender<span>#7C5CFC</span></div>
+              <div class="ds-swatch" style="background:#10B981;color:#fff">Great / Ok<span>#10B981</span></div>
+              <div class="ds-swatch" style="background:#F59E0B;color:#000">Neutral<span>#F59E0B</span></div>
+              <div class="ds-swatch" style="background:#F43F5E;color:#fff">Low / Alert<span>#F43F5E</span></div>
+            </div>
+            <div class="ds-ratio">
+              <span class="neutral">80% Neutral</span>
+              <span class="green">14% Lavender</span>
+              <span class="purple">3% Emerald</span>
+              <span class="functional">3% Amber</span>
+            </div>
+            <div class="ds-note">80% neutral surfaces prevent visual fatigue; 14% Electric Lavender anchors primary CTAs
+              and hero headers; semantic tokens mark mood states and streaks.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 09 JOURNALING, MINDFULNESS & SENSORY CALM -->
+      <section id="onboarding">
+        <h2>Dual-mode journaling and paced sensory tools.</h2>
+        <p class="lead">Because survey respondents avoided journaling when forced to write long paragraphs, I designed
+          the Daily Journal and Mindfulness modules around choice: users can type, sketch on an HTML5 canvas, follow a
+          4-7-8 breathing clock, or color a vector mandala.</p>
+
+        <div class="cols">
+          <div>
+            <h3>Write + Doodle journal</h3>
+            <p>Users select from 5 mood icons, toggle between the <code>Write</code> text editor and the freehand
+              <code>Doodle</code> canvas, and filter saved entries by keyword, mood, or date.</p>
+          </div>
+          <div>
+            <h3>Guided breathing timers</h3>
+            <p><strong>Mindfulness &amp; Breathing</strong> provides structured timers for <strong>Box Breathing
+                (4-4-4-4)</strong>, <strong>4-7-8 Deep Relaxation</strong> (3 min), and <strong>Ocean Waves</strong> (5
+              min).</p>
+          </div>
+          <div>
+            <h3>Interactive calm games</h3>
+            <p><strong>Calming Activities</strong> includes four tactile tools: <strong>Enhanced Mandala
+                Coloring</strong>, <strong>Calm Flow</strong> path tracing, <strong>Breathing Bubbles</strong>, and
+              <strong>Nature Sounds</strong>.</p>
+          </div>
+        </div>
+
+        <div class="log">
+          <h3>Journal &amp; mindfulness UX decision log</h3>
+          <dl>
+            <dt>Problem</dt>
+            <dd>Exhausted users close journaling apps when confronted with an empty text box.</dd>
+            <dt>Options</dt>
+            <dd>Standard rich-text diary vs. a segmented composer combining text input with an embedded HTML5 drawing
+              canvas.</dd>
+            <dt>Decision</dt>
+            <dd>Built a dual-tab composer (<code>Write</code> | <code>Doodle</code>) with 5-state mood tagging and
+              two-step Sonner toast feedback (<code>Encrypting your thoughts</code> → <code>Journal Saved</code>).</dd>
+            <dt>Impact</dt>
+            <dd>Users can log a quick sketch or one-line note in under 15 seconds, keeping their daily reflection streak
+              intact.</dd>
+          </dl>
+        </div>
+
+        <!-- SCREENSHOT SLOTS: Auth, Journal, Tests, Activities -->
+        <h3>Authentication suite — Login &amp; Sign Up</h3>
+        <div class="pair">
+          <figure class="slot">
+            <img src="/lume case study photos/LOGIN.webp" style="aspect-ratio: 1917 / 1078;"
+              onerror="if(!this.dataset.retry){this.dataset.retry='1';this.src='../public/lume case study photos/LOGIN.webp';}"
+              alt="LUME Login authentication screen" loading="lazy">
+            <b>9.1 Login screen — Secure local &amp; cloud access</b>
+            <small>Clean authentication card with email/password authentication, validation states, and instant
+              sign-in.</small>
+          </figure>
+          <figure class="slot">
+            <img src="/lume case study photos/SIGNUP.webp" style="aspect-ratio: 1917 / 1078;"
+              onerror="if(!this.dataset.retry){this.dataset.retry='1';this.src='../public/lume case study photos/SIGNUP.webp';}"
+              alt="LUME Sign Up authentication screen" loading="lazy">
+            <b>9.2 Sign Up screen — Account creation &amp; profile onboarding</b>
+            <small>New user onboarding card with profile setup, validation safeguards, and seamless entry into
+              LUME.</small>
+          </figure>
+        </div>
+
+        <h3>Daily Journal &amp; Calming Activities</h3>
+        <div class="pair">
+          <figure class="slot">
+            <img src="/lume case study photos/JOURNAL.webp" style="aspect-ratio: 1897 / 1055;"
+              onerror="if(!this.dataset.retry){this.dataset.retry='1';this.src='../public/lume case study photos/JOURNAL.webp';}"
+              alt="LUME Daily Journal with Write and Doodle tabs" loading="lazy">
+            <b>9.3 Daily Journal — Write/Doodle composer, mood tags &amp; entry archive</b>
+            <small>Dual-mode journal workspace with 5-state mood selector, Write/Doodle toggle, encryption feedback, and
+              saved reflections.</small>
+          </figure>
+          <figure class="slot">
+            <img src="/lume case study photos/CALMING ACTIVITIES.webp" style="aspect-ratio: 1900 / 1040;"
+              onerror="if(!this.dataset.retry){this.dataset.retry='1';this.src='../public/lume case study photos/CALMING ACTIVITIES.webp';}"
+              alt="Calming Activities grid with Mandala Coloring and Calm Flow" loading="lazy">
+            <b>9.4 Calming Activities — Sensory games &amp; relaxation launcher</b>
+            <small>Tactile decompression suite: Mandala Coloring, Calm Flow path tracing, Breathing Bubbles, and Nature
+              Sounds.</small>
+          </figure>
+        </div>
+
+        <h3>Wellness assessments &amp; sensory breathing bubbles</h3>
+        <div class="pair pair-wellness-bubbles">
+          <figure class="slot">
+            <img src="/lume case study photos/WELLNESS TESTS.webp" style="aspect-ratio: 1917 / 1078;"
+              onerror="if(!this.dataset.retry){this.dataset.retry='1';this.src='../public/lume case study photos/WELLNESS TESTS.webp';}"
+              alt="Wellness Tests assessments screen" loading="lazy">
+            <b>9.5 Wellness Tests — Stress level &amp; mindfulness assessments</b>
+            <small>5-question evidence-based questionnaires evaluating stress patterns, mood triggers, and emotional
+              awareness.</small>
+          </figure>
+          <figure class="slot">
+            <img src="/lume case study photos/BREATHING BUBBLES.webp" style="aspect-ratio: 1165 / 926;"
+              onerror="if(!this.dataset.retry){this.dataset.retry='1';this.src='../public/lume case study photos/BREATHING BUBBLES.webp';}"
+              alt="Breathing Bubbles exercise screen" loading="lazy">
+            <b>9.6 Breathing Bubbles — Guided rhythmic breath pacing</b>
+            <small>Interactive bubble respiration guide helping users synchronize their breath cycle (inhale, hold,
+              exhale) for quick vagal reset.</small>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 10 DASHBOARD, DOPAMINE DETOX & AI -->
+      <section id="dashboard">
+        <h2>A dashboard built around five daily check-ins.</h2>
+        <p class="lead">The LUME Dashboard brings daily progress, longitudinal mood patterns, dopamine detox streaks,
+          and AI reflection into a single calm workspace.</p>
+
+        <div class="cols">
+          <div>
+            <h3>Today's 5 goals (20% each)</h3>
+            <p>The checklist tracks five concrete actions: <em>Journal entry completed</em>, <em>Mood logged</em>,
+              <em>Activity done</em>, <em>Mindfulness test taken</em>, and <em>Dopamine detox marked</em>.</p>
+          </div>
+          <div>
+            <h3>12-week mood heatmap</h3>
+            <p>Plots 84 days of mood logs across a 7-column (<code>Mon</code>–<code>Sun</code>) dot matrix with weekly
+              insight summaries and click-to-inspect day modals.</p>
+          </div>
+          <div>
+            <h3>Detox menu &amp; Gemini chat</h3>
+            <p>Tracks daily resets across 6 high-dopamine categories and pairs them with a supportive Gemini AI chat
+              that can save reflections straight to the journal.</p>
+          </div>
+        </div>
+
+        <!-- SVG DIAGRAM 7: HEATMAP & DETOX TELEMETRY -->
+        <div class="diagram" role="img" aria-label="12-week Mood Heatmap and Dopamine Detox telemetry diagram">
+          <svg viewBox="0 0 860 350" xmlns="http://www.w3.org/2000/svg">
+            <text x="24" y="28" class="d-label">10.1 DASHBOARD TELEMETRY / 12-WEEK MOOD HEATMAP &amp; DOPAMINE DETOX
+              ENGINE</text>
+
+            <!-- Left Card: 12-Week Mood Heatmap -->
+            <rect x="24" y="48" width="400" height="260" rx="18" class="d-box" />
+            <text x="44" y="76" class="d-title">Mood Heatmap · Last 12 Weeks</text>
+            <text x="44" y="94" class="d-copy">7-day × 12-week emotional consistency grid (`MoodHeatmap.tsx`)</text>
+
+            <text x="52" y="120" class="d-label" style="font-size:9px;">Mon</text>
+            <text x="102" y="120" class="d-label" style="font-size:9px;">Tue</text>
+            <text x="152" y="120" class="d-label" style="font-size:9px;">Wed</text>
+            <text x="202" y="120" class="d-label" style="font-size:9px;">Thu</text>
+            <text x="252" y="120" class="d-label" style="font-size:9px;">Fri</text>
+            <text x="302" y="120" class="d-label" style="font-size:9px;">Sat</text>
+            <text x="352" y="120" class="d-label" style="font-size:9px;">Sun</text>
+
+            <g transform="translate(58, 134)">
+              <circle cx="0" cy="0" r="5.5" fill="#e5e5e5" />
+              <circle cx="50" cy="0" r="5.5" fill="#10B981" />
+              <circle cx="100" cy="0" r="5.5" fill="#10B981" />
+              <circle cx="150" cy="0" r="5.5" fill="#F59E0B" />
+              <circle cx="200" cy="0" r="5.5" fill="#10B981" />
+              <circle cx="250" cy="0" r="5.5" fill="#e5e5e5" />
+              <circle cx="300" cy="0" r="5.5" fill="#10B981" />
+              <circle cx="0" cy="18" r="5.5" fill="#10B981" />
+              <circle cx="50" cy="18" r="5.5" fill="#F59E0B" />
+              <circle cx="100" cy="18" r="5.5" fill="#10B981" />
+              <circle cx="150" cy="18" r="5.5" fill="#10B981" />
+              <circle cx="200" cy="18" r="5.5" fill="#F43F5E" />
+              <circle cx="250" cy="18" r="5.5" fill="#F59E0B" />
+              <circle cx="300" cy="18" r="5.5" fill="#10B981" />
+              <circle cx="0" cy="36" r="5.5" fill="#10B981" />
+              <circle cx="50" cy="36" r="5.5" fill="#10B981" />
+              <circle cx="100" cy="36" r="5.5" fill="#e5e5e5" />
+              <circle cx="150" cy="36" r="5.5" fill="#F59E0B" />
+              <circle cx="200" cy="36" r="5.5" fill="#10B981" />
+              <circle cx="250" cy="36" r="5.5" fill="#10B981" />
+              <circle cx="300" cy="36" r="5.5" fill="#10B981" />
+              <circle cx="0" cy="54" r="5.5" fill="#F59E0B" />
+              <circle cx="50" cy="54" r="5.5" fill="#10B981" />
+              <circle cx="100" cy="54" r="5.5" fill="#10B981" />
+              <circle cx="150" cy="54" r="5.5" fill="#10B981" />
+              <circle cx="200" cy="54" r="5.5" fill="#10B981" />
+              <circle cx="250" cy="54" r="5.5" fill="#F59E0B" />
+              <circle cx="300" cy="54" r="5.5" fill="#e5e5e5" />
+              <circle cx="0" cy="72" r="5.5" fill="#10B981" />
+              <circle cx="50" cy="72" r="5.5" fill="#10B981" />
+              <circle cx="100" cy="72" r="5.5" fill="#F43F5E" />
+              <circle cx="150" cy="72" r="5.5" fill="#F59E0B" />
+              <circle cx="200" cy="72" r="5.5" fill="#10B981" />
+              <circle cx="250" cy="72" r="5.5" fill="#10B981" />
+              <circle cx="300" cy="72" r="5.5" fill="#10B981" />
+            </g>
+
+            <rect x="44" y="236" width="360" height="52" rx="10" fill="#f4f4f2" />
+            <text x="58" y="256" class="d-title" style="font-size:12px;">This Week's Insight</text>
+            <text x="58" y="274" class="d-copy" style="font-size:11px;">Mood entries logged: <tspan
+                style="font-weight:700;fill:#141414;">6 / 7 days</tspan> · Most common: <tspan
+                style="font-weight:700;fill:#065f46;">Great</tspan></text>
+
+            <!-- Right Card: Dopamine Detox Telemetry -->
+            <rect x="444" y="48" width="392" height="260" rx="18" class="d-box" />
+            <text x="464" y="76" class="d-title">Dopamine Detox Dashboard Telemetry</text>
+            <text x="464" y="94" class="d-copy">Daily habit reset counters &amp; 6 premade trigger categories</text>
+
+            <rect x="464" y="110" width="112" height="64" rx="10" fill="#f8f7fc" stroke="#7c5cfc"
+              stroke-opacity="0.35" />
+            <text x="476" y="128" class="d-label" style="font-size:9px;">TODAY'S PROGRESS</text>
+            <text x="476" y="150" class="d-title" style="font-size:18px; fill:#7C5CFC;">4/4</text>
+            <text x="476" y="165" class="d-copy" style="font-size:9.5px;">Detoxes completed</text>
+
+            <rect x="584" y="110" width="112" height="64" rx="10" fill="#f4f4f2" />
+            <text x="596" y="128" class="d-label" style="font-size:9px;">LONGEST STREAK</text>
+            <text x="596" y="150" class="d-title" style="font-size:18px;">7</text>
+            <text x="596" y="165" class="d-copy" style="font-size:9.5px;">Days in a row</text>
+
+            <rect x="704" y="110" width="112" height="64" rx="10" fill="#f4f4f2" />
+            <text x="716" y="128" class="d-label" style="font-size:9px;">ACTIVE HABITS</text>
+            <text x="716" y="150" class="d-title" style="font-size:18px;">4</text>
+            <text x="716" y="165" class="d-copy" style="font-size:9.5px;">Being tracked</text>
+
+            <text x="464" y="196" class="d-label" style="font-size:9.5px;">PREMADE RESET CATEGORIES</text>
+            <rect x="464" y="206" width="112" height="36" rx="8" fill="#f4f4f2" />
+            <text x="476" y="222" class="d-title" style="font-size:11px;">Social Media</text>
+            <text x="476" y="235" class="d-copy" style="font-size:9.5px;">30 min/day limit</text>
+
+            <rect x="584" y="206" width="112" height="36" rx="8" fill="#f4f4f2" />
+            <text x="596" y="222" class="d-title" style="font-size:11px;">YouTube</text>
+            <text x="596" y="235" class="d-copy" style="font-size:9.5px;">Intentional breaks</text>
+
+            <rect x="704" y="206" width="112" height="36" rx="8" fill="#f4f4f2" />
+            <text x="716" y="222" class="d-title" style="font-size:11px;">Shorts / Reels</text>
+            <text x="716" y="235" class="d-copy" style="font-size:9.5px;">No doomscrolling</text>
+
+            <rect x="464" y="250" width="112" height="36" rx="8" fill="#f4f4f2" />
+            <text x="476" y="266" class="d-title" style="font-size:11px;">Gaming</text>
+            <text x="476" y="279" class="d-copy" style="font-size:9.5px;">Cap session length</text>
+
+            <rect x="584" y="250" width="112" height="36" rx="8" fill="#f4f4f2" />
+            <text x="596" y="266" class="d-title" style="font-size:11px;">Junk Food</text>
+            <text x="596" y="279" class="d-copy" style="font-size:9.5px;">Healthier swaps</text>
+
+            <rect x="704" y="250" width="112" height="36" rx="8" fill="#f4f4f2" />
+            <text x="716" y="266" class="d-title" style="font-size:11px;">Online Shopping</text>
+            <text x="716" y="279" class="d-copy" style="font-size:9.5px;">Pause impulse buys</text>
+
+            <text x="24" y="334" class="d-copy">Every completed check-in updates both the local heatmap matrix and the
+              persistent sidebar goal bar.</text>
+          </svg>
+        </div>
+
+        <h3>Information hierarchy</h3>
+        <div class="hierarchy">
+          <div class="h-row">
+            <div class="h-rank">01 · Primary</div>
+            <div class="h-main"><strong>Welcome Banner · 1-Tap Mood Check-in (`Great` / `Okay` / `Low`) &amp; `1/5`
+                Counter</strong><span>Immediate emotional check-in at the top of the dashboard without opening
+                sub-menus.</span></div>
+            <div class="h-weight">Log now</div>
+          </div>
+          <div class="h-row">
+            <div class="h-rank">02 · Daily Goals</div>
+            <div class="h-main"><strong>Today's Goals Checklist (`20%` → `100%` Progress Bar)</strong><span>Tracks
+                Journal, Mood, Activity, Mindfulness Test, and Dopamine Detox completion.</span></div>
+            <div class="h-weight">Complete</div>
+          </div>
+          <div class="h-row">
+            <div class="h-rank">03 · Shortcuts</div>
+            <div class="h-main"><strong>5-Card Quick Launcher (`AI Chat`, `Journal`, `Breathing`, `Tests`,
+                `Activities`)</strong><span>Direct single-click cards into every core tool from home base.</span></div>
+            <div class="h-weight">Launch</div>
+          </div>
+          <div class="h-row">
+            <div class="h-rank">04 · Patterns</div>
+            <div class="h-main"><strong>12-Week Mood Heatmap &amp; Activity Today Prompt</strong><span>Pairs 84-day mood
+                consistency with a 1-click "Start Breathing Exercise" nudge on empty days.</span></div>
+            <div class="h-weight">Review</div>
+          </div>
+          <div class="h-row">
+            <div class="h-rank">05 · Ownership</div>
+            <div class="h-main"><strong>Settings · Profile, Theme Toggle &amp; JSON/CSV Data
+                Export</strong><span>Complete local data portability and one-click storage wipe.</span></div>
+            <div class="h-weight">Export</div>
+          </div>
+        </div>
+
+        <!-- SCREENSHOT SLOTS: Dashboard, AI Chat, Detox, Settings -->
+        <div class="combo-dashboard">
+          <figure class="slot slot-dashboard">
+            <img src="/lume case study photos/DASHBOARD.webp" style="aspect-ratio: 1897 / 1078;"
+              onerror="if(!this.dataset.retry){this.dataset.retry='1';this.src='../public/lume case study photos/DASHBOARD.webp';}"
+              alt="LUME main dashboard workspace" loading="lazy">
+            <div>
+              <b>10.1 LUME Main Dashboard — Welcome banner, 5 Daily Goals &amp; 12-Week Mood Heatmap</b>
+              <small>Desktop workspace showing the lavender greeting banner, Today's Goals checklist, 5-card quick
+                launcher, 12-week Mood Heatmap, and Activity Today card.</small>
+            </div>
+          </figure>
+
+          <figure class="slot slot-modal">
+            <img src="/lume case study photos/AI COMPANION CHAT.webp" style="aspect-ratio: 1917 / 1078;"
+              onerror="if(!this.dataset.retry){this.dataset.retry='1';this.src='../public/lume case study photos/AI COMPANION CHAT.webp';}"
+              alt="AI Wellness Companion chat with Save to Journal callback" loading="lazy">
+            <div>
+              <b>10.2 AI Wellness Companion (Gemini API)</b>
+              <small>Conversational reflection view featuring inline "Save to Journal" buttons inside every AI response
+                bubble.</small>
+            </div>
+          </figure>
+        </div>
+
+        <div class="pair">
+          <figure class="slot">
+            <img src="/lume case study photos/DOPAMINE MENU.webp" style="aspect-ratio: 1897 / 1078;"
+              onerror="if(!this.dataset.retry){this.dataset.retry='1';this.src='../public/lume case study photos/DOPAMINE MENU.webp';}"
+              alt="Dopamine Detox Dashboard and Habit Menu screen" loading="lazy">
+            <b>10.3 Dopamine Detox Dashboard (`4/4` Completed, Streaks &amp; 6 Premade Categories)</b>
+            <small>Habit-reset dashboard tracking Social Media, YouTube, Shorts/Reels, Gaming, Junk Food, and Online
+              Shopping limits.</small>
+          </figure>
+          <figure class="slot">
+            <img src="/lume case study photos/SETTINGS.webp" style="aspect-ratio: 1901 / 1078;"
+              onerror="if(!this.dataset.retry){this.dataset.retry='1';this.src='../public/lume case study photos/SETTINGS.webp';}"
+              alt="Settings and JSON/CSV export screen" loading="lazy">
+            <b>10.4 Settings, Profile &amp; JSON/CSV Data Export</b>
+            <small>Data management view allowing users to export their entire local wellness archive as JSON or CSV, or
+              permanently clear local data.</small>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 11 ROADMAP & REFLECTION -->
+      <section id="roadmap">
+        <h2>Shipping a local-first product from 0 to 1.</h2>
+        <p class="lead">Taking LUME from user interviews and paper questionnaires to a deployed React/TypeScript web
+          application proved that privacy and rich interactivity do not have to be trade-offs.</p>
+
+        <div class="cols">
+          <div>
+            <h3>Research &amp; architecture</h3>
+            <p>Ran the 20-person survey, synthesized 9 interview profiles, and engineered the hybrid MongoDB-auth +
+              <code>localStorage</code> data model.</p>
+          </div>
+          <div>
+            <h3>Design system &amp; UI</h3>
+            <p>Designed the lavender token system, custom multi-path SVG mandalas, HTML5 doodle canvas, 4-7-8 breathing
+              timer, and 12-week mood heatmap.</p>
+          </div>
+          <div>
+            <h3>Next on the roadmap</h3>
+            <p>Upcoming iterations focus on local sentiment analysis for journal entries, voice-to-journal dictation,
+              guided reflection templates, and optional encrypted backup.</p>
+          </div>
+        </div>
+
+        <div class="info-card" style="margin-top:28px; border:1px solid var(--line); border-radius:22px;">
+          <span class="tag">The Team &amp; Project Status</span>
+          <h3>Built collaboratively as a completed college project.</h3>
+          <p>LUME was designed and developed by <strong>Gourav</strong> &amp; <strong>Achintya Narula</strong>, with
+            research, persona validation, and testing contributions from <strong>Chinar Singla</strong>, <strong>Akshat
+              Jain</strong> &amp; <strong>Gaurav</strong>.</p>
+          <p style="margin-top:14px; font-size:14px; color:var(--grey); line-height:1.6;">
+            <strong>Project Summary:</strong> Completed academic 0→1 engineering and UI/UX project exploring local-first
+            mental wellness tracking, canvas doodling, sensory pacing, and private offline reflection.
+          </p>
+          <a class="ongoing-btn" href="#problem">Back to top · 0→1 case study</a>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      LUME · 0→1 Product by Gourav &amp; Achintya Narula with Chinar Singla, Akshat Jain &amp; Gaurav
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const navLinks = Array.from(document.querySelectorAll('nav a[href^="#"]'));
+      if (!navLinks.length) return;
+
+      const targets = navLinks.map(link => {
+        const id = link.getAttribute('href').slice(1);
+        const el = document.getElementById(id);
+        return { link, el };
+      }).filter(item => item.el !== null);
+
+      function updateActiveNav() {
+        const scrollPos = window.scrollY || window.pageYOffset;
+        const offsetMargin = 160;
+        let activeItem = null;
+
+        for (let i = 0; i < targets.length; i++) {
+          const top = targets[i].el.getBoundingClientRect().top + scrollPos;
+          if (scrollPos + offsetMargin >= top) {
+            activeItem = targets[i];
+          } else {
+            break;
+          }
+        }
+
+        targets.forEach(item => {
+          if (activeItem && item.link === activeItem.link) {
+            item.link.classList.add('active');
+            if (window.innerWidth <= 900) {
+              item.link.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+            }
+          } else {
+            item.link.classList.remove('active');
+          }
+        });
+      }
+
+      window.addEventListener('scroll', updateActiveNav, { passive: true });
+      window.addEventListener('resize', updateActiveNav, { passive: true });
+      updateActiveNav();
+    })();
+  </script>
+
+</body>
+
+</html>

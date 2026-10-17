@@ -9,10 +9,10 @@ const projects = [
     name: 'Dibz',
     category: 'Product Design, UI/UX & Visual Identity.',
     desc: 'Shopping & Retail Ecosystem',
-    tags: ['Figma', 'Branding', 'Typography'],
+    tags: ['Figma', 'UX Research', 'Branding'],
     bg: '#222222',
     status: 'Ongoing',
-    img: '/projects/Dibz.png',
+    img: '/projects/Dibz.webp',
     link: '/casestudy/dibz.html'
   },
   {
@@ -22,20 +22,21 @@ const projects = [
     tags: ['Figma', 'FigJam', 'Illustrator'],
     bg: '#1a1a1a',
     status: 'Live',
-    img: '/projects/lume.png'
+    img: '/projects/lume.webp',
+    link: '/casestudy/lume.html'
   },
   {
     name: 'Be Me',
-    category: 'Web App Redesign',
+    category: 'Website Redesign',
     desc: 'Accessibility-Focused UI Redesign - Top 10 among 300+ entries.',
     tags: ['Figma', 'WCAG', 'Photoshop'],
     bg: '#1f1f1f',
-    status: 'College Project',
+    status: 'Completed',
     img: 'https://images.unsplash.com/photo-1618761714954-0b8cd0026356?w=800&q=80'
   },
   {
     name: 'Prochien',
-    category: 'Product Design',
+    category: 'UI/UX Design',
     desc: 'Indian-Oriented Health & Diet Fitness App - complete UI/UX and branding.',
     tags: ['Figma', 'Illustrator', 'Photoshop'],
     bg: '#141414',
