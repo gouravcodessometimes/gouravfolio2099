@@ -482,6 +482,7 @@ img, video { display: block; max-width: 100%; }
   width: 100%;
   border-radius: 8px;
   overflow: hidden;
+  will-change: transform, opacity;
 }
 .ac-photo {
   width: 100%;
@@ -490,9 +491,14 @@ img, video { display: block; max-width: 100%; }
   filter: grayscale(1);
   transition: filter 0.5s ease;
   display: block;
+  transform-origin: center center;
+  will-change: transform;
 }
 .ac-photo-wrap:hover .ac-photo {
   filter: grayscale(0);
+}
+.ac-text-anim {
+  will-change: transform, opacity;
 }
 
 .ac-text-wrap {

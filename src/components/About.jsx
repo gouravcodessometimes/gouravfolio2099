@@ -41,22 +41,67 @@ export default function About() {
     }, (context) => {
       const { isDesktop } = context.conditions
 
-      // Top Row scrub animation (desktop & mobile)
-      gsap.fromTo('.ac-top-anim',
-        { y: 40, opacity: 0 },
+      // Photo entrance scrub: smooth vertical reveal + subtle scale expansion
+      gsap.fromTo('.ac-photo-wrap',
+        { y: 55, opacity: 0, scale: 0.96 },
         {
-          y: 0, opacity: 1, stagger: 0.15,
+          y: 0, opacity: 1, scale: 1,
+          ease: 'power2.out',
           scrollTrigger: {
-            trigger: '.about-compact',
-            start: 'top 85%',
-            end: 'top 55%',
+            trigger: '.ac-row-1',
+            start: 'top 86%',
+            end: 'top 50%',
             scrub: 1,
           }
         }
       )
 
-      // Bottom Row scrub animation — desktop ONLY (on mobile, row-2 is moved into drawer)
+      // Photo parallax: inner portrait floats vertically with scroll depth
+      gsap.fromTo('.ac-photo',
+        { y: -25, scale: 1.08 },
+        {
+          y: 25, scale: 1.08,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '.about-compact',
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: true,
+          }
+        }
+      )
+
+      // Staggered text reveal on scroll (label, headline, bio, button)
+      gsap.fromTo('.ac-text-anim',
+        { y: 45, opacity: 0 },
+        {
+          y: 0, opacity: 1,
+          stagger: 0.1,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: '.ac-row-1',
+            start: 'top 82%',
+            end: 'top 46%',
+            scrub: 1,
+          }
+        }
+      )
+
+      // Desktop-only multi-plane depth & bottom row scrub
       if (isDesktop) {
+        // Subtle parallax drift on text column
+        gsap.to('.ac-text-wrap', {
+          y: -25,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '.ac-row-1',
+            start: 'top center',
+            end: 'bottom top',
+            scrub: 1,
+          }
+        })
+
+        // Bottom Row scrub animation (Experience stats & Testimonials)
         gsap.fromTo('.about-compact .ac-bottom-anim',
           { y: 50, opacity: 0 },
           {
@@ -153,42 +198,44 @@ export default function About() {
 
           {/* ROW 1 — Photo & Intro */}
           <div className="ac-row-1">
-            <div className="ac-photo-wrap ac-top-anim">
+            <div className="ac-photo-wrap">
               <img src="/cover.webp" alt="Gourav" className="ac-photo" loading="lazy" />
             </div>
 
-            <div className="ac-text-wrap ac-top-anim">
-              <span className="section-label">(02) About</span>
-              <h2 className="ac-title" style={{ color: '#737373', fontWeight: '500' }}>
+            <div className="ac-text-wrap">
+              <span className="section-label ac-text-anim">(02) About</span>
+              <h2 className="ac-title ac-text-anim" style={{ color: '#737373', fontWeight: '500' }}>
                 I'm <span style={{ color: 'var(--dark)' }}>Gourav</span>. A designer working across <span style={{ color: 'var(--dark)' }}>products, interfaces</span> and <span style={{ color: 'var(--dark)' }}>visual systems</span>.
               </h2>
-              <p className="ac-desc">
+              <p className="ac-desc ac-text-anim">
                 I like good systems, strange ideas, sharp typography and making digital things feel a little less digital.
               </p>
-              <button
-                type="button"
-                className="ac-about-btn"
-                onClick={openDrawer}
-                aria-label="Read full story about Gourav"
-                data-cursor="Read story"
-                data-cursor-theme="dark"
-              >
-                <span>More About Me</span>
-                <svg
-                  className="ac-btn-arrow"
-                  width="14"
-                  height="14"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
+              <div className="ac-text-anim">
+                <button
+                  type="button"
+                  className="ac-about-btn"
+                  onClick={openDrawer}
+                  aria-label="Read full story about Gourav"
+                  data-cursor="Read story"
+                  data-cursor-theme="dark"
                 >
-                  <path d="M5 12h14" />
-                  <path d="M12 5l7 7-7 7" />
-                </svg>
-              </button>
+                  <span>More About Me</span>
+                  <svg
+                    className="ac-btn-arrow"
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M5 12h14" />
+                    <path d="M12 5l7 7-7 7" />
+                  </svg>
+                </button>
+              </div>
             </div>
           </div>
 
