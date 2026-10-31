@@ -40,15 +40,15 @@ export default function About() {
         }
       )
 
-      // Bottom Row scrub animation — fully visible early as section enters
+      // Bottom Row scrub animation — appears on scroll as Row 2 enters viewport
       gsap.fromTo('.ac-bottom-anim',
-        { y: 30, opacity: 0 },
+        { y: 50, opacity: 0 },
         {
           y: 0, opacity: 1, stagger: 0.15,
           scrollTrigger: {
-            trigger: '.about-compact',
-            start: 'top 80%',
-            end: 'top 50%',
+            trigger: '.ac-row-2',
+            start: 'top 92%',
+            end: 'top 65%',
             scrub: 1,
           }
         }
