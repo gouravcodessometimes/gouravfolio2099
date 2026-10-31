@@ -33,6 +33,8 @@ export default function Cursor() {
                 setText(cursorText)
                 setTheme(cursorTheme)
                 if (wrapperRef.current) wrapperRef.current.classList.add('has-text')
+             } else {
+                if (wrapperRef.current) wrapperRef.current.classList.remove('has-text')
              }
           } else {
              if (wrapperRef.current) wrapperRef.current.classList.remove('has-text')

@@ -34,12 +34,14 @@ export default function App() {
       smoothTouch: false,
     })
     lenisRef.current = lenis
+    window.lenis = lenis
 
     lenis.on('scroll', ScrollTrigger.update)
     gsap.ticker.add((time) => { lenis.raf(time * 1000) })
     gsap.ticker.lagSmoothing(0)
 
     return () => {
+      window.lenis = null
       lenis.destroy()
     }
   }, [])
