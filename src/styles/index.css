@@ -767,6 +767,9 @@ img, video { display: block; max-width: 100%; }
   padding-top: 24px;
   border-top: 1px solid rgba(0, 0, 0, 0.06);
 }
+.ac-drawer-mobile-extra {
+  display: none;
+}
 
 
 /* ============================================
@@ -1839,11 +1842,18 @@ img, video { display: block; max-width: 100%; }
   .ac-about-btn {
     align-self: flex-start;
   }
-  .ac-row-2 {
+  .about-compact .ac-row-2 {
+    display: none !important;
+  }
+  .ac-drawer-mobile-extra {
     display: flex;
     flex-direction: column;
-    gap: 40px;
+    gap: 36px;
     width: 100%;
+    margin-top: 12px;
+    padding-top: 32px;
+    padding-bottom: 28px;
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
   }
   .ac-stats-wrap {
     width: 100%;

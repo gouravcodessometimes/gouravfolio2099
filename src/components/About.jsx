@@ -24,9 +24,15 @@ export default function About() {
   const [isOpen, setIsOpen] = useState(false)
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia()
 
-      // Top Row scrub animation
+    mm.add({
+      isDesktop: "(min-width: 769px)",
+      isMobile: "(max-width: 768px)"
+    }, (context) => {
+      const { isDesktop } = context.conditions
+
+      // Top Row scrub animation (desktop & mobile)
       gsap.fromTo('.ac-top-anim',
         { y: 40, opacity: 0 },
         {
@@ -40,25 +46,26 @@ export default function About() {
         }
       )
 
-      // Bottom Row scrub animation — appears on scroll as Row 2 enters viewport
-      gsap.fromTo('.ac-bottom-anim',
-        { y: 50, opacity: 0 },
-        {
-          y: 0, opacity: 1, stagger: 0.15,
-          scrollTrigger: {
-            trigger: '.ac-row-2',
-            start: 'top 92%',
-            end: 'top 65%',
-            scrub: 1,
+      // Bottom Row scrub animation — desktop ONLY (on mobile, row-2 is moved into drawer)
+      if (isDesktop) {
+        gsap.fromTo('.about-compact .ac-bottom-anim',
+          { y: 50, opacity: 0 },
+          {
+            y: 0, opacity: 1, stagger: 0.15,
+            scrollTrigger: {
+              trigger: '.about-compact .ac-row-2',
+              start: 'top 92%',
+              end: 'top 65%',
+              scrub: 1,
+            }
           }
-        }
-      )
+        )
+      }
 
-      // Refresh ScrollTrigger to recalculate exact offsets
       ScrollTrigger.refresh()
-
     }, sectionRef)
-    return () => ctx.revert()
+
+    return () => mm.revert()
   }, [])
 
   const openDrawer = useCallback(() => {
@@ -87,6 +94,10 @@ export default function About() {
     gsap.fromTo('.ac-drawer-closing',
       { y: 16, opacity: 0 },
       { y: 0, opacity: 1, duration: 0.5, delay: 0.65, ease: 'power2.out' }
+    )
+    gsap.fromTo('.ac-drawer-mobile-extra',
+      { y: 20, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.5, delay: 0.75, ease: 'power2.out' }
     )
   }, [isOpen])
 
@@ -232,6 +243,35 @@ export default function About() {
             <p key={i} className="ac-drawer-para">{p}</p>
           ))}
           <p className="ac-drawer-closing">{ABOUT_CLOSING}</p>
+
+          {/* Mobile version: Stats and Testimonials moved inside More About Me */}
+          <div className="ac-drawer-mobile-extra">
+            <div className="ac-stats-wrap">
+              <span className="ac-tag">Experience</span>
+              <div className="ac-stats">
+                <div className="ac-stat"><h4>100+</h4><span>Screens</span></div>
+                <div className="ac-stat"><h4>20+</h4><span>Projects</span></div>
+                <div className="ac-stat"><h4>3+</h4><span>Years</span></div>
+              </div>
+            </div>
+
+            <div className="ac-testimonials-wrap">
+              <span className="ac-tag">What People Say</span>
+              <div className="ac-marquee">
+                <div className="ac-marquee-inner">
+                  {/* Items */}
+                  <div className="ac-review-item"><p>"Gourav has a really good taste for designing visuals and coming up with new ideas and is good with teamwork and collaboration as well."</p><span>— Gagan · Designer</span></div>
+                  <div className="ac-review-item"><p>"Splendid work on the team project Lume we did together, great sense of workflow and good adaptation according to software requirements."</p><span>— Achintya Narula · Team Member</span></div>
+                  <div className="ac-review-item"><p>"He is genuinely good at what he does. He creates clean, user-friendly designs and pays attention to the details that make an interface feel intuitive. He's creative, reliable, and easy to work with."</p><span>— Akshat Jain · Collaborator</span></div>
+
+                  {/* Duplicates for infinite scrolling */}
+                  <div className="ac-review-item"><p>"Gourav has a really good taste for designing visuals and coming up with new ideas and is good with teamwork and collaboration as well."</p><span>— Gagan · Designer</span></div>
+                  <div className="ac-review-item"><p>"Splendid work on the team project Lume we did together, great sense of workflow and good adaptation according to software requirements."</p><span>— Achintya Narula · Team Member</span></div>
+                  <div className="ac-review-item"><p>"He is genuinely good at what he does. He creates clean, user-friendly designs and pays attention to the details that make an interface feel intuitive. He's creative, reliable, and easy to work with."</p><span>— Akshat Jain · Collaborator</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </>

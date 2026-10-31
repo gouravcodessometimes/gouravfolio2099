@@ -26,15 +26,6 @@ const projects = [
     link: '/casestudy/lume.html'
   },
   {
-    name: 'Be Me',
-    category: 'Website Redesign',
-    desc: 'Accessibility-Focused UI Redesign - Top 10 among 300+ entries.',
-    tags: ['Figma', 'WCAG', 'Photoshop'],
-    bg: '#1f1f1f',
-    status: 'Completed',
-    img: 'https://images.unsplash.com/photo-1618761714954-0b8cd0026356?w=800&q=80'
-  },
-  {
     name: 'Prochien',
     category: 'UI/UX Design',
     desc: 'Indian-Oriented Health & Diet Fitness App - complete UI/UX and branding.',
@@ -42,6 +33,16 @@ const projects = [
     bg: '#141414',
     status: 'Coming Soon',
     img: '/projects/prochien.webp'
+  },
+  {
+    name: 'Be Me',
+    category: 'Website Redesign',
+    desc: 'Accessibility-Focused UI Redesign - Top 10 among 300+ entries.',
+    tags: ['Figma', 'WCAG', 'Photoshop'],
+    bg: '#1f1f1f',
+    status: 'Completed',
+    img: 'https://images.unsplash.com/photo-1618761714954-0b8cd0026356?w=800&q=80',
+    link: 'https://www.figma.com/design/o0Iqkx6jyOqSHltXWFLwAW/BE-ME-REDESIGN?node-id=0-1&p=f&t=EXDEMMnekN5GeCRo-0'
   }
 ]
 
