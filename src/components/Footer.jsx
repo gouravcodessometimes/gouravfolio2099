@@ -102,13 +102,13 @@ export default function Footer() {
           const vel = self.getVelocity();
           // Adjust timeScale based on scroll velocity (normal is 1)
           const targetScale = 1 + (vel / 500);
-          
+
           gsap.to(marqueeTween, {
             timeScale: targetScale,
             duration: 0.2,
             overwrite: 'auto'
           });
-          
+
           // Return to normal speed when scrolling stops
           gsap.to(marqueeTween, {
             timeScale: 1,
@@ -144,7 +144,7 @@ export default function Footer() {
       textarea.style.opacity = '0'
       document.body.appendChild(textarea)
       textarea.select()
-      try { document.execCommand('copy') } catch (err) {}
+      try { document.execCommand('copy') } catch (err) { }
       document.body.removeChild(textarea)
       setCopied(true)
       setTimeout(() => setCopied(false), 2000)
