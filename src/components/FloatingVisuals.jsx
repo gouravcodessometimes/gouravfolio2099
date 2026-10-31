@@ -3,12 +3,13 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 const images = [
-  { src: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=300&h=400&fit=crop', w: 220, h: 280, x: -280 },
-  { src: 'https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=300&h=220&fit=crop', w: 260, h: 180, x: 240 },
-  { src: 'https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=280&h=350&fit=crop', w: 200, h: 300, x: -120 },
-  { src: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?w=320&h=240&fit=crop', w: 280, h: 200, x: 160 },
-  { src: 'https://images.unsplash.com/photo-1626785774573-4b799315345d?w=240&h=320&fit=crop', w: 180, h: 260, x: -340 },
-  { src: 'https://images.unsplash.com/photo-1634986666676-ec8fd927c23d?w=300&h=200&fit=crop', w: 240, h: 170, x: 320 },
+  { src: '/visuals/visual-1.webp', w: 240, h: 244, x: -280 },
+  { src: '/visuals/visual-2.webp', w: 220, h: 248, x: 250 },
+  { src: '/visuals/visual-3.webp', w: 230, h: 230, x: -130 },
+  { src: '/visuals/visual-4.webp', w: 190, h: 295, x: 190 },
+  { src: '/visuals/visual-5.webp', w: 250, h: 250, x: -340 },
+  { src: '/visuals/visual-6.webp', w: 220, h: 275, x: 300 },
+  { src: '/visuals/visual-7.webp', w: 240, h: 240, x: -180 },
 ]
 
 export default function FloatingVisuals() {
@@ -32,8 +33,8 @@ export default function FloatingVisuals() {
         
         const staggerAmount = 1
         const imgDuration = 4
-        // Use 2x height for mobile so it's not a chore to scroll, but not too fast
-        const scrollHeight = `+=${window.innerHeight * (isMobile ? 2 : 3)}` 
+        // Paced smoothly for 7 floating visuals
+        const scrollHeight = `+=${window.innerHeight * (isMobile ? 2.4 : 3.5)}` 
 
         const tl = gsap.timeline({
           scrollTrigger: {
