@@ -40,8 +40,8 @@ const projects = [
     desc: 'Indian-Oriented Health & Diet Fitness App - complete UI/UX and branding.',
     tags: ['Figma', 'Illustrator', 'Photoshop'],
     bg: '#141414',
-    status: 'Ongoing',
-    img: 'https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=800&q=80'
+    status: 'Coming Soon',
+    img: '/projects/prochien.webp'
   }
 ]
 
