@@ -8,14 +8,23 @@ const ABOUT_PARAGRAPHS = [
   "I'm a B.Tech CSE undergrad and a multidisciplinary product designer with an unending love for my craft and, honestly, pretty much all things creative.",
   "UI/UX, product design, visual design, graphic design, branding, interaction, motion, illustration, creative coding, AI-assisted development. If it involves making something meaningful, beautiful, or interesting, there's a good chance I'll love exploring it.",
   "I believe love is a big part of what drives my work. I want to build products that people genuinely love using, looking at, and spending time with. Things that feel intuitive, thoughtful, and comfortable to be around, while satisfying that little part of me that has always been in love with art.",
-  "I'm both research-driven and intuition-led, with a Batman-level obsession with preparation. I like observing, asking questions, digging deeper, exploring possibilities, and figuring out how things could be better. I'm always looking for opportunities to learn, experiment, and make something awesome. I care about the details, I work on my taste, and I'm always trying to get a little better at what I do. I listen to feedback, iterate, and believe there's always room to improve.",
-  "I'm also fascinated by the space where design and technology meet. I use AI as an assistant to my inner artist, taking ideas from design to working code with tools like Antigravity and Claude. For me, AI isn't a replacement for the creative process. It's another way to explore ideas, bring them to life, and push what I can make a little further.",
+  "I'm both research-driven and intuition-led, with a Batman-level obsession with preparation. I like observing, asking questions, digging deeper, exploring possibilities, and figuring out how things could be better. I'm always looking for opportunities to learn, experiment, and make something awesome. I care about the details, I work on my taste, and I'm always trying to get a little better at what I do. I tend to revisit my designs across multiple sittings, look at them with fresh eyes, question my decisions, spot flaws, and keep iterating until things feel right. I listen to feedback and believe there's always room to improve.",
+  "I'm also fascinated by the space where design and technology meet. I use AI as an assistant to my inner artist, taking ideas from design to working code with tools like Antigravity and Claude. I enjoy turning my designs into live, functional experiences and using AI to bridge the gap between design and development. It also helps me collaborate with my developer teammates, contribute to implementation, and occasionally make their lives a little easier (and be a little less cruel to them). For me, AI isn't a replacement for the creative process. It's another way to explore ideas, bring them to life, and push what I can make a little further.",
   "I'm open to working across domains and exploring opportunities in product design, UI/UX, and other design and creative roles. I'm less attached to staying in one box and more interested in doing good work, learning from the people around me, and making things worth putting out into the world.",
   "Outside of design, you'll probably find me falling into some completely random rabbit hole. Design, art, tech, AI, science, space, history, wildlife, psychology, pop culture, music, photography, or just some oddly specific thing the internet convinced me to look into. And sometimes, honestly, just binging YouTube for hours.",
   "I guess I'm just someone who's endlessly curious, deeply invested in making things, and always looking for something new to learn, notice, or fall in love with.",
-]
+];
 
 const ABOUT_CLOSING = "Still learning. Still experimenting. Still figuring things out. Always making."
+
+const DRAWER_PHOTOS = [
+  { id: 1, label: 'Photos coming soon' },
+  { id: 2, label: 'Photos coming soon' },
+  { id: 3, label: 'Photos coming soon' },
+  { id: 4, label: 'Photos coming soon' },
+  { id: 5, label: 'Photos coming soon' },
+  { id: 6, label: 'Photos coming soon' },
+]
 
 export default function About() {
   const sectionRef = useRef(null)
@@ -86,10 +95,14 @@ export default function About() {
       { x: '0%', duration: 0.6, ease: 'power3.out' }
     )
 
-    // Stagger paragraphs
+    // Stagger photo ticker & paragraphs
+    gsap.fromTo('.ac-drawer-ticker-wrap',
+      { y: 16, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.5, delay: 0.22, ease: 'power2.out' }
+    )
     gsap.fromTo('.ac-drawer-para',
       { y: 24, opacity: 0 },
-      { y: 0, opacity: 1, stagger: 0.04, duration: 0.45, delay: 0.3, ease: 'power2.out' }
+      { y: 0, opacity: 1, stagger: 0.04, duration: 0.45, delay: 0.32, ease: 'power2.out' }
     )
     gsap.fromTo('.ac-drawer-closing',
       { y: 16, opacity: 0 },
@@ -233,12 +246,49 @@ export default function About() {
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"><path d="M18 6L6 18" /><path d="M6 6l12 12" /></svg>
           </button>
         </div>
+
         <div
           className="ac-drawer-body"
           data-lenis-prevent="true"
           onWheel={(e) => e.stopPropagation()}
           onTouchMove={(e) => e.stopPropagation()}
         >
+          {/* Photo Carousel Ticker Marquee — aligned with text margins */}
+          <div className="ac-drawer-ticker-wrap">
+            <div className="ac-drawer-ticker">
+              <div className="ac-drawer-ticker-track">
+                {/* Primary set */}
+                {DRAWER_PHOTOS.map((item) => (
+                  <div className="ac-drawer-photo-card" key={item.id} data-cursor="Photos Soon">
+                    <div className="ac-photo-placeholder-inner">
+                      <div className="ac-photo-icon-wrap">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                          <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                          <circle cx="12" cy="13" r="4" />
+                        </svg>
+                      </div>
+                      <span className="ac-photo-coming-soon">photos<br />coming soon</span>
+                    </div>
+                  </div>
+                ))}
+                {/* Duplicate set for seamless infinite loop */}
+                {DRAWER_PHOTOS.map((item) => (
+                  <div className="ac-drawer-photo-card" key={`dupe-${item.id}`} data-cursor="Photos Soon">
+                    <div className="ac-photo-placeholder-inner">
+                      <div className="ac-photo-icon-wrap">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                          <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                          <circle cx="12" cy="13" r="4" />
+                        </svg>
+                      </div>
+                      <span className="ac-photo-coming-soon">photos<br />coming soon</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
           {ABOUT_PARAGRAPHS.map((p, i) => (
             <p key={i} className="ac-drawer-para">{p}</p>
           ))}

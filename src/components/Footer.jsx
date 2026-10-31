@@ -5,10 +5,10 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 gsap.registerPlugin(ScrollTrigger)
 
 const statuses = [
-  { label: 'Watching', value: 'Severance (Season 2)', duration: '7s' },
-  { label: 'Playing', value: 'Elden Ring', duration: '5s' },
-  { label: 'Reading', value: 'The Design of Everyday Things', duration: '9s' },
-  { label: 'Listening', value: 'Daft Punk • Discovery', duration: '6s' }
+  { label: 'Watching', value: 'The Lanterns (HBO Max)', duration: '7s' },
+  { label: 'Playing', value: 'Grand Theft Auto V', duration: '5s' },
+  { label: 'Reading', value: 'Refactoring UI - Adam Wathan & Steve Schoger', duration: '9s' },
+  { label: 'Listening', value: 'Daft Punk - Veridis Quo', duration: '6s' }
 ]
 
 export default function Footer() {
