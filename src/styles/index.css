@@ -298,23 +298,50 @@ img, video { display: block; max-width: 100%; }
   font-weight: 600;
 }
 .hero-intro {
-  max-width: 240px;
+  max-width: 340px;
+  width: 100%;
+  margin-left: auto;
   text-align: right;
-  padding-top: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding-top: 6px;
 }
-.hero-intro p {
-  font-size: clamp(0.8rem, 1.1vw, 1rem);
-  font-weight: 500; line-height: 1.5;
-  overflow: hidden;
+.hero-intro-header {
+  margin-bottom: 12px;
+}
+.hero-intro-label {
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
   color: var(--grey);
+  display: inline-block;
+  text-align: right;
+}
+.hero-intro-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  font-size: clamp(0.98rem, 1.18vw, 1.1rem);
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: -0.015em;
+  color: var(--grey);
+}
+.hero-intro-text .hero-dark {
+  color: var(--dark);
+  font-weight: 500;
+}
+.hero-intro-line-wrap {
+  display: block;
+  overflow: hidden;
+  text-align: right;
 }
 .hero-intro-line {
   display: inline-block;
   transform: translateY(110%);
   opacity: 0;
-}
-.hero-intro em {
-  font-style: italic; font-weight: inherit;
 }
 
 /* Services Strip */
@@ -1898,7 +1925,16 @@ img, video { display: block; max-width: 100%; }
   .hero-title { margin-top: 40px; }
   .hero-title h1 { margin-bottom: 0; }
   .hero-content { flex-direction: column; gap: 4px; }
-  .hero-intro { text-align: left; max-width: 100%; padding-top: 8px; }
+  .hero-intro { 
+    text-align: left; 
+    max-width: 100%; 
+    padding-top: 12px;
+    margin-left: 0;
+    align-items: flex-start;
+  }
+  .hero-intro .hero-intro-header { display: none; }
+  .hero-intro .hero-intro-text { align-items: flex-start; text-align: left; }
+  .hero-intro .hero-intro-line-wrap { text-align: left; }
   
   .hero-services-wrap { width: 100%; overflow: hidden; position: relative; }
   .hero-services { 

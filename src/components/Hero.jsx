@@ -73,9 +73,21 @@ export default function Hero({ loaded }) {
             </h1>
           </div>
           <div className="hero-intro">
-            <p><span className="hero-intro-line">Hello There, I am Gourav</span></p>
-            <p><span className="hero-intro-line">I make digital things</span></p>
-            <p><span className="hero-intro-line">that <em style={{ color: 'var(--dark)' }}>Flow</em>.</span></p>
+            <span className="hero-intro-line-wrap hero-intro-header">
+              <span className="hero-intro-line hero-intro-label">(01) Hero</span>
+            </span>
+            <p className="hero-intro-text">
+              <span className="hero-intro-line-wrap">
+                <span className="hero-intro-line">
+                  With an <span className="hero-dark">Engineer’s Mind</span>
+                </span>
+              </span>
+              <span className="hero-intro-line-wrap">
+                <span className="hero-intro-line">
+                  And a <span className="hero-dark">Designer’s Eye</span>.
+                </span>
+              </span>
+            </p>
           </div>
         </div>
         <div className="hero-video-meta">
