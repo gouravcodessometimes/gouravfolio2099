@@ -1933,7 +1933,12 @@ img, video { display: block; max-width: 100%; }
     align-items: flex-start;
   }
   .hero-intro .hero-intro-header { display: none; }
-  .hero-intro .hero-intro-text { align-items: flex-start; text-align: left; }
+  .hero-intro .hero-intro-text { 
+    align-items: flex-start; 
+    text-align: left; 
+    font-size: 0.88rem;
+    line-height: 1.45;
+  }
   .hero-intro .hero-intro-line-wrap { text-align: left; }
   
   .hero-services-wrap { width: 100%; overflow: hidden; position: relative; }
@@ -2137,6 +2142,7 @@ img, video { display: block; max-width: 100%; }
 
   /* Hero — even tighter */
   .hero-editorial { padding: 80px 16px 12px; }
+  .hero-intro .hero-intro-text { font-size: 0.84rem; }
   .hero-services { gap: 14px; }
   .hero-service-duplicates { gap: 14px; }
   .hero-service { font-size: 0.55rem; }
