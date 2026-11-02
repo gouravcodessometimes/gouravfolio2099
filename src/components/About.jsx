@@ -1,8 +1,10 @@
-import { useEffect, useRef, useState, useCallback } from 'react'
+import { useEffect, useRef, useState, useCallback, Fragment } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 gsap.registerPlugin(ScrollTrigger)
+
+const ABOUT_HEADLINE_WORDS = "I'm Gourav. A designer working across products, interfaces and visual systems.".split(' ')
 
 const ABOUT_PARAGRAPHS = [
   "I'm a B.Tech CSE undergrad and a multidisciplinary product designer with an unending love for my craft and, honestly, pretty much all things creative.",
@@ -38,83 +40,23 @@ export default function About() {
     mm.add({
       isDesktop: "(min-width: 769px)",
       isMobile: "(max-width: 768px)"
-    }, (context) => {
-      const { isDesktop } = context.conditions
-
-      // Photo entrance scrub: smooth vertical reveal + subtle scale expansion
-      gsap.fromTo('.ac-photo-wrap',
-        { y: 55, opacity: 0, scale: 0.96 },
+    }, () => {
+      // Headline word-by-word scroll color scrub in reading order
+      gsap.fromTo('.ac-title .ac-word',
+        { color: '#d2d1cc' },
         {
-          y: 0, opacity: 1, scale: 1,
-          ease: 'power2.out',
-          scrollTrigger: {
-            trigger: '.ac-row-1',
-            start: 'top 86%',
-            end: 'top 50%',
-            scrub: 1,
-          }
-        }
-      )
-
-      // Photo parallax: inner portrait floats vertically with scroll depth
-      gsap.fromTo('.ac-photo',
-        { y: -25, scale: 1.08 },
-        {
-          y: 25, scale: 1.08,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: '.about-compact',
-            start: 'top bottom',
-            end: 'bottom top',
-            scrub: true,
-          }
-        }
-      )
-
-      // Staggered text reveal on scroll (label, headline, bio, button)
-      gsap.fromTo('.ac-text-anim',
-        { y: 45, opacity: 0 },
-        {
-          y: 0, opacity: 1,
+          color: '#12110D',
+          duration: 0.2,
           stagger: 0.1,
-          ease: 'power2.out',
+          ease: 'none',
           scrollTrigger: {
-            trigger: '.ac-row-1',
-            start: 'top 82%',
-            end: 'top 46%',
-            scrub: 1,
+            trigger: '.ac-title',
+            start: 'top 80%',
+            end: 'bottom 45%',
+            scrub: 0.3,
           }
         }
       )
-
-      // Desktop-only multi-plane depth & bottom row scrub
-      if (isDesktop) {
-        // Subtle parallax drift on text column
-        gsap.to('.ac-text-wrap', {
-          y: -25,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: '.ac-row-1',
-            start: 'top center',
-            end: 'bottom top',
-            scrub: 1,
-          }
-        })
-
-        // Bottom Row scrub animation (Experience stats & Testimonials)
-        gsap.fromTo('.about-compact .ac-bottom-anim',
-          { y: 50, opacity: 0 },
-          {
-            y: 0, opacity: 1, stagger: 0.15,
-            scrollTrigger: {
-              trigger: '.about-compact .ac-row-2',
-              start: 'top 92%',
-              end: 'top 65%',
-              scrub: 1,
-            }
-          }
-        )
-      }
 
       ScrollTrigger.refresh()
     }, sectionRef)
@@ -196,52 +138,51 @@ export default function About() {
       <section className="about-compact" id="about" ref={sectionRef}>
         <div className="ac-container">
 
-          {/* ROW 1 — Photo & Intro */}
-          <div className="ac-row-1">
-            <div className="ac-photo-wrap">
-              <img src="/cover.webp" alt="Gourav" className="ac-photo" loading="lazy" />
-            </div>
-
-            <div className="ac-text-wrap">
-              <span className="section-label ac-text-anim">(02) About</span>
-              <h2 className="ac-title ac-text-anim" style={{ color: '#737373', fontWeight: '500' }}>
-                I'm <span style={{ color: 'var(--dark)' }}>Gourav</span>. A designer working across <span style={{ color: 'var(--dark)' }}>products, interfaces</span> and <span style={{ color: 'var(--dark)' }}>visual systems</span>.
-              </h2>
-              <p className="ac-desc ac-text-anim">
-                I like good systems, strange ideas, sharp typography and making digital things feel a little less digital.
-              </p>
-              <div className="ac-text-anim">
-                <button
-                  type="button"
-                  className="ac-about-btn"
-                  onClick={openDrawer}
-                  aria-label="Read full story about Gourav"
-                  data-cursor="Read story"
-                  data-cursor-theme="dark"
+          {/* Intro — Centered */}
+          <div className="ac-intro-centered">
+            <span className="section-label">(02) About</span>
+            <h2 className="ac-title">
+              {ABOUT_HEADLINE_WORDS.map((word, idx) => (
+                <Fragment key={idx}>
+                  <span className="ac-word">{word}</span>
+                  {idx < ABOUT_HEADLINE_WORDS.length - 1 ? ' ' : ''}
+                </Fragment>
+              ))}
+            </h2>
+            <p className="ac-desc">
+              I like good systems, strange ideas, sharp typography and making digital things feel a little less digital.
+            </p>
+            <div className="ac-btn-wrap">
+              <button
+                type="button"
+                className="ac-about-btn"
+                onClick={openDrawer}
+                aria-label="Read full story about Gourav"
+                data-cursor="Read story"
+                data-cursor-theme="dark"
+              >
+                <span>More About Me</span>
+                <svg
+                  className="ac-btn-arrow"
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
                 >
-                  <span>More About Me</span>
-                  <svg
-                    className="ac-btn-arrow"
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path d="M5 12h14" />
-                    <path d="M12 5l7 7-7 7" />
-                  </svg>
-                </button>
-              </div>
+                  <path d="M5 12h14" />
+                  <path d="M12 5l7 7-7 7" />
+                </svg>
+              </button>
             </div>
           </div>
 
           {/* ROW 2 — Stats (left) & Testimonials (right) */}
           <div className="ac-row-2">
-            <div className="ac-stats-wrap ac-bottom-anim">
+            <div className="ac-stats-wrap">
               <span className="ac-tag">Experience</span>
               <div className="ac-stats">
                 <div className="ac-stat"><h4>100+</h4><span>Screens</span></div>
@@ -250,7 +191,7 @@ export default function About() {
               </div>
             </div>
 
-            <div className="ac-testimonials-wrap ac-bottom-anim">
+            <div className="ac-testimonials-wrap">
               <span className="ac-tag">What People Say</span>
               <div className="ac-marquee">
                 <div className="ac-marquee-inner">
