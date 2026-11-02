@@ -29,104 +29,200 @@ export default function Footer() {
     update()
     const id = setInterval(update, 1000)
 
-    let marqueeTween = gsap.to('.footer-marquee-inner', {
-      x: () => -(document.querySelector('.footer-marquee-part')?.offsetWidth || 0),
-      ease: 'none',
-      duration: 15,
-      repeat: -1,
-      paused: true,
-      modifiers: {
-        x: gsap.utils.unitize(x => parseFloat(x)) // Ensures exact subpixel smoothing
-      }
-    });
+    const mm = gsap.matchMedia()
 
-    // Handle resize to update the marquee width calculation
-    const onResize = () => {
-      if (marqueeTween) {
-        const progress = marqueeTween.progress();
-        marqueeTween.kill();
-        marqueeTween = gsap.to('.footer-marquee-inner', {
-          x: () => -(document.querySelector('.footer-marquee-part')?.offsetWidth || 0),
-          ease: 'none',
-          duration: 15,
-          repeat: -1,
-          paused: false
-        });
-        marqueeTween.progress(progress);
-      }
-    };
-    window.addEventListener('resize', onResize);
-
-    let tl;
-
-    const st = ScrollTrigger.create({
-      trigger: '.footer-marquee',
-      start: 'top 95%',
-      onEnter: () => {
-        if (tl) tl.kill();
-        marqueeTween.pause(0); // reset scroll
-        marqueeTween.timeScale(1);
-
-        tl = gsap.timeline();
-
-        // Incredibly fast stagger (0.01) so it reveals seamlessly without shimmer
-        tl.fromTo('.fm-char',
-          { y: "110%" },
-          { y: "0%", ease: 'power3.out', duration: 0.6, stagger: 0.01 },
-          0
-        );
-        tl.fromTo('.fm-char-clone',
-          { y: "110%" },
-          { y: "0%", ease: 'power3.out', duration: 0.6, stagger: 0.01 },
-          0
-        );
-
-        // Start scrolling at EXACTLY 800ms
-        tl.call(() => { marqueeTween.play(); }, null, 0.8);
-      },
-      onLeaveBack: () => {
-        if (tl) tl.kill();
-        marqueeTween.pause(0);
-        gsap.set('.fm-char, .fm-char-clone', { y: "110%" });
-      }
-    });
-
-    // Velocity-based scroll effect for marquee speed and direction
-    const velSt = ScrollTrigger.create({
-      trigger: '.footer-wrap',
-      start: 'top bottom',
-      end: 'bottom top',
-      onUpdate: (self) => {
-        // Only apply if the marquee is currently playing
-        if (marqueeTween && !marqueeTween.paused()) {
-          const vel = self.getVelocity();
-          // Adjust timeScale based on scroll velocity (normal is 1)
-          const targetScale = 1 + (vel / 500);
-
-          gsap.to(marqueeTween, {
-            timeScale: targetScale,
-            duration: 0.2,
-            overwrite: 'auto'
-          });
-
-          // Return to normal speed when scrolling stops
-          gsap.to(marqueeTween, {
-            timeScale: 1,
-            duration: 0.8,
-            delay: 0.2,
-            overwrite: 'auto'
-          });
+    // DESKTOP ONLY: interactive reveal, subpixel GSAP tween & velocity scroll
+    mm.add("(min-width: 769px)", () => {
+      let marqueeTween = gsap.to('.footer-marquee-inner', {
+        x: () => -(document.querySelector('.footer-marquee-part')?.offsetWidth || 0),
+        ease: 'none',
+        duration: 15,
+        repeat: -1,
+        paused: true,
+        modifiers: {
+          x: gsap.utils.unitize(x => parseFloat(x)) // Ensures exact subpixel smoothing
         }
-      }
+      });
+
+      // Handle resize to update the marquee width calculation
+      const onResize = () => {
+        if (marqueeTween) {
+          const progress = marqueeTween.progress();
+          marqueeTween.kill();
+          marqueeTween = gsap.to('.footer-marquee-inner', {
+            x: () => -(document.querySelector('.footer-marquee-part')?.offsetWidth || 0),
+            ease: 'none',
+            duration: 15,
+            repeat: -1,
+            paused: false
+          });
+          marqueeTween.progress(progress);
+        }
+      };
+      window.addEventListener('resize', onResize);
+
+      let tl;
+
+      const st = ScrollTrigger.create({
+        trigger: '.footer-marquee',
+        start: 'top 95%',
+        onEnter: () => {
+          if (tl) tl.kill();
+          marqueeTween.pause(0); // reset scroll
+          marqueeTween.timeScale(1);
+
+          tl = gsap.timeline();
+
+          // Incredibly fast stagger (0.01) so it reveals seamlessly without shimmer
+          tl.fromTo('.fm-char',
+            { y: "110%" },
+            { y: "0%", ease: 'power3.out', duration: 0.6, stagger: 0.01 },
+            0
+          );
+          tl.fromTo('.fm-char-clone',
+            { y: "110%" },
+            { y: "0%", ease: 'power3.out', duration: 0.6, stagger: 0.01 },
+            0
+          );
+
+          // Start scrolling at EXACTLY 800ms
+          tl.call(() => { marqueeTween.play(); }, null, 0.8);
+        },
+        onLeaveBack: () => {
+          if (tl) tl.kill();
+          marqueeTween.pause(0);
+          gsap.set('.fm-char, .fm-char-clone', { y: "110%" });
+        }
+      });
+
+      // Velocity-based scroll effect for marquee speed and direction
+      const velSt = ScrollTrigger.create({
+        trigger: '.footer-wrap',
+        start: 'top bottom',
+        end: 'bottom top',
+        onUpdate: (self) => {
+          // Only apply if the marquee is currently playing
+          if (marqueeTween && !marqueeTween.paused()) {
+            const vel = self.getVelocity();
+            // Adjust timeScale based on scroll velocity (normal is 1)
+            const targetScale = 1 + (vel / 500);
+
+            gsap.to(marqueeTween, {
+              timeScale: targetScale,
+              duration: 0.2,
+              overwrite: 'auto'
+            });
+
+            // Return to normal speed when scrolling stops
+            gsap.to(marqueeTween, {
+              timeScale: 1,
+              duration: 0.8,
+              delay: 0.2,
+              overwrite: 'auto'
+            });
+          }
+        }
+      });
+
+      return () => {
+        window.removeEventListener('resize', onResize);
+        if (tl) tl.kill();
+        if (marqueeTween) marqueeTween.kill();
+        st.kill();
+        velSt.kill();
+      };
+    });
+
+    // MOBILE ONLY: exact same stagger reveal as desktop, but protected from touch velocity bugs & URL-bar resize loops
+    mm.add("(max-width: 768px)", () => {
+      // Initial hidden state below overflow clip for the reveal
+      gsap.set('.fm-char, .fm-char-clone', { y: "110%" });
+
+      let mobileMarqueeTween = gsap.to('.footer-marquee-inner', {
+        x: () => -(document.querySelector('.footer-marquee-part')?.offsetWidth || 0),
+        ease: 'none',
+        duration: 15,
+        repeat: -1,
+        paused: true
+      });
+
+      let lastWidth = window.innerWidth;
+      const onMobileResize = () => {
+        // ONLY recalculate if width changed (orientation flip), not on URL-bar scroll resize!
+        if (window.innerWidth !== lastWidth) {
+          lastWidth = window.innerWidth;
+          if (mobileMarqueeTween) {
+            const progress = mobileMarqueeTween.progress();
+            mobileMarqueeTween.kill();
+            mobileMarqueeTween = gsap.to('.footer-marquee-inner', {
+              x: () => -(document.querySelector('.footer-marquee-part')?.offsetWidth || 0),
+              ease: 'none',
+              duration: 15,
+              repeat: -1,
+              paused: false
+            });
+            mobileMarqueeTween.progress(progress);
+          }
+        }
+      };
+      window.addEventListener('resize', onMobileResize);
+
+      let mobileTl;
+
+      const mobileSt = ScrollTrigger.create({
+        trigger: '.footer-marquee',
+        start: 'top 95%',
+        onEnter: () => {
+          if (mobileTl) mobileTl.kill();
+          mobileMarqueeTween.pause(0);
+          mobileMarqueeTween.timeScale(1);
+
+          mobileTl = gsap.timeline();
+
+          // Identical fast stagger (0.01) reveal as desktop
+          mobileTl.fromTo('.fm-char',
+            { y: "110%" },
+            { y: "0%", ease: 'power3.out', duration: 0.6, stagger: 0.01 },
+            0
+          );
+          mobileTl.fromTo('.fm-char-clone',
+            { y: "110%" },
+            { y: "0%", ease: 'power3.out', duration: 0.6, stagger: 0.01 },
+            0
+          );
+
+          // Start continuous scrolling at 800ms
+          mobileTl.call(() => {
+            mobileMarqueeTween.timeScale(1);
+            mobileMarqueeTween.play();
+          }, null, 0.8);
+        },
+        onLeaveBack: () => {
+          if (mobileTl) mobileTl.kill();
+          mobileMarqueeTween.pause(0);
+          gsap.set('.fm-char, .fm-char-clone', { y: "110%" });
+        },
+        onEnterBack: () => {
+          if (mobileMarqueeTween) {
+            mobileMarqueeTween.timeScale(1);
+            if (mobileMarqueeTween.paused()) {
+              mobileMarqueeTween.play();
+            }
+          }
+        }
+      });
+
+      return () => {
+        window.removeEventListener('resize', onMobileResize);
+        if (mobileTl) mobileTl.kill();
+        if (mobileMarqueeTween) mobileMarqueeTween.kill();
+        mobileSt.kill();
+      };
     });
 
     return () => {
       clearInterval(id)
-      window.removeEventListener('resize', onResize)
-      if (tl) tl.kill();
-      if (marqueeTween) marqueeTween.kill();
-      st.kill()
-      velSt.kill()
+      mm.revert()
     }
   }, [])
 

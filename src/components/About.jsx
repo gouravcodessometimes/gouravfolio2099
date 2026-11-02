@@ -30,6 +30,7 @@ const DRAWER_PHOTOS = [
 
 export default function About() {
   const sectionRef = useRef(null)
+  const cursorImgRef = useRef(null)
   const drawerRef = useRef(null)
   const backdropRef = useRef(null)
   const [isOpen, setIsOpen] = useState(false)
@@ -40,7 +41,9 @@ export default function About() {
     mm.add({
       isDesktop: "(min-width: 769px)",
       isMobile: "(max-width: 768px)"
-    }, () => {
+    }, (context) => {
+      const { isDesktop } = context.conditions
+
       // Headline word-by-word scroll color scrub in reading order
       gsap.fromTo('.ac-title .ac-word',
         { color: '#d2d1cc' },
@@ -57,6 +60,138 @@ export default function About() {
           }
         }
       )
+
+      // Desktop Only: cursor follower image with weight, inertia & subtle tilt
+      if (isDesktop) {
+        const section = sectionRef.current
+        const cursorImg = cursorImgRef.current
+
+        if (section && cursorImg) {
+          let mouseX = 0
+          let mouseY = 0
+          let currentX = 0
+          let currentY = 0
+          let targetX = 0
+          let targetY = 0
+          let vx = 0
+          let isHovered = false
+          let hasInitialized = false
+          let rafId = null
+
+          // Initial state: centered on anchor, tilted -5deg, invisible
+          gsap.set(cursorImg, {
+            xPercent: -50,
+            yPercent: -50,
+            scale: 0.85,
+            opacity: 0,
+            rotation: -5,
+            force3D: true
+          })
+
+          const onMouseMove = (e) => {
+            mouseX = e.clientX
+            mouseY = e.clientY
+            const rect = section.getBoundingClientRect()
+            const inside = (
+              mouseX >= rect.left &&
+              mouseX <= rect.right &&
+              mouseY >= rect.top &&
+              mouseY <= rect.bottom
+            )
+
+            if (inside) {
+              targetX = mouseX - rect.left
+              targetY = mouseY - rect.top
+
+              if (!isHovered) {
+                isHovered = true
+                if (!hasInitialized) {
+                  currentX = targetX
+                  currentY = targetY
+                  hasInitialized = true
+                }
+                gsap.to(cursorImg, {
+                  opacity: 1,
+                  scale: 1,
+                  duration: 0.45,
+                  ease: 'power2.out',
+                  overwrite: 'auto'
+                })
+                document.body.classList.add('in-about-section')
+              }
+            } else if (isHovered) {
+              isHovered = false
+              gsap.to(cursorImg, {
+                opacity: 0,
+                scale: 0.85,
+                duration: 0.35,
+                ease: 'power2.in',
+                overwrite: 'auto'
+              })
+              document.body.classList.remove('in-about-section')
+            }
+          }
+
+          const onScroll = () => {
+            if (!isHovered && !hasInitialized) return
+            const rect = section.getBoundingClientRect()
+            const inside = (
+              mouseX >= rect.left &&
+              mouseX <= rect.right &&
+              mouseY >= rect.top &&
+              mouseY <= rect.bottom
+            )
+
+            if (inside) {
+              targetX = mouseX - rect.left
+              targetY = mouseY - rect.top
+            } else if (isHovered) {
+              isHovered = false
+              gsap.to(cursorImg, {
+                opacity: 0,
+                scale: 0.85,
+                duration: 0.35,
+                ease: 'power2.in',
+                overwrite: 'auto'
+              })
+              document.body.classList.remove('in-about-section')
+            }
+          }
+
+          const render = () => {
+            // Weight and inertia physics
+            vx = (targetX - currentX) * 0.08
+            const vy = (targetY - currentY) * 0.08
+            currentX += vx
+            currentY += vy
+
+            // Subtle dynamic tilt reacting to horizontal momentum with resting tilt at -5deg
+            const tilt = -5 + Math.max(-8, Math.min(8, vx * 0.35))
+
+            gsap.set(cursorImg, {
+              xPercent: -50,
+              yPercent: -50,
+              x: currentX,
+              y: currentY,
+              rotation: tilt,
+              force3D: true
+            })
+
+            rafId = requestAnimationFrame(render)
+          }
+
+          window.addEventListener('mousemove', onMouseMove, { passive: true })
+          window.addEventListener('scroll', onScroll, { passive: true })
+          rafId = requestAnimationFrame(render)
+
+          return () => {
+            window.removeEventListener('mousemove', onMouseMove)
+            window.removeEventListener('scroll', onScroll)
+            if (rafId) cancelAnimationFrame(rafId)
+            document.body.classList.remove('in-about-section')
+          }
+        }
+      }
 
       ScrollTrigger.refresh()
     }, sectionRef)
@@ -136,6 +271,11 @@ export default function About() {
   return (
     <>
       <section className="about-compact" id="about" ref={sectionRef}>
+        {/* Floating cursor follower image (Desktop only) */}
+        <div className="ac-cursor-image-wrap" ref={cursorImgRef} aria-hidden="true">
+          <img src="/cover.webp" alt="" className="ac-cursor-img" />
+        </div>
+
         <div className="ac-container">
 
           {/* Intro — Centered */}
@@ -149,17 +289,14 @@ export default function About() {
                 </Fragment>
               ))}
             </h2>
-            <p className="ac-desc">
-              I like good systems, strange ideas, sharp typography and making digital things feel a little less digital.
-            </p>
             <div className="ac-btn-wrap">
               <button
                 type="button"
                 className="ac-about-btn"
                 onClick={openDrawer}
                 aria-label="Read full story about Gourav"
-                data-cursor="Read story"
-                data-cursor-theme="dark"
+                data-cursor="Photo coming soon"
+                data-cursor-theme="light"
               >
                 <span>More About Me</span>
                 <svg
@@ -183,7 +320,7 @@ export default function About() {
           {/* ROW 2 — Stats (left) & Testimonials (right) */}
           <div className="ac-row-2">
             <div className="ac-stats-wrap">
-              <span className="ac-tag">Experience</span>
+              <span className="ac-tag">Stats</span>
               <div className="ac-stats">
                 <div className="ac-stat"><h4>100+</h4><span>Screens</span></div>
                 <div className="ac-stat"><h4>20+</h4><span>Projects</span></div>
@@ -247,7 +384,7 @@ export default function About() {
               <div className="ac-drawer-ticker-track">
                 {/* Primary set */}
                 {DRAWER_PHOTOS.map((item) => (
-                  <div className="ac-drawer-photo-card" key={item.id} data-cursor="Photos Soon">
+                  <div className="ac-drawer-photo-card" key={item.id} data-cursor="Photo coming soon">
                     <div className="ac-photo-placeholder-inner">
                       <div className="ac-photo-icon-wrap">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
@@ -261,7 +398,7 @@ export default function About() {
                 ))}
                 {/* Duplicate set for seamless infinite loop */}
                 {DRAWER_PHOTOS.map((item) => (
-                  <div className="ac-drawer-photo-card" key={`dupe-${item.id}`} data-cursor="Photos Soon">
+                  <div className="ac-drawer-photo-card" key={`dupe-${item.id}`} data-cursor="Photo coming soon">
                     <div className="ac-photo-placeholder-inner">
                       <div className="ac-photo-icon-wrap">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
@@ -281,35 +418,6 @@ export default function About() {
             <p key={i} className="ac-drawer-para">{p}</p>
           ))}
           <p className="ac-drawer-closing">{ABOUT_CLOSING}</p>
-
-          {/* Mobile version: Stats and Testimonials moved inside More About Me */}
-          <div className="ac-drawer-mobile-extra">
-            <div className="ac-stats-wrap">
-              <span className="ac-tag">Experience</span>
-              <div className="ac-stats">
-                <div className="ac-stat"><h4>100+</h4><span>Screens</span></div>
-                <div className="ac-stat"><h4>20+</h4><span>Projects</span></div>
-                <div className="ac-stat"><h4>3+</h4><span>Years</span></div>
-              </div>
-            </div>
-
-            <div className="ac-testimonials-wrap">
-              <span className="ac-tag">What People Say</span>
-              <div className="ac-marquee">
-                <div className="ac-marquee-inner">
-                  {/* Items */}
-                  <div className="ac-review-item"><p>"Gourav has a really good taste for designing visuals and coming up with new ideas and is good with teamwork and collaboration as well."</p><span>— Gagan · Designer</span></div>
-                  <div className="ac-review-item"><p>"Splendid work on the team project Lume we did together, great sense of workflow and good adaptation according to software requirements."</p><span>— Achintya Narula · Team Member</span></div>
-                  <div className="ac-review-item"><p>"He is genuinely good at what he does. He creates clean, user-friendly designs and pays attention to the details that make an interface feel intuitive. He's creative, reliable, and easy to work with."</p><span>— Akshat Jain · Collaborator</span></div>
-
-                  {/* Duplicates for infinite scrolling */}
-                  <div className="ac-review-item"><p>"Gourav has a really good taste for designing visuals and coming up with new ideas and is good with teamwork and collaboration as well."</p><span>— Gagan · Designer</span></div>
-                  <div className="ac-review-item"><p>"Splendid work on the team project Lume we did together, great sense of workflow and good adaptation according to software requirements."</p><span>— Achintya Narula · Team Member</span></div>
-                  <div className="ac-review-item"><p>"He is genuinely good at what he does. He creates clean, user-friendly designs and pays attention to the details that make an interface feel intuitive. He's creative, reliable, and easy to work with."</p><span>— Akshat Jain · Collaborator</span></div>
-                </div>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
     </>

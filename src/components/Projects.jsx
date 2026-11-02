@@ -7,7 +7,7 @@ gsap.registerPlugin(ScrollTrigger)
 const projects = [
   {
     name: 'Dibz',
-    category: 'Product Design, UI/UX & Visual Identity.',
+    category: 'UI/UX & Visual Identity.',
     desc: 'Shopping & Retail Ecosystem',
     tags: ['Figma', 'UX Research', 'Branding'],
     bg: '#222222',
