@@ -322,9 +322,9 @@ export default function About() {
             <div className="ac-stats-wrap">
               <span className="ac-tag">Stats</span>
               <div className="ac-stats">
-                <div className="ac-stat"><h4>100+</h4><span>Screens</span></div>
-                <div className="ac-stat"><h4>20+</h4><span>Projects</span></div>
-                <div className="ac-stat"><h4>3+</h4><span>Years</span></div>
+                <div className="ac-stat"><h4>150+</h4><span>Screens</span></div>
+                <div className="ac-stat"><h4>10+</h4><span>Projects</span></div>
+                <div className="ac-stat"><h4>2+</h4><span>Years</span></div>
               </div>
             </div>
 
