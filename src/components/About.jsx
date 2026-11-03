@@ -4,7 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 gsap.registerPlugin(ScrollTrigger)
 
-const ABOUT_HEADLINE_WORDS = "I'm Gourav. A designer working across products, interfaces and visual systems.".split(' ')
+const ABOUT_HEADLINE_WORDS = "I'm Gourav - a Multidisciplinary designer working across products, interfaces and visual systems. Bringing ideas together through thoughtful design, experimentation and an appreciation for the details.".split(' ')
 
 const ABOUT_PARAGRAPHS = [
   "I'm a B.Tech CSE undergrad and a multidisciplinary product designer with an unending love for my craft and, honestly, pretty much all things creative.",
@@ -285,7 +285,7 @@ export default function About() {
               {ABOUT_HEADLINE_WORDS.map((word, idx) => (
                 <Fragment key={idx}>
                   <span className="ac-word">{word}</span>
-                  {idx < ABOUT_HEADLINE_WORDS.length - 1 ? ' ' : ''}
+                  {word === 'Gourav' ? '\u00A0' : (idx < ABOUT_HEADLINE_WORDS.length - 1 ? ' ' : '')}
                 </Fragment>
               ))}
             </h2>
@@ -295,14 +295,14 @@ export default function About() {
                 className="ac-about-btn"
                 onClick={openDrawer}
                 aria-label="Read full story about Gourav"
-                data-cursor="Photo coming soon"
+                data-cursor="Read"
                 data-cursor-theme="light"
               >
                 <span>More About Me</span>
                 <svg
                   className="ac-btn-arrow"
-                  width="14"
-                  height="14"
+                  width="15"
+                  height="15"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
