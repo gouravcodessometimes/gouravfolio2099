@@ -36,7 +36,7 @@ export default function MusicPlayer() {
       className={`music-player ${darkMode ? 'dark-mode' : ''} ${playing ? 'playing' : ''}`}
       ref={ref}
     >
-      <audio ref={audioRef} src="/song.mp3" loop />
+      <audio ref={audioRef} src="/audio/song.mp3" loop preload="metadata" />
       <div className="music-album" />
       <div className="music-track-marquee">
         <div className="music-track-inner">
