@@ -27,8 +27,7 @@ export default function Nav() {
     <>
       <nav className="nav">
         <a href="#" className="nav-logo" data-cursor>
-          <img src="/logo2.svg" alt="Gouravfolio" className="nav-logo-mark" />
-          <span className="nav-logo-text">Gourav<span>folio</span></span>
+          <img src="/logos/logo full.svg" alt="Gouravfolio" className="nav-logo-full" />
         </a>
         <button
           className={`nav-menu-btn ${menuOpen ? 'active' : ''}`}

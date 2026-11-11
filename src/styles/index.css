@@ -86,11 +86,11 @@ video {
   width: 80px;
   height: 80px;
   background-color: #737373;
-  -webkit-mask-image: url('/logo2.svg');
+  -webkit-mask-image: url('/logos/logo glyph.svg');
   -webkit-mask-size: contain;
   -webkit-mask-repeat: no-repeat;
   -webkit-mask-position: center;
-  mask-image: url('/logo2.svg');
+  mask-image: url('/logos/logo glyph.svg');
   mask-size: contain;
   mask-repeat: no-repeat;
   mask-position: center;
@@ -211,6 +211,12 @@ video {
   display: flex;
   align-items: center;
   gap: 10px;
+}
+
+.nav-logo-full {
+  height: 30px;
+  width: auto;
+  filter: brightness(0) invert(1);
 }
 
 .nav-logo-mark {
@@ -926,7 +932,7 @@ video {
   top: 50%;
   right: 0;
   width: 1px;
-  height: 36px;
+  height: 30px;
   background: rgba(0, 0, 0, 0.1);
   transform: translateY(-50%);
 }
@@ -3605,7 +3611,7 @@ body.immersive-mode .menu-sublink {
 }
 
 /* Hide standard inline photos, make containers ready for custom cursor */
-body.immersive-mode img:not(.nav-logo-mark) {
+body.immersive-mode img:not(.nav-logo-mark):not(.nav-logo-full) {
   opacity: 0 !important;
   pointer-events: none !important;
 }
