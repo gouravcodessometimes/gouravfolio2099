@@ -50,6 +50,29 @@ export default function App() {
     setLoaded(true)
   }, [])
 
+  useEffect(() => {
+    const hero = document.getElementById('hero')
+    if (!hero) return
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        const badge = document.querySelector('[data-bestportfolio-widget]') ||
+          document.querySelector('iframe[src*="bestportfolio"]') ||
+          document.querySelector('[id*="bestportfolio"]') ||
+          document.querySelector('[class*="bestportfolio"]')
+        if (badge) {
+          badge.style.transition = 'opacity 0.3s ease'
+          badge.style.opacity = entry.isIntersecting ? '1' : '0'
+          badge.style.pointerEvents = entry.isIntersecting ? 'auto' : 'none'
+        }
+      },
+      { threshold: 0.1 }
+    )
+
+    observer.observe(hero)
+    return () => observer.disconnect()
+  }, [loaded])
+
   return (
     <>
       <Loader onComplete={handleLoaded} />
