@@ -2143,7 +2143,6 @@ video {
   justify-content: space-between;
   align-items: center;
   padding-top: 40px;
-  padding-bottom: 50px;
 }
 
 .footer-bottom-left,
@@ -3429,7 +3428,6 @@ video {
 
   .footer-bottom {
     padding-top: 24px;
-    padding-bottom: 50px;
   }
 
   /* Visiting Card — full-width on phones */
