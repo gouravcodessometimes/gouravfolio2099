@@ -100,7 +100,7 @@ export default function Nav() {
                 LinkedIn
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ opacity: 0.5 }}><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
               </a>
-              <a href="https://drive.google.com/file/d/1yKUxbo8nq_18jJk906x2SlEY3V3LLAIe/view?usp=sharing" target="_blank" rel="noopener noreferrer" className="menu-sublink" style={{ display: 'flex', alignItems: 'center', gap: '6px' }} data-cursor>
+              <a href="https://drive.google.com/file/d/1Ql_3YGYAfR6DRxFTrOqix-QwtvArJYeR/view" target="_blank" rel="noopener noreferrer" className="menu-sublink" style={{ display: 'flex', alignItems: 'center', gap: '6px' }} data-cursor>
                 Resume
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ opacity: 0.5 }}><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
               </a>
