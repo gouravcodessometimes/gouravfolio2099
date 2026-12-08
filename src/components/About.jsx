@@ -4,7 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 gsap.registerPlugin(ScrollTrigger)
 
-const ABOUT_HEADLINE_WORDS = "I'm Gourav - a Multidisciplinary designer working across products, interfaces and visual systems. Bringing ideas together through thoughtful design, experimentation and an appreciation for the details.".split(' ')
+const ABOUT_HEADLINE_WORDS = "I'm Gourav - a Multidisciplinary designer working across products, interfaces and visual systems. Backed by a computer science background, I use AI fluently to turn my designs into working code and live products.".split(' ')
 
 const ABOUT_PARAGRAPHS = [
   "I'm a B.Tech CSE undergrad and a multidisciplinary product designer with an unending love for my craft and, honestly, pretty much all things creative.",
